@@ -124,6 +124,142 @@ export interface Recap {
 
 export const RECAPS: Recap[] = [
   {
+    slug: 'week-11-seven-managers-one-football-game',
+    series: 'miracles',
+    week: 11,
+    title: 'Seven Managers, One Football Game, And James Needs Ja’Marr Chase To Outrun A Kicker',
+    summary:
+      'Every live matchup in the league comes down to Bengals at Commanders. Jesse leads James by 4.3 with Chase Brown and Evan McPherson against Ja’Marr Chase, which decides whether James shares first place or watches Jay take it alone. Evan needs Joe Burrow to outscore Tee Higgins by 30. Doug needs 51.4 from Jayden Daniels. Keshia needs a tight end to beat a defense by 50.',
+    publishedAt: '2026-11-23',
+    published: true,
+    author: BURNER,
+    coverImage: '/recaps/week-11-miracles.jpg',
+    coverAlt:
+      'A lone figure in silhouette stands at the edge of an empty floodlit football field in heavy haze, arms folded, waiting.',
+    predictions: [
+      {
+        id: 'jay-alone-at-8-3',
+        claim: 'Jay is alone in first place at 8-3 by midnight. Higgins holds off Burrow for him, and Chase Brown and McPherson hold off Chase for Jesse.',
+      },
+      {
+        id: 'chase-reaches-1000',
+        claim: 'Ja’Marr Chase gets the 122 yards he needs and reaches 1,000 receiving yards tonight.',
+      },
+      {
+        id: 'bengals-six-straight',
+        claim: 'Cincinnati wins by more than a touchdown and makes it six straight.',
+      },
+    ],
+    body: [
+      {
+        type: 'paragraph',
+        text: 'Subjects. Picture one football sitting on a tee in Landover, Maryland, and seven grown adults from this league each holding a piece of string tied to it, all pulling in different directions, none of them allowed to touch the ball. That is your Monday night, and it starts at 8:15.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Every matchup in this league still breathing comes down to Bengals at Commanders. Not most of them. All four. Seven managers have someone in that game, and five of you have nobody anywhere, which makes you the only people in the league who get to enjoy it.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Cincinnati comes in at 7-2 on a five-game winning streak, and in week 10 Joe Burrow threw for 409 yards and four touchdowns against Pittsburgh while Ja’Marr Chase caught 11 balls for 231. Washington is 3-5-1 and needs this one. The Bengals are favored by about six on the road, and the total sits around 53, which is the betting market quietly telling seven of you to cancel your evening plans.',
+      },
+      { type: 'heading', text: 'THE BOARD, AS OF THIS MORNING' },
+      {
+        type: 'paragraph',
+        text: 'The organized part, which I resent. Two rows are finished, two more would need something biblical, and the bottom two are where the evening lives.',
+      },
+      {
+        type: 'scoreboard',
+        live: true,
+        rows: [
+          { top: 'Nix Pix a Puka Six', topScore: 114.3, bottom: 'Bree’s Badass Boys', bottomScore: 98.7, note: 'nobody left on either side' },
+          { top: 'PKM Playmakers', topScore: 104.3, bottom: 'Substation Superstars', bottomScore: 100.4, note: 'nobody left on either side' },
+          { top: 'Da Reigning Champ', topScore: 166.3, bottom: 'Nobody Knows', bottomScore: 114.9, note: 'Chenell has nobody. Doug has Jayden Daniels.' },
+          { top: 'Tyler’s Talented Team', topScore: 131.2, bottom: 'All Bark, All Bite', bottomScore: 81.1, note: 'Tyler has the Commanders D/ST. Keshia has Chig Okonkwo.' },
+          { top: 'Dad Bod', topScore: 141.1, bottom: 'Burrow My Burden', bottomScore: 111.0, note: 'Jay has Tee Higgins. Evan has Joe Burrow.' },
+          { top: 'Mr. Anderson', topScore: 110.4, bottom: 'Soft Tissue Issues', bottomScore: 106.1, note: 'Jesse has Chase Brown and Evan McPherson. James has Ja’Marr Chase.' },
+        ],
+      },
+      { type: 'heading', text: 'THE ONE FOR FIRST PLACE: Jesse Leads James By 4.3, And It’s A Running Back And A Kicker Against Ja’Marr Chase' },
+      {
+        type: 'paragraph',
+        text: 'Last Monday James posted 226.4, the highest score this league has ever recorded, and walked around all week like a man who had personally invented the forward pass. This Monday he trails Jesse 110.4 to 106.1 with exactly one player left, and the entire franchise now rests on one wide receiver in one football game, which is either a great place to keep your eggs or exactly one basket.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Jesse has Chase Brown projected at 13.2 and Evan McPherson at 8.0. James has Ja’Marr Chase at 21.1. ESPN has Jesse finishing 4.4 ahead, so James needs Chase to outscore Jesse’s two Bengals by more than 4.3, with all three wearing the same jersey on the same field in the same three hours.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Which makes this the strangest rooting interest I’ve ever documented. When Cincinnati drives into the red zone, James wants a touchdown to Chase. Jesse wants Chase Brown to punch it in, and if he can’t, Jesse wants the drive to die at the eight-yard line so McPherson can trot out. Jesse is about to spend a Monday night actively hoping the most dangerous offense in football gets nervous near the goal line, and I’ve never respected a man’s commitment to a bit more.',
+      },
+      {
+        type: 'paragraph',
+        text: 'The stakes are not small. James and Jay both came in at 7-3. If Jesse holds, Jay goes to 8-3 alone, assuming Burrow doesn’t do something unholy for Evan, and James drops into a pile at 7-4 with Colin and Chenell, which is less a tie for second than a waiting room with bad magazines. If Chase delivers, James and Jay share first and the whole thing runs again next week.',
+      },
+      {
+        type: 'paragraph',
+        text: 'And I have a conflict of interest, because I am on the record. Last Tuesday I wrote that Jesse beats James this week, four straight wins, and that the record score lasts exactly one week as anybody’s idea of momentum. Tuesday settles it, but I would like it noted that James started Luther Burden, projected 12.4, who gave him 2.3, and that 10.1-point hole is more than twice the margin he’s now begging a wide receiver to close. Chase needs 122 yards tonight for his sixth straight 1,000-yard season, and James needs him to get every one of them.',
+      },
+      { type: 'heading', text: 'THE ONE WITH THE TEAM NAME: Jay Leads Evan By 30.0, And Evan Needs Burrow To Lift The Burden' },
+      {
+        type: 'paragraph',
+        text: 'Evan named his team Burrow My Burden, and tonight the universe has decided to take that literally. He trails Jay 141.1 to 111.0 with one player left, Joe Burrow, projected at 29.0. Jay has one player left too. It’s Tee Higgins, projected at 13.8, who catches passes from Joe Burrow.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Sit with how cruel that is. Evan needs Burrow to outscore Higgins by 30.0, and every time Burrow throws Higgins a touchdown, Evan gets four points and Jay gets six. The only clean path is another 409 and four scores with every one of them going to anybody but Higgins, ideally Chase, which makes Evan and James allies for one night. Neither of them asked for this.',
+      },
+      {
+        type: 'paragraph',
+        text: 'I’d feel worse for Evan if he hadn’t done the thing again. Fernando Mendoza, projected 17.6, scored 29.9 on Evan’s bench while Geno Smith, projected 17.1, scored 25.4 in the lineup. That’s 4.5 points from starting the lower projection, which in a 30-point deficit is a rounding error and in a man’s character is a pattern. Last week the projections backed Geno and I let it go. This week they backed Mendoza, by half a point, and Evan started Geno anyway, like a man who has found a restaurant he doesn’t like and keeps going back to prove something to the waiter.',
+      },
+      { type: 'heading', text: 'THE TWO THAT ARE NOT PLANS' },
+      {
+        type: 'paragraph',
+        text: 'Doug trails Chenell 166.3 to 114.9 and needs Jayden Daniels to score more than 51.4. Daniels is projected for 23.2. For Doug, Washington’s quarterback doesn’t need a good game so much as a career, compressed into one evening, against a team that has won five straight. Chenell, meanwhile, has nobody left and is sitting on Dak Prescott’s 43.9 like a dragon on a pile of gold. I also said last week that Chenell beats Doug and ends his winning streak at two, and I’ll be over here not collecting on that until Tuesday, very visibly.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Keshia trails Tyler 131.2 to 81.1. Her last player is Chig Okonkwo, projected at 7.8, whom she picked up this week for Kyle Pitts. Tyler’s last player is the Commanders D/ST, projected at 6.4, which tonight is being asked to tackle the Cincinnati Bengals. Keshia needs Okonkwo to outscore that defense by 50.1. Last week I called her the customs officer at the border of first place, opening everybody’s luggage. This week Jaylen Warren and Cam Skattebo combined for 8.2 on 27.5 projected, and the customs office is closed for renovations.',
+      },
+      { type: 'heading', text: 'THE FORMALITIES' },
+      {
+        type: 'paragraph',
+        text: 'Colin leads Bree 114.3 to 98.7 with nobody left on either side, and that number isn’t moving again. Colin goes to 7-4. Jacoby Brissett, who was Colin’s entire emotional life a week ago, scored 16.7 on his bench this week and it does not matter at all, which is the most Jacoby Brissett sentence I’ve ever written. C.J. Stroud gave Bree 27.5, and Bree is going to be 5-6, which puts my call that she finishes in the top four on a life-support machine I am not qualified to operate.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Mike leads Justin 104.3 to 100.4, also finished, and Mike goes to 6-5. Jonathan Taylor gave Justin 4.7 on a 15.2 projection, and Justin is 3.9 short. Justin is about to be 2-9, which is no longer a record so much as a tax bracket.',
+      },
+      {
+        type: 'paragraph',
+        text: 'One side quest for Tyler. James came into this week leading the league in points by 13.8. Tonight Tyler is up 25.1 on James for the week before a snap, so the points crown goes back to Tyler unless Chase outscores the Commanders D/ST by more than 11.3. James needs Chase for the matchup and Chase for the trophy he cares about privately. One receiver. Two jobs. No overtime pay.',
+      },
+      { type: 'heading', text: 'ON THE RECORD' },
+      {
+        type: 'paragraph',
+        text: 'Calls, made with total confidence, to be read back to me tomorrow by the people they concern.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Jay is alone in first place at 8-3 by midnight. Higgins does just enough to keep Evan out of reach, and Chase Brown and McPherson do just enough to keep James out of first. Jay will not have done anything tonight except stand in the right place, which is his entire method.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Ja’Marr Chase gets his 122 yards and his 1,000 for the season. I’m calling both of these because I enjoy watching James read a paragraph that compliments his receiver and ruins his week at the same time.',
+      },
+      {
+        type: 'paragraph',
+        text: 'And Cincinnati wins by more than a touchdown and makes it six straight, because Washington needs this game and the Bengals have spent five weeks treating other people’s needs as a scheduling suggestion.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Kickoff is 8:15 on ESPN. James, root for Chase. Jesse, root for field goals, which is a sentence no human has ever said with pride. Evan, root for Burrow to throw to literally anyone else. Doug and Keshia, leave the TV on, because miracles only visit houses where somebody’s still watching. The lab reopens Tuesday with the answers.',
+      },
+    ],
+  },
+  {
     slug: 'week-10-james-cut-the-man-who-broke-the-record',
     week: 10,
     title: 'James Scored 226.4 With A Running Back He Cut On Thursday',
