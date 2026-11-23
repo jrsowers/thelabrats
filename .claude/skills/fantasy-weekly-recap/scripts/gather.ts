@@ -9,6 +9,8 @@
  */
 import { createClient } from '@supabase/supabase-js'
 import { notesForWeek } from '../../../../src/content/league-notes'
+import { buildPlayoffPicture } from '../../../../src/lib/standings/playoff-picture'
+import type { StandingsRow } from '../../../../src/lib/standings/compute'
 
 const WEEK = Number(process.argv[2] ?? 1)
 
@@ -162,6 +164,64 @@ async function main() {
       })
       .join(' ')
     console.log(`  ${String(first.get(r.season_team_id)).padEnd(10)} ${r.transaction_type.padEnd(12)} ${who}`)
+  }
+
+  // ---- playoff picture ----
+  // Feeds the recap's Playoff Forecast section. Every number here is computed
+  // or comes from ESPN; the recap writes prose ABOUT these and does not
+  // produce a seventh figure of its own.
+  const { data: cfg } = await db.from('seasons')
+    .select('regular_season_weeks, playoff_team_count').eq('id', seasonId).maybeSingle()
+  const { data: snaps } = await db.from('standings_snapshots')
+    .select('season_team_id, espn_seed, wins, losses, ties, points_for, points_against')
+    .eq('season_id', seasonId).eq('week', WEEK)
+  const { data: espn } = await db.from('espn_team_standings')
+    .select('season_team_id, playoff_odds, playoff_clinch, eliminated').eq('season_id', seasonId)
+
+  if (cfg && (snaps ?? []).length > 0) {
+    const rows: StandingsRow[] = (snaps ?? []).map((r) => ({
+      seasonTeamId: r.season_team_id as number,
+      rank: r.espn_seed as number,
+      wins: r.wins as number, losses: r.losses as number, ties: (r.ties ?? 0) as number,
+      pointsFor: Number(r.points_for), pointsAgainst: Number(r.points_against),
+      streak: null,
+      gamesPlayed: (r.wins as number) + (r.losses as number) + ((r.ties ?? 0) as number),
+      winPct: 0, tiebreakNote: null, tiebreakKind: null,
+    })).filter((r) => r.rank != null)
+
+    const odds = new Map<number, number | null>(
+      (espn ?? []).map((e) => [e.season_team_id as number,
+        e.playoff_odds == null ? null : Number(e.playoff_odds)]),
+    )
+    const pic = buildPlayoffPicture(rows, {
+      throughWeek: WEEK,
+      regularSeasonWeeks: cfg.regular_season_weeks as number,
+      playoffSpots: cfg.playoff_team_count as number,
+      espnOdds: odds,
+    })
+
+    console.log(`\nPLAYOFF PICTURE — ${pic.playoffSpots} places, ${pic.weeksRemaining} week(s) left`)
+    console.log('  Write prose about these. Do not compute a new number.')
+    console.log('  seed  manager    rec     status      ESPN%   GB cut  magic  own fate')
+    for (const t of pic.teams) {
+      const gb = t.gamesBackOfCut
+      console.log(
+        `  ${String(t.seed).padStart(4)}  ${String(first.get(t.seasonTeamId)).padEnd(10)} ` +
+        `${`${t.wins}-${t.losses}${t.ties ? `-${t.ties}` : ''}`.padEnd(7)} ` +
+        `${t.status.padEnd(11)} ` +
+        `${(t.espnOdds == null ? '  —  ' : `${(t.espnOdds * 100).toFixed(1)}%`).padStart(6)} ` +
+        `${(gb > 0 ? `+${gb}` : String(gb)).padStart(7)} ` +
+        `${(t.magicNumber == null ? '  —' : String(t.magicNumber)).padStart(6)}  ` +
+        `${t.controlsOwnFate ? 'yes' : 'no'}`,
+      )
+      if (t.seed === pic.playoffSpots) console.log('  ' + '-'.repeat(66) + '  <- cut line')
+    }
+    console.log('\n  CLINCHED and ELIMINATED are mathematically settled. IN and BUBBLE are')
+    console.log('  only where they sit today. ESPN% is ESPN\u2019s own simulation and is the ONLY')
+    console.log('  probability here — a 4% team is not out, and must not be written as out.')
+    console.log('  magic = extra wins that guarantee a place. "—" means no number of wins')
+    console.log('  guarantees it, which covers dead teams AND live teams who need help;')
+    console.log('  read the status column to tell those two apart.')
   }
 }
 void main()

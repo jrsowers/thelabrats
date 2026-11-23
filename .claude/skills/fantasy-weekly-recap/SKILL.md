@@ -155,6 +155,8 @@ Cold open          1–2 full paragraphs. Walk in sideways on one person or one
                    league it hit. NOT every game — only the ones that matter here.
 THE SCOREBOARD     All six matchups, results and margins.
 3–5 league stories One bold heading each. This is the heart of the recap.
+PLAYOFF FORECAST   From week 9 on. Who's in, who's out, who's sweating.
+                   See the section below — the numbers are not yours to invent.
 Sign-off           Burner's send-off. The page renders his byline card
                    automatically, so end on prose — do not type a signature.
 ```
@@ -176,6 +178,58 @@ more words when they are told rather than listed — week 5 was 1,739 words as a
 report and 2,549 as a set, with nothing added and three passes of trimming in
 between. Do not hit the old number by going back to the old cadence; that trade
 is exactly what the rewrite was undoing.
+
+### 4b. The Playoff Forecast
+
+**Every recap from week 9 onward carries one**, as its own headed section
+before the sign-off. James asked for it on 2026-11-23: *"who's in, who's out,
+and who's on the bubble... full of drama and humor with a little sprinkle of
+self deprecation."*
+
+`gather.ts` prints a **PLAYOFF PICTURE** block. Everything in it is computed by
+`src/lib/standings/playoff-picture.ts` or comes from ESPN, and it is unit
+tested. **Write prose about those numbers. Do not produce a seventh one.** The
+standings page renders the same figures, so an invented one is contradicted by
+a link in the nav.
+
+The five columns and what each is allowed to support:
+
+| Column | Means | Do not |
+| --- | --- | --- |
+| `status` | CLINCHED and ELIMINATED are **mathematically settled**. IN and BUBBLE are only where a team sits today. | Call a BUBBLE team "out" or an IN team "safe". |
+| `ESPN%` | ESPN's own simulation, and the **only** probability in the file. | Treat it as a verdict. A 1.6% team is alive. |
+| `GB cut` | Wins behind the last place, ties counted as half. | — |
+| `magic` | Extra wins that **guarantee** a place. | Read "—" as elimination; see below. |
+| `own fate` | Whether winning out settles it with no help. | — |
+
+⚠️ **The one mistake that would make this section worthless.** A dash in the
+magic column means *no number of wins guarantees a place*. That covers a dead
+team **and** a live team who needs results elsewhere, and those are completely
+different sentences — "Doug is out" versus "Doug needs help". The `status`
+column is what tells them apart. Two of the first tests written against this
+file got exactly this wrong, which is why it is called out twice.
+
+**Never write a team off who is not ELIMINATED.** In week 10 Justin sat at 0.0%
+and was still mathematically alive. "0.0% and still breathing" is a funnier and
+truer line than "Justin is eliminated", and the second one is just false.
+
+**Where the drama actually is.** Go looking for the collision, not the table —
+the table is already on another page:
+
+- Teams on identical records on opposite sides of the cut.
+- A team seeded *above* another with *worse* odds. Week 10 had Mike 5th at
+  16.9% and Jesse 9th at 55.4%, which is a story about points-for being a
+  tiebreaker and is far better than any list of standings.
+- Somebody whose magic number is reachable and somebody whose isn't.
+- The gap between where a team sits and what the simulation thinks of them.
+
+**The self-deprecation is Burner's forecasting record, and it is public.** He
+keeps an invoice in every recap and he is frequently wrong in it — one for four
+on a Monday night, wrong in both halves of a single week 3 sentence, beaten by
+double digits twice picking a defense over a quarterback. Let him present the
+forecast with total confidence and then undercut it with his own hit rate. The
+joke is never that the numbers are unreliable; the numbers are fine. The joke
+is the man reading them out.
 
 ### 5. Generate the featured image
 
