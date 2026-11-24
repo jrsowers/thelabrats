@@ -124,6 +124,218 @@ export interface Recap {
 
 export const RECAPS: Recap[] = [
   {
+    slug: 'week-11-jesse-played-a-man-short',
+    week: 11,
+    title: 'Jesse Played A Man Short, And James Had A Spare In Storage',
+    summary:
+      'Jesse beat James with a tight end who was inactive and a defense that scored zero, while James lost with 19.9 points from Mike Evans sitting in his IR slot. Dak Prescott and Cam Ward both scored for Chenell in the same game. Jay is alone in first at 8-3, and Mike and Jesse are tied at 6-5 on opposite sides of the cut line with the simulation backing the wrong one.',
+    publishedAt: '2026-11-24',
+    published: true,
+    coverImage: '/recaps/week-11.jpg',
+    coverAlt:
+      'A kicker and his holder in silhouette on a dark field, the ball rising away from them into floodlit haze.',
+    author: BURNER,
+    predictions: [
+      {
+        id: 'jesse-beats-jay',
+        claim: 'Jesse beats Jay in week 12. Five straight, and Jay carries a magic number of one into the final week.',
+      },
+      {
+        id: 'tyler-beats-chenell',
+        claim: 'Tyler beats Chenell in week 12 and is still the league’s points leader afterward.',
+      },
+      {
+        id: 'justin-beats-doug',
+        claim: 'Justin beats Doug in week 12, and both of them go into the final week at 3-9.',
+      },
+      {
+        id: 'evan-beats-colin',
+        claim: 'Evan beats Colin in week 12.',
+      },
+    ],
+    body: [
+      {
+        type: 'paragraph',
+        text: 'Subjects. Last Tuesday I spent an entire section of this column on Jesse, who had kept George Pickens and 38.0 points in a room marked injured, and I enjoyed every word of it. This week Jesse sent out a tight end who was declared inactive and a defense that scored exactly zero, played the whole week with two empty chairs at the table, and beat James by 14.8.',
+      },
+      {
+        type: 'paragraph',
+        text: 'James, meanwhile, had Mike Evans in his own injured reserve slot, where Evans scored 19.9 in Mexico City on Sunday night and every one of those points was filed, stamped and not counted. I have never had a joke handed back to me this fast. The lesson of week 11 is that nobody in this league gets to lecture anybody about the IR slot, least of all me, and that the man who did the least all week is now alone in first place.',
+      },
+      { type: 'heading', text: 'COWBOYS 51, TITANS 30 — Chenell Bought Both Quarterbacks Again' },
+      {
+        type: 'paragraph',
+        text: 'Dak Prescott threw for 325 yards and four touchdowns, ran in a fifth, completed almost 85 percent of his passes, and gave Chenell 43.9 points, The Prime Specimen, Fantasy Nostradamus and The One Man Army in one afternoon. That makes nine touchdown passes in two weeks, which is a Cowboys record, and it came from a quarterback who has now carried her two Sundays running.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Chenell’s other quarterback is Cam Ward, and Cam Ward plays for Tennessee, so while Dallas was hanging fifty-one on the Titans, the losing quarterback was also scoring for her, 26.2 of them. Last week she started the Titans’ quarterback and the kicker who beat him. This week she started both quarterbacks in the same game, which is no longer a hedge but a woman who has worked out that if you buy the whole casino you cannot lose at roulette. Javonte Williams caught one of Dak’s touchdowns and gave her 22.6, seven of her starters beat their projection for Slay Girl Slay, and she beat Doug by 34.4.',
+      },
+      {
+        type: 'paragraph',
+        text: 'CeeDee Lamb gave Jay 24.7 and the wide receiver crown, and Pickens caught a touchdown in Jesse’s actual lineup this time, where it counted. Evan had three players scattered across both sidelines and got 25.4 from all of them combined, less than Cam Ward produced for Chenell by himself while losing by three scores.',
+      },
+      { type: 'heading', text: 'BRONCOS 38, RAIDERS 24 — Evan Started Half Of This Game' },
+      {
+        type: 'paragraph',
+        text: 'Jonah Coleman, a rookie, ran 24 times for 111 yards and three touchdowns and gave Evan 32.9 on a 17.8 projection, which is the running back crown. On the other sideline Fernando Mendoza threw for 267 yards and three touchdowns and scored 29.9 on Evan’s bench, which is The Understudy, in the second straight week Evan has kept him there. Evan started Geno Smith instead, who scored 25.4, which is the most respectable possible way to be wrong, and lost to Jay by 17.4 with 134.9, which is The Bad Beat.',
+      },
+      {
+        type: 'paragraph',
+        text: 'One of Mendoza’s touchdowns was a 68-yarder to Ashton Jeanty, and Jeanty belongs to Doug, who had him on the bench for 25.4 while Seth McGowan, projected 5.1 to Jeanty’s 11.9, started and returned 1.3. That swap is exactly the 24.1 that makes Doug The Bench Bum, and it means two managers in this league watched the same 68-yard touchdown from their own benches, one throwing it and one catching it, which is the closest Doug and Evan have ever come to a support group.',
+      },
+      { type: 'heading', text: 'TEXANS 26, COLTS 3 — Justin’s Entire Season, On A Thursday' },
+      {
+        type: 'paragraph',
+        text: 'On Thursday night Houston held Indianapolis to a field goal, and the Texans defense gave Justin 19.0 and the defensive crown. In the same game Jonathan Taylor ran eleven times for 21 yards and gave Justin 4.7 against a 15.2 projection. Justin lost to Mike by 3.9, his best and worst players of the week canceling out on one field like a science fair volcano that just sort of sighs.',
+      },
+      {
+        type: 'paragraph',
+        text: 'I’ll say this for him. Had he played Rome Odunze instead of Emeka Egbuka, the best his roster allowed, he’d still have lost by two tenths of a point. C.J. Stroud threw three touchdowns in the same game and gave Bree 27.5, and she lost to Colin by 15.6, so Thursday was a night for doing your job and getting nothing for it.',
+      },
+      { type: 'heading', text: 'COMMANDERS 22, BENGALS 20 — Monday Night Took The Other Side Of Both My Bets' },
+      {
+        type: 'paragraph',
+        text: 'Cincinnati led by one with 46 seconds left, Jayden Daniels drove Washington down the field, and a 26-yard field goal as time expired ended a five-game winning streak and both of my predictions about the game in a single swing of one leg. Ja’Marr Chase, who needed 122 yards for his thousand, caught five balls for 31.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Chase gave James 5.6, and Chase Brown and Evan McPherson gave Jesse 16.1, which was the matchup. Joe Burrow threw for 300 yards and two scores and gave Evan 23.9, nowhere near the 30.0 he needed, and Daniels gave Doug 17.1 against the 51.4 he needed. Jesse spent the evening rooting for field goals and got a game-winning one, kicked by the wrong team.',
+      },
+      { type: 'heading', text: 'THE SCOREBOARD' },
+      {
+        type: 'paragraph',
+        text: 'The organized part, which I resent having to do on a holiday week.',
+      },
+      {
+        type: 'scoreboard',
+        rows: [
+          { top: 'Da Reigning Champ', topScore: 166.3, bottom: 'Nobody Knows', bottomScore: 131.9, note: 'highest score of the week' },
+          { top: 'Dad Bod', topScore: 152.4, bottom: 'Burrow My Burden', bottomScore: 134.9 },
+          { top: 'Tyler’s Talented Team', topScore: 134.2, bottom: 'All Bark, All Bite', bottomScore: 89.7, note: 'largest margin of the week' },
+          { top: 'Mr. Anderson', topScore: 126.5, bottom: 'Soft Tissue Issues', bottomScore: 111.7 },
+          { top: 'Nix Pix a Puka Six', topScore: 114.3, bottom: 'Bree’s Badass Boys', bottomScore: 98.7 },
+          { top: 'PKM Playmakers', topScore: 104.3, bottom: 'Substation Superstars', bottomScore: 100.4, note: 'closest game, lowest winning score' },
+        ],
+      },
+      { type: 'heading', text: 'Jesse Played A Man Short. James Had A Spare In Storage.' },
+      {
+        type: 'paragraph',
+        text: 'The medical part first, and flat. Dalton Kincaid didn’t practice all week, was listed doubtful on Friday, and was declared inactive on Sunday. I am qualified to observe that and nothing else, a distinction my insurer has underlined twice.',
+      },
+      {
+        type: 'paragraph',
+        text: 'What I am qualified to observe is the roster. Kincaid is the only tight end Jesse has, so a doubtful tag on Friday left him two choices: go and get another one, or start the doubtful one and hope. He hoped. Then the Vikings defense scored zero and Josh Allen gave him 16.2 on a 27.5 projection, so two of Jesse’s ten slots produced nothing and his quarterback produced about half.',
+      },
+      {
+        type: 'paragraph',
+        text: 'He won by 14.8. Chuba Hubbard gave him 26.0, Pickens 20.3, Caleb Williams 19.3, and David Montgomery, freshly back off injured reserve, 13.9. That’s four straight wins. In week 1 I wrote that Jesse had the most dangerous roster in this league and was its second-most dangerous manager, and this week he proved the first half of that sentence by actively ignoring the second.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Now James. Evans had missed three games, was listed questionable, and was reported ready to return over the weekend. He played Sunday night, scored 19.9, and spent the whole evening in the IR slot. At flex, James started Jordyn Tyson, projected 9.1 to Evans’s 9.5, and Tyson scored 1.5. Swap the two and James wins by 3.6.',
+      },
+      {
+        type: 'paragraph',
+        text: 'I’ll be fair: a questionable receiver coming off three missed games isn’t a lock, and plenty of sensible people would have left him parked. But I wrote several hundred words last week about Jesse keeping a healthy receiver in the injured room, and James read it. I know he read it. He then did a version of the same thing and lost to the exact man I wrote it about, which is like reading a pamphlet about wasps and then sitting on a nest. Luther Burden gave him 2.3 on a 12.4 projection, and James fell from first to second, which is Free Fallin’. Last week I called him a coin that keeps landing on its edge. It landed. Tails.',
+      },
+      { type: 'heading', text: 'Tyler Took The Points Crown Back On Keshia’s Worst Afternoon' },
+      {
+        type: 'paragraph',
+        text: 'Keshia lost by 44.5, which is The Public Execution, scored 89.7, which is The Dumpster Fire, and was also given The Mastermind, for starting the best lineup her roster allowed. Put those side by side and you have the cruelest thing a machine has ever written about anybody in this league: she did everything right, and right was 89.7.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Matthew Stafford and Jordan Love were both on bye, so she started Joe Milton and got 6.3, and made eight roster moves trying to engineer her way around it, which is The Galaxy Brain. Jaylen Warren and Cam Skattebo combined for 8.2. I’m going easy, because she knows, and because a week ago she was knocking Colin out of first place. This week the calendar knocked her first.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Tyler took full advantage. Travis Kelce caught two first-half touchdowns in his hundredth regular-season home game, a 34-7 win over Arizona, and gave him 22.4 and the tight end crown. Jared Goff threw two more in Detroit’s 31-21 win over Tampa Bay and gave him 24.4. With 134.2 on the week, Tyler is back on top of the league in points, 1,534.6 to James’s 1,525.9, after exactly one week in second.',
+      },
+      {
+        type: 'paragraph',
+        text: 'So my week 5 call, Tyler with the most points and no crown, is glowing, and my week 10 call, James outscoring Tyler, is in the next room looking pale. I made the second one to bet against the first, and it is going the way betting against yourself usually goes.',
+      },
+      { type: 'heading', text: 'Mike Keeps Winning With Whoever Is Standing Nearest' },
+      {
+        type: 'paragraph',
+        text: 'Mike trailed Justin by 35.2 during the Sunday early games and won by 3.9 with the lowest winning score of the week, which is Sweatin’ It Out, The Photo Finish and The Cat Burglar: three awards for one ugly, beautiful, unrepeatable win.',
+      },
+      {
+        type: 'paragraph',
+        text: 'The quarterback situation needs to be read into the record. With Drake Maye on bye, Mike released Drew Lock for Jalon Daniels, then released Jalon Daniels for Josh Johnson, then released Shedeur Sanders for Kyle McCord, and started Johnson and McCord. Johnson gave him 12.7. McCord, projected 11.9, gave him 4.0. Mike is running his quarterback room like a man at an airport gate trying to get onto any flight that is leaving, and somehow every plane he boards lands in the playoffs.',
+      },
+      {
+        type: 'paragraph',
+        text: 'He’s the sixth seed with 1,137.6 points, the second-fewest in the league, and only Justin has fewer. In week 2, after Mike scored 55.4, I said he wouldn’t finish the season in last place. He is 6-5 and nobody below him can catch him, so I’m collecting that one nine weeks late and with real enthusiasm.',
+      },
+      { type: 'heading', text: 'Jay Is Alone In First, Which I Said, And Which I Will Keep Saying' },
+      {
+        type: 'paragraph',
+        text: 'Jay scored 152.4, the second-highest total of the week, with Lamb at 24.7, Justin Herbert at 26.4 and Jahmyr Gibbs at 25.8 in Detroit’s sixth straight win. On Monday morning I wrote that he’d be alone at the top by midnight without doing anything that night except stand in the right place. Tee Higgins gave him 11.3. Jay stood there. He is the only manager in this league who does exactly what I say he’ll do, mainly because what I say he’ll do is nothing.',
+      },
+      {
+        type: 'paragraph',
+        text: 'The rest of the lab, briefly. Colin beat Bree with a lineup so evenly distributed that 13.3 separated his best starter from his worst, which is The Socialist. Doug picked up the Bears defense, got 18.0 from it in a 21-13 win over New Orleans, and took The Waiver Wire Wizard on the same afternoon he took The Bench Bum, like a man who wins the raffle and then leaves the ticket in his other jacket.',
+      },
+      { type: 'heading', text: 'THE PLAYOFF FORECAST' },
+      {
+        type: 'paragraph',
+        text: 'Six places, two weeks. Doug and Justin are mathematically eliminated, the only certainty on this page, and they play each other on Sunday in the most important game nobody else will watch, because it decides my week 7 call that Doug finishes last without finishing last in points.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Jay is 8-3 with a magic number of one, and ESPN gives him 100.0 percent, which sounds exactly like a clinch and is not one. He plays Jesse next, which is the problem. Behind him, James, Chenell and Colin are the 7-4 waiting room: two wins from a guaranteed place, all in control of their own fate, at 95.4, 97.5 and 89.9 percent. Chenell sits third with better odds than James in second, and I’d love to know what the machine has seen.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Here’s the collision. Mike and Jesse are both 6-5. Mike holds the sixth seed, the last ticket in; Jesse is seventh, the first team out. ESPN gives Mike 34.3 percent and Jesse 62.6. The simulation has looked at the same table and quietly concluded the opposite, the way a mechanic says your car sounds great and then writes something down. Jesse has scored 306.6 more points than Mike this season, Jesse plays Jay next and Mike plays James, and neither controls his own fate.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Tyler is fifth at 6-5 with 83.1 percent, the most points in the league and no magic number, so even winning out doesn’t settle it without help. That is the most Tyler sentence a computer has ever produced.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Below the line, Evan is 5-6 with the third-most points in the league and a 28.8 percent chance. He plays Colin, and that’s the game I’d watch. Bree is at 5.9 percent and Keshia at 2.4, and they play each other. Neither one is out. A 2.4 percent team is alive in precisely the way a lottery ticket is alive, and I have watched this league do stranger things on a Monday.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Those are the numbers. They came from a machine that doesn’t care about any of you. The man reading them out is, after this week, 25 right, 17 wrong, two half-right and one void on the season, a record that includes a week 3 sentence that was wrong in both halves. Trust the machine. Enjoy me.',
+      },
+      { type: 'heading', text: 'THE INVOICE' },
+      {
+        type: 'paragraph',
+        text: 'Six calls came due, from last Tuesday, from Monday morning and from September. Four landed: Jesse beat James, four straight, and the record score bought James exactly one week of momentum. Chenell beat Doug and ended his streak at two. Jay was 8-3 and on his own by midnight. And Mike, from week 2, does not finish last.',
+      },
+      {
+        type: 'paragraph',
+        text: 'On Monday I said Chase would get his 122 yards and reach 1,000. He got 31. I said Cincinnati would win by more than a touchdown and make it six straight, and they lost on a field goal as time expired. Two calls about one football game, both wrong, which is at least consistent.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Still open: Evan making the playoffs, at 28.8 percent. Bree in the top four, now less a prediction than a candle in a window. Mike top four with the fewest points of anybody in it, currently sixth. Evan out-moving everybody, with James still ahead. Doug making forty-plus moves in a week, not yet. And Justin never again starting a player projected for zero, unbroken for another Sunday.',
+      },
+      { type: 'heading', text: 'FINDINGS' },
+      {
+        type: 'paragraph',
+        text: 'Four calls for week 12. Nobody in this league has a starter on bye this week, which I checked before writing a word, because a call the schedule has already made isn’t a call.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Jesse beats Jay. Five straight, and Jay carries his magic number into the final week, which will be the first time all year he has had to do anything but stand there. Tyler beats Chenell and is still the points leader afterward, and yes, I am betting against a quarterback with nine touchdown passes in two weeks.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Justin beats Doug, and both of them go into the final week at 3-9. And Evan beats Colin, because a man with the third-most points in the league is owed a Sunday, and I would like to be standing nearby when he collects it.',
+      },
+      {
+        type: 'paragraph',
+        text: 'The laboratory is closed. Jesse, pick up a second tight end; they cost nothing and you can clearly afford one. James, look at the IR slot on Sunday mornings, I’m begging you. Jay, keep standing there. Everybody else, Thanksgiving is Thursday, and I’ll expect the leftovers to be handled with more care than most of your lineups.',
+      },
+    ],
+  },
+  {
     slug: 'week-11-seven-managers-one-football-game',
     series: 'miracles',
     week: 11,
@@ -140,14 +352,24 @@ export const RECAPS: Recap[] = [
       {
         id: 'jay-alone-at-8-3',
         claim: 'Jay is alone in first place at 8-3 by midnight. Higgins holds off Burrow for him, and Chase Brown and McPherson hold off Chase for Jesse.',
+        verdict: 'correct',
+        resolvedWeek: 11,
+        resolution:
+          'Jay won by 17.4, Jesse by 14.8, and Jay is alone at 8-3. He stood in the right place, as forecast.',
       },
       {
         id: 'chase-reaches-1000',
         claim: 'Ja’Marr Chase gets the 122 yards he needs and reaches 1,000 receiving yards tonight.',
+        verdict: 'wrong',
+        resolvedWeek: 11,
+        resolution: 'Five catches for 31 yards. I was 91 yards short, which is roughly the length of my confidence.',
       },
       {
         id: 'bengals-six-straight',
         claim: 'Cincinnati wins by more than a touchdown and makes it six straight.',
+        verdict: 'wrong',
+        resolvedWeek: 11,
+        resolution: 'Washington won 22-20 on a field goal as time expired and ended the streak at five.',
       },
     ],
     body: [
@@ -275,10 +497,18 @@ export const RECAPS: Recap[] = [
       {
         id: 'jesse-beats-james',
         claim: 'Jesse beats James in week 11. Four straight wins, and the record score lasts exactly one week as anybody’s idea of momentum.',
+        verdict: 'correct',
+        resolvedWeek: 11,
+        resolution:
+          'Jesse 126.5, James 111.7. Jesse did it with an inactive tight end and a defense '
+          + 'that scored zero, and James lost with 19.9 sitting in his IR slot.',
       },
       {
         id: 'chenell-beats-doug',
         claim: 'Chenell beats Doug in week 11 and ends his winning streak at two.',
+        verdict: 'correct',
+        resolvedWeek: 11,
+        resolution: 'Chenell 166.3, Doug 131.9. Dak Prescott scored 43.9 and the streak ended at two.',
       },
       {
         id: 'james-outscores-tyler',
@@ -3354,6 +3584,11 @@ export const RECAPS: Recap[] = [
       {
         id: 'mike-not-last',
         claim: 'Mike does not finish the season in last place. The 55.4 is the floor, not the trend.',
+        verdict: 'correct',
+        resolvedWeek: 11,
+        resolution:
+          'Mike is 6-5 with two weeks left. Doug can reach five wins at most and Justin '
+          + 'four, so nobody can finish below him. Collected nine weeks late, with enthusiasm.',
       },
       {
         id: 'jesse-bench-again',
