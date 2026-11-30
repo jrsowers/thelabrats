@@ -124,6 +124,146 @@ export interface Recap {
 
 export const RECAPS: Recap[] = [
   {
+    slug: 'week-12-jay-benched-the-defense-that-has-to-stop-jesse',
+    series: 'miracles',
+    week: 12,
+    title: 'Jay Owns The Defense That Has To Stop Jesse, And He Benched It',
+    summary:
+      'Panthers at Buccaneers decides everything still open. Jesse trails Jay by 16.4 and needs Chuba Hubbard to clear it, against a Tampa defense sitting on Jay’s bench. Doug leads Justin by 0.2 in a game where both of them need Baker Mayfield. Mike needs 26.3 from Tetairoa McMillan, and Tyler needs Bryce Young to score about two and a half points to stay the league’s points leader.',
+    publishedAt: '2026-11-30',
+    published: true,
+    author: BURNER,
+    coverImage: '/recaps/week-12-miracles.jpg',
+    coverAlt:
+      'A lone player in silhouette kneels on one knee on an empty sideline, head bowed, under floodlights cutting through haze.',
+    predictions: [
+      {
+        id: 'hubbard-clears-jay',
+        claim: 'Chuba Hubbard scores more than 16.4 and Jesse beats Jay, five straight.',
+      },
+      {
+        id: 'mayfield-to-egbuka',
+        claim: 'Baker Mayfield throws Emeka Egbuka a touchdown tonight.',
+      },
+      {
+        id: 'tyler-keeps-points-lead',
+        claim: 'Tyler is still the league’s points leader at midnight.',
+      },
+      {
+        id: 'panthers-win-mnf',
+        claim: 'Carolina wins in Tampa as the underdog and goes to 6-5.',
+      },
+    ],
+    body: [
+      {
+        type: 'paragraph',
+        text: 'Subjects. At some point this week Jay went into the free-agent pool, picked up the Tampa Bay Buccaneers defense, and then put it on his bench, where tonight it will spend three hours trying to tackle Chuba Hubbard for no points whatsoever. Chuba Hubbard is the last player Jesse has. Jesse trails Jay by 16.4.',
+      },
+      {
+        type: 'paragraph',
+        text: 'That is the whole Monday in miniature. Panthers at Buccaneers, 8:15 in Tampa, and six of you have somebody in it. Four matchups are technically still open, one of them is genuinely open, and the most consequential game in this league tonight is being played between the two lowest scores of the week.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Carolina comes in 5-5 and on top of the NFC South, two games clear, after edging Baltimore 35-33 last week. Tampa Bay is 3-7 and still favored by about three at home, mostly because in week 7 it went to Charlotte and won 43-13. The total sits at 43.5, which for the managers who need a shootout is the betting market clearing its throat and looking at the floor.',
+      },
+      { type: 'heading', text: 'THE BOARD, AS OF THIS MORNING' },
+      {
+        type: 'paragraph',
+        text: 'The organized part, which I resent. Two rows are done, two more would need an act of God with a fantasy account, and two are where the evening actually lives.',
+      },
+      {
+        type: 'scoreboard',
+        live: true,
+        rows: [
+          { top: 'Da Reigning Champ', topScore: 212.4, bottom: 'Tyler’s Talented Team', bottomScore: 143.8, note: 'Chenell has nobody. Tyler has Bryce Young.' },
+          { top: 'Burrow My Burden', topScore: 158.9, bottom: 'Nix Pix a Puka Six', bottomScore: 109.6, note: 'Evan has nobody. Colin has Kenny Gainwell.' },
+          { top: 'Dad Bod', topScore: 136.2, bottom: 'Mr. Anderson', bottomScore: 119.8, note: 'Jay has nobody. Jesse has Chuba Hubbard.' },
+          { top: 'Soft Tissue Issues', topScore: 125.9, bottom: 'PKM Playmakers', bottomScore: 99.7, note: 'James has nobody. Mike has Tetairoa McMillan.' },
+          { top: 'Bree’s Badass Boys', topScore: 90.9, bottom: 'All Bark, All Bite', bottomScore: 79.0, note: 'nobody left on either side' },
+          { top: 'Nobody Knows', topScore: 67.6, bottom: 'Substation Superstars', bottomScore: 67.4, note: 'Doug has Baker Mayfield and Bucky Irving. Justin has Emeka Egbuka.' },
+        ],
+      },
+      { type: 'heading', text: 'THE ONE FOR THE BUBBLE: Jay Leads Jesse By 16.4, And Jay’s Own Defense Is On The Other Side' },
+      {
+        type: 'paragraph',
+        text: 'Jesse has one player left, Hubbard, projected at 16.0. ESPN has Jay finishing 0.4 ahead, which is not a forecast so much as a coin that has been asked to pick a side and refused. Hubbard needs 16.5 to win it outright, and 16.4 exactly gets you a tie, which I would personally pay to see. Last week he ran for 120 yards and two scores against Baltimore and gave Jesse 26.0.',
+      },
+      {
+        type: 'paragraph',
+        text: 'The stakes are lopsided in an interesting way. Jay is 8-3, and a win takes him to 9-3 and lets him spend the final week doing what he does best, which is nothing. Jesse came in 6-5 and seventh, the first team out, so tonight is the difference between taking a winning record into the last Sunday and taking 6-6 into it with his fingernails. And I am on the record: last Tuesday I wrote that Jesse beats Jay, five straight.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Now, the defense. Jay picked up the Bucs D/ST this week, projected 7.9, and started Denver’s instead, which scored 9.0, so the decision itself was fine. What I can’t stop thinking about is the shape of it. Jay went out and acquired the exact unit whose job tonight is to stop his opponent’s last player, and then left it in the car with the windows cracked. Jay’s entire method all season has been standing in the right place. This week he’s standing in the right place holding a leash with nothing on the end of it.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Jesse, for his part, played Josh Allen, projected 21.0, and got 5.5, and started Dalton Kincaid, who played this time and returned 2.3. I told him last week to pick up a second tight end. He didn’t, and the worst possible outcome for my advice happened, which is that it was technically unnecessary and practically correct. He’s alive anyway because Caleb Williams gave him 29.3 and Blake Corum 27.5, and because Hubbard has already carried him once this month.',
+      },
+      { type: 'heading', text: 'THE ONE NOBODY ELSE WILL WATCH: Doug Leads Justin By 0.2, And Both Of Them Need Baker Mayfield' },
+      {
+        type: 'paragraph',
+        text: 'Doug 67.6, Justin 67.4. Those are the two lowest scores in the league this week, and they’re playing each other, which makes this the fantasy equivalent of two men fighting over the last folding chair at a funeral. Doug has Baker Mayfield, projected 17.5, and Bucky Irving, projected 19.5. Justin has Emeka Egbuka, projected 8.7, who catches passes from Baker Mayfield.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Sit with how strange that is. Every time Mayfield finds Egbuka, both of them get paid, and a touchdown on that connection gives Doug four points and Justin six plus the yardage. Justin doesn’t need Egbuka to have a good night. He needs Egbuka to outscore Doug’s quarterback and Doug’s running back combined, which requires a game script where Tampa Bay throws every down to one man and that man is somehow the only person on the field. Colin, incidentally, is rooting for Kenny Gainwell to take Irving’s carries, so there’s a third manager in this backfield with an opinion.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Justin’s Sunday needs to be read into the record. He started Brock Purdy, projected for zero, and Purdy scored zero, while Rome Odunze put up 23.7 on his bench. Last Tuesday I listed, among my open calls, Justin never again starting a player projected for zero, unbroken for another Sunday. It lasted until Sunday. Any one of Odunze’s points would have him leading this morning, and he’d be watching tonight with his feet up instead of with his whole face pressed against the glass.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Here is why I care. I called Justin beating Doug, both to 3-9. And back in week 7 I called Doug finishing last in the standings without finishing last in points. If Doug holds tonight he goes to 4-8 and Justin to 2-10, and that week 7 call dies at about 11:30 p.m. with nobody watching but the two of them and me. Doug has the projections by 28.6. I have a column and a grudge.',
+      },
+      { type: 'heading', text: 'THE CAROLINA PASSING GAME HAS TWO JOBS' },
+      {
+        type: 'paragraph',
+        text: 'Mike trails James 125.9 to 99.7 and needs Tetairoa McMillan, projected 11.1, to score more than 26.2. Mike went back to the airport gate this week and boarded two more flights, picking up Tommy DeVito and Mason Rudolph, and DeVito gave him 19.7 at quarterback, so the plane landed again, it just landed in the wrong city. Mike is 6-5 and holding the last playoff seat, and if McMillan doesn’t find a career night, he goes to 6-6 and into the final week with his boarding pass in his teeth.',
+      },
+      {
+        type: 'paragraph',
+        text: 'James leads without Ja’Marr Chase, who gave him 2.0 on a 19.6 projection, a week after giving him 5.6 on Monday night. Patrick Mahomes gave him 7.2 and Trevor Lawrence 16.4 on a 29.6 projection. He’s winning on Chris Rodriguez Jr. and Michael Mayer, both picked up this week, who combined for 37.6, which means James beat his own stars with two guys he found in the bin behind the store.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Tyler needs Bryce Young to score more than 68.5 to beat Chenell, and I’m going to be honest with you, I am not watching for that. Chenell has nobody left and is sitting on 212.4: Rhamondre Stevenson for 40.0 and DeVonta Smith for 39.5, each on an 11.6 projection, Javonte Williams for 31.8, and Dak Prescott and Cam Ward starting at quarterback for her again, for 30.5 and 26.4. My call that Tyler beats Chenell is on the floor, and I’ll be on the floor next to it on Tuesday.',
+      },
+      {
+        type: 'paragraph',
+        text: 'But the second half of that call is alive, and it’s Bryce’s to keep. That 212.4 hauls Chenell to about 1,680.7 points on the season against Tyler’s 1,678.4, so Tyler needs Bryce Young to clear roughly two and a half points just to stay the league’s points leader. Every Bryce completion to McMillan helps Tyler and Mike at once, which makes Carolina’s passing game the only thing in this league currently doing two jobs for one salary.',
+      },
+      { type: 'heading', text: 'THE FORMALITIES' },
+      {
+        type: 'paragraph',
+        text: 'Evan leads Colin 158.9 to 109.6, and Colin needs Kenny Gainwell, projected 8.0, to score more than 49.3. The Steelers defense gave Evan 29.0 on an 8.5 projection, and Mac Jones scored 21.8 on his bench while Geno Smith started and scored 15.5, the second straight week a quarterback on Evan’s bench has outscored the one in front of it. Colin started Bo Nix, who gave him 3.5, while Jacoby Brissett scored 16.4 on the bench, a week after Brissett scored 16.7 on that same bench, which makes him the most reliable thing Colin owns and the one he keeps furthest away. My call that Evan beats Colin needs Gainwell to stay a mortal, which I like.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Bree leads Keshia 90.9 to 79.0 with nobody left on either side, and that’s final. Saquon Barkley gave Keshia 0.7 and Matthew Stafford 4.6, and Anthony Richardson Sr., added this week, scored 17.9 on her bench. Bree goes to 6-6, with C.J. Stroud’s 28.5 doing most of the lifting, and Keshia goes to 4-8.',
+      },
+      { type: 'heading', text: 'ON THE RECORD' },
+      {
+        type: 'paragraph',
+        text: 'Calls, made with total confidence, to be read back to me tomorrow by the people they concern.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Hubbard clears 16.4 and Jesse beats Jay, five straight. Jay will watch it happen with the defense that could have stopped it sitting on his bench, and that image is going to follow him into the final week like a dog he forgot he owned.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Mayfield throws Egbuka a touchdown, the only six points in league history that will make two men groan and cheer at the same time. Tyler is still the points leader at midnight, by whatever Bryce Young gives him. And Carolina wins in Tampa as the underdog and goes to 6-5, because I went oh-for-two on last Monday’s game and a man has to win one eventually.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Kickoff is 8:15. Jesse, root for Hubbard. Jay, root against him, and maybe go check your bench. Doug and Justin, you’re rooting for the same quarterback, so watch it together and see who flinches first. Mike, root for McMillan and also for Tyler, which you didn’t expect to do this year. The lab reopens Tuesday with the answers.',
+      },
+    ],
+  },
+  {
     slug: 'week-11-jesse-played-a-man-short',
     week: 11,
     title: 'Jesse Played A Man Short, And James Had A Spare In Storage',
