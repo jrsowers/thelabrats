@@ -124,6 +124,214 @@ export interface Recap {
 
 export const RECAPS: Recap[] = [
   {
+    slug: 'week-12-chenell-bought-the-whole-thanksgiving-table',
+    week: 12,
+    title: 'Chenell Bought The Whole Thanksgiving Table, And Jay Clinched By Losing',
+    summary:
+      'Chenell scored 212.4 with starters on both sides of a 39-38 Eagles win in Dallas. Rome Odunze caught a walk-off touchdown on Justin’s bench. Jay lost and clinched anyway, Jesse won his fifth straight, and I went four for four on Monday night. Four 6-6 teams, one chair, one week.',
+    publishedAt: '2026-12-01',
+    published: true,
+    coverImage: '/recaps/week-12.jpg',
+    coverAlt:
+      'A receiver in silhouette dives fully horizontal past the goalpost with the football stretched out in front of him, a defender trailing behind under floodlit haze.',
+    author: BURNER,
+    predictions: [
+      {
+        id: 'colin-beats-jesse',
+        claim: 'Colin beats Jesse in week 13 and ends the streak at five.',
+      },
+      {
+        id: 'tyler-beats-bree',
+        claim: 'Tyler beats Bree in week 13.',
+      },
+      {
+        id: 'evan-beats-keshia',
+        claim: 'Evan beats Keshia in week 13.',
+      },
+    ],
+    body: [
+      {
+        type: 'paragraph',
+        text: 'Subjects. On Thanksgiving night in Detroit, with three seconds on the clock, Caleb Williams threw a six-yard touchdown to Rome Odunze in the back corner of the end zone, and the Bears beat the Lions 39-35. It was Odunze’s second score of the night, and every point of it went straight onto Justin’s bench, where he finished with 23.7 in cold storage. The Bears tight end Justin did start, Colston Loveland, played in the same game and scored minus one.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Justin made that call before the turkey came out, and that’s the week. Thanksgiving asked twelve people to set lineups somewhere between the stuffing and the pie, and most of you set them like people who’d been at the stuffing. One of you set hers like a woman who had quietly bought the entire table. Chenell scored 212.4, three managers clinched playoff spots, one of them by losing, and I went four for four on Monday night, which I will be bringing up at intervals for the rest of my life.',
+      },
+      { type: 'heading', text: 'EAGLES 39, COWBOYS 38 — Chenell Has Stopped Picking Sides' },
+      {
+        type: 'paragraph',
+        text: 'Philadelphia trailed Dallas by 21 on Thanksgiving afternoon and won anyway, the biggest comeback in the holiday’s history, on a 59-yard Jake Elliott field goal with seven seconds left. Dallas got one more snap, and Dak Prescott threw it to Andrew Mukuba.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Here’s the problem for the other eleven of you. Dak gave Chenell 30.5 and the quarterback crown. Javonte Williams ran 29 times for 101 yards, scored three times in all, and gave her 31.8. And on the other sideline DeVonta Smith caught 11 balls for 200 yards and two touchdowns and gave her 39.5 and the receiver crown. The game was decided by one point, and Chenell took 101.8 out of it whichever way that point went.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Two weeks ago she started the Titans’ quarterback and the kicker who beat him. Last week she started both quarterbacks in the same game. This week it was one team’s quarterback and running back and the other team’s best receiver, which means she has stopped picking sides in football games altogether, like a divorce lawyer who represents both spouses and bills them by the hour. I don’t think it’s a strategy anymore. I think it’s a personality.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Then on Sunday Rhamondre Stevenson scored four touchdowns in New England’s 35-10 win over the Chargers and gave her 40.0 on an 11.6 projection, which is Fantasy Nostradamus, and seven of her starters beat their projection for Slay Girl Slay. She trailed Tyler by 48.6 and won by 44.4, which is Sweatin’ It Out, collected without any visible perspiration. And on Monday night Jalen Coker caught six balls for 162 yards and a score and put up 25.2 on her bench, which is The Understudy. Even her leftovers were a full meal.',
+      },
+      { type: 'heading', text: 'BEARS 39, LIONS 35 — The Best Game Of The Year Lost Twice' },
+      {
+        type: 'paragraph',
+        text: 'Jahmyr Gibbs ran 21 times for 205 yards and three touchdowns, the last of them a 70-yarder that put Detroit up eleven in the fourth quarter, and gave Jay 47.7, the best score by anybody in this league all week and The Prime Specimen. The Lions lost. Chicago scored 15 points in the last 7:20, Williams ran in a two-point conversion himself, and then he found Odunze in the corner.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Williams threw for 345 yards and gave Jesse 29.3, and Jesse was Jay’s opponent, so the quarterback who beat Jay’s best player on Thursday also helped beat Jay. Six of you had somebody in that game, and Tyler got 62.6 out of it, which, as we’ll see, wasn’t nearly enough.',
+      },
+      {
+        type: 'paragraph',
+        text: 'And Justin had three. Loveland finished below zero, Sam LaPorta scored 12.4 at flex for the team that lost, and Odunze, the only one of the three who caught a touchdown, never left the bench. I’ll come back to Justin. I want to do it properly.',
+      },
+      { type: 'heading', text: 'STEELERS 27, BRONCOS 5 — Evan Did It To Colin Personally' },
+      {
+        type: 'paragraph',
+        text: 'On Black Friday in Pittsburgh, the Steelers scored two defensive touchdowns off Bo Nix in the first half, one off a fumble and one on an interception Jalen Ramsey took back, and Nix finished 22 of 40 for 169 yards, no touchdowns, two picks and a lost fumble. The Steelers defense gave Evan 29.0 on an 8.5 projection and the defensive crown. Bo Nix gave Colin 3.5 on a 15.0 projection.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Evan and Colin were playing each other. That’s the part I need you to sit with. The single most efficient transfer of fantasy points in this league all week went directly from Colin’s lineup into Evan’s, in one stadium, with no middleman, like a man paying his own pickpocket by direct deposit. Evan won by 45.0, which is The Public Execution, and Colin slid from fourth to fifth, which is Free Fallin’.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Starting Nix was a defensible call. What I can’t defend is that Jacoby Brissett scored 16.4 on Colin’s bench a week after scoring 16.7 on that same bench, which makes him less a backup quarterback than an emergency axe behind glass that Colin walks past every Sunday and admires. Evan, meanwhile, had Mac Jones score 21.8 on his own bench, the second straight week a quarterback there has outscored the one he started. Geno Smith was projected higher, and Evan won by forty-five, so this once I’ll let it go.',
+      },
+      { type: 'heading', text: 'PANTHERS 38, BUCCANEERS 20 — I Went Four For Four, And I’d Like It Framed' },
+      {
+        type: 'paragraph',
+        text: 'Monday night in Tampa, Chuba Hubbard ran 25 times for 198 yards and three touchdowns, the first Panther ever to put up 150 and three in one game, and gave Jesse 42.0. Jesse needed 16.5. Bryce Young threw for 304 yards and two scores and gave Tyler 24.2, which keeps Tyler the league’s points leader, 1,702.6 to Chenell’s 1,680.6. Baker Mayfield threw one touchdown all night, an eight-yarder to Emeka Egbuka right before halftime, and Carolina won as the underdog and went to 6-5.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Those were my four Monday calls, word for word. Hubbard clears it, Mayfield finds Egbuka, Tyler keeps the points lead, Carolina wins in Tampa. Four for four. I have never in twelve weeks gone perfect on anything, including meals, and I want it noted that the moment I finally achieved scientific precision, I spent it on a 3-7 football team on a Monday night that nobody outside six households was watching.',
+      },
+      {
+        type: 'paragraph',
+        text: 'The Egbuka touchdown landed exactly as advertised, with four points to Doug for the throw and the catch to Justin. Doug won anyway, by 30.9, because Bucky Irving ran for 144 yards and two scores and gave him 28.7, which is how you turn a 0.2-point lead into a rout in one evening. And the Buccaneers defense, the one I spent Monday morning insisting Jay had left in the car instead of using to stop Hubbard, gave up 38 points and scored zero on his bench. Jay benched it correctly. It didn’t matter. Hold that thought.',
+      },
+      { type: 'heading', text: 'THE SCOREBOARD' },
+      {
+        type: 'paragraph',
+        text: 'The organized part. I’m in an excellent mood, so for once I’ll do it without complaining.',
+      },
+      {
+        type: 'scoreboard',
+        rows: [
+          { top: 'Da Reigning Champ', topScore: 212.4, bottom: 'Tyler’s Talented Team', bottomScore: 168.0, note: 'highest score of the week' },
+          { top: 'Mr. Anderson', topScore: 161.8, bottom: 'Dad Bod', bottomScore: 136.2 },
+          { top: 'Burrow My Burden', topScore: 158.9, bottom: 'Nix Pix a Puka Six', bottomScore: 113.9, note: 'largest margin of the week' },
+          { top: 'Soft Tissue Issues', topScore: 125.9, bottom: 'PKM Playmakers', bottomScore: 110.4 },
+          { top: 'Nobody Knows', topScore: 115.2, bottom: 'Substation Superstars', bottomScore: 84.3 },
+          { top: 'Bree’s Badass Boys', topScore: 90.9, bottom: 'All Bark, All Bite', bottomScore: 79.0, note: 'closest game of the week' },
+        ],
+      },
+      { type: 'heading', text: 'Jay Clinched A Playoff Spot By Losing, Which Is The Purest Thing He’s Ever Done' },
+      {
+        type: 'paragraph',
+        text: 'Jay lost by 25.6. He made nine roster moves to get there, which is The Galaxy Brain, and his week also included Breece Hall at 2.3 on a 12.3 projection and Mike Gesicki, signed this week, at 1.6. At the end of all of it he is 8-4 with a playoff place mathematically locked, because the rest of the table did the work while he was busy losing.',
+      },
+      {
+        type: 'paragraph',
+        text: 'I’ve been thinking about Jay in the car, and here’s where I’ve landed. All season he has won by standing in the right place. This week he stood in the right place, got hit by a bus, and the bus dropped him at the playoffs. He benched the right defense and it didn’t matter, owned the best player in the country and it didn’t matter, lost, and clinched. Jay isn’t a fantasy manager. He’s a weather vane that has worked out the wind only ever blows his way.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Which brings back my call from last Tuesday: Jesse beats Jay, five straight, and Jay carries a magic number of one into the final week. Jesse won his fifth straight. Jay carries no magic number into the final week, because he doesn’t need one. Half right, and the wrong half is the most Jay thing on this page.',
+      },
+      { type: 'heading', text: 'Justin Broke A Promise I Made On His Behalf' },
+      {
+        type: 'paragraph',
+        text: 'Justin is The Bench Bum, with 33.9 more available than he played, and most of it was Odunze. On Thursday morning Odunze was projected for 9.0, higher than both receivers Justin started, higher than Egbuka in the extra quarterback slot, and higher than LaPorta at flex. That wasn’t hindsight. It was on the screen.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Then on Sunday the quarterback slot went to Brock Purdy, who hadn’t practiced all week, was ruled out, and carried a projection of zero. He scored zero. In week 9 I wrote, on Justin’s behalf and without consulting him, that he would never again start a player projected for zero this season, and it held for exactly two Sundays. That call is dead and it’s mine. I’d take Justin’s losses too, but he’s carrying plenty. He’s 2-10 and eliminated, and Jonathan Taylor gave him 31.4 on a 13.0 projection in the one week it bought nothing, which is the most Justin gift a running back could possibly give.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Doug beat him 115.2 to 84.3, and that settles two more of my calls in one swing. Last Tuesday I had Justin winning and both of them going to 3-9. Wrong. In week 7 I said Doug would finish last in this league without finishing last in points, and Doug is now 4-8 with Justin unable to get past three wins, so Doug can’t finish last and that one dies too. Doug led by two tenths going into Monday and won by thirty, the most decisive thing he’s done since his forty-nine-move week in September.',
+      },
+      { type: 'heading', text: 'Tyler Scored 168.0, Lost By 44.4, And Kept The Crown Nobody Hands Out' },
+      {
+        type: 'paragraph',
+        text: 'Tyler posted the second-highest score of the week and lost by 44.4, which is The Bad Beat. He did it while starting Bhayshul Tuten at flex on a projection of zero, which returned zero, with Omarion Hampton scoring 18.9 on his bench. I’ll be fair about that: put Hampton in and Tyler still loses by 25.5. Against 212.4 there was no lineup on his roster that wins.',
+      },
+      {
+        type: 'paragraph',
+        text: 'My call last Tuesday was Tyler beats Chenell and stays the points leader. He lost by forty-four and leads the league in points by twenty-two, so that’s half right. First place is now out of his reach, which leaves my week 5 call, the most points and no crown, one Sunday from coming true, and my week 10 call, James outscoring Tyler, 50.8 points from it.',
+      },
+      { type: 'heading', text: 'The Rest Of The Lab' },
+      {
+        type: 'paragraph',
+        text: 'Bree won 90.9 to 79.0, which is The Cat Burglar and The Photo Finish, and C.J. Stroud was 31 percent of it, The One Man Army: 346 yards and two touchdowns while being sacked eight times, which is the most Bree way imaginable to get carried. She’s 6-6 and alive.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Keshia took The Dumpster Fire and The Socialist, 15.3 between her best starter and her worst, in the sense that everybody was equally quiet. Saquon Barkley played ten of twelve first-quarter snaps, was listed questionable to return with a stinger, and didn’t come back. My training in this area consists of a first-aid course I did not finish and a great deal of confidence. He gave her 0.7, and Matthew Stafford gave her 4.6 on a 19.1 projection in the same game Blake Corum ran for a career-high 184 yards and 27.5 points for Jesse.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Mike is The Mastermind, with only 2.7 left on his bench, and lost by 15.5: perfect, and not enough. Tommy DeVito started for New England with Drake Maye out and gave him 19.7, and Mason Rudolph started in Pittsburgh and gave him 11.7. Both were signed this week, and Mike’s starting quarterbacks are now exclusively men who did not expect to start, which means Mike reads the depth chart faster than the teams that print it.',
+      },
+      {
+        type: 'paragraph',
+        text: 'And James beat him on the back of Chris Rodriguez Jr., picked up this week for 21.8 and The Waiver Wire Wizard, plus Ka’imi Fairbairn’s 15.5 and the kicking crown. Ja’Marr Chase caught one ball for 15 yards in Cincinnati’s 19-9 win over New Orleans in the rain and gave him 2.0. James is 8-4, clinched, and has spent two weeks getting almost nothing from his best receiver and stepping over him like a sleeping dog.',
+      },
+      { type: 'heading', text: 'THE PLAYOFF FORECAST' },
+      {
+        type: 'paragraph',
+        text: 'Six places, one week. James, Jay and Chenell are 8-4 and clinched. Keshia, Doug and Justin are mathematically finished.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Here’s the collision. Colin plays Jesse, both 7-5, both with a magic number of one, both in control of their own fate. Whoever wins is in. Jesse is seeded higher, fourth to Colin’s fifth, and has won five straight. Colin just got publicly executed. ESPN has looked at all of that and given Colin 83.4 percent and Jesse 70.1, which is either deep wisdom or a machine that has not been watching the games. The loser drops to 7-6 and finds out what the tiebreakers think of him.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Below them, four teams at 6-6 and one chair. Tyler is sitting in it, sixth at 61.2 percent, with the most points in the league and no magic number, so even a win needs help. He plays Bree, eighth at 21.4. Mike is seventh at 22.0 and plays Jay, who has clinched and has nothing to play for, which in Jay’s case looks identical to every other week.',
+      },
+      {
+        type: 'paragraph',
+        text: 'And Evan is ninth, the lowest of the four, at 42.0 percent, nearly double Mike and Bree, because he has the fourth-most points in the league and plays Keshia, who is eliminated. He also starts Geno Smith, Tyler Warren and Spencer Shrader, and all three are on bye along with Fernando Mendoza on his bench, so the biggest lineup decision of Evan’s season has already been made for him, and it’s “change it.”',
+      },
+      {
+        type: 'paragraph',
+        text: 'Those are the numbers, and they came from a machine. The man reading them out is, after this week, 30 right, 20 wrong, four half-right and one void, which is the best he has ever been and still means you should check his work. The machine has never had a Monday like mine, and it doesn’t brag about it either, which is why nobody invites it anywhere.',
+      },
+      { type: 'heading', text: 'THE INVOICE' },
+      {
+        type: 'paragraph',
+        text: 'Ten calls came due. Monday’s four landed, as repeatedly mentioned, and Evan beat Colin, which makes five. Jesse beating Jay and Tyler beating Chenell both came back half right.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Three were simply wrong. Justin did not beat Doug, and neither of them is 3-9. Doug will not finish last. And Justin started a man projected for zero, which I’d promised the league he would never do again, without, in fairness to Justin, asking him.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Still open, with a week to go: Evan making the playoffs, Tyler’s points-and-no-crown, James outscoring Tyler, Bree and Mike in the top four, Evan out-moving everybody, Doug’s forty-move week, and Jesse’s dangerous roster from week 1, which five straight wins are making look obvious.',
+      },
+      { type: 'heading', text: 'FINDINGS' },
+      {
+        type: 'paragraph',
+        text: 'Three calls for the final week, checked against the bye list first so that none of them is decided by the calendar.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Colin beats Jesse and ends the streak at five, because the simulation believes in him and so, for reasons I can’t fully defend, do I. Tyler beats Bree. And Evan beats Keshia, on the condition that he opens the app at some point before kickoff.',
+      },
+      {
+        type: 'paragraph',
+        text: 'The laboratory is closed. Evan, three of your starters have the week off, and that is not a strategy. Colin and Jesse, it’s a play-in game now, so act like it. Tyler, start somebody with a projection. Jay, keep standing there; I’ve stopped pretending to understand it. Chenell, leave a little football for the rest of the table. One more Sunday, and then the lab finds out who gets to keep playing.',
+      },
+    ],
+  },
+  {
     slug: 'week-12-jay-benched-the-defense-that-has-to-stop-jesse',
     series: 'miracles',
     week: 12,
@@ -140,18 +348,30 @@ export const RECAPS: Recap[] = [
       {
         id: 'hubbard-clears-jay',
         claim: 'Chuba Hubbard scores more than 16.4 and Jesse beats Jay, five straight.',
+        verdict: 'correct',
+        resolvedWeek: 12,
+        resolution: 'Hubbard ran for 198 yards and three touchdowns and scored 42.0. Jesse beat Jay by 25.6, five straight.',
       },
       {
         id: 'mayfield-to-egbuka',
         claim: 'Baker Mayfield throws Emeka Egbuka a touchdown tonight.',
+        verdict: 'correct',
+        resolvedWeek: 12,
+        resolution: 'An eight-yarder right before halftime, Mayfield’s only touchdown of the night. Four points to Doug, the catch to Justin.',
       },
       {
         id: 'tyler-keeps-points-lead',
         claim: 'Tyler is still the league’s points leader at midnight.',
+        verdict: 'correct',
+        resolvedWeek: 12,
+        resolution: 'Bryce Young gave him 24.2. Tyler finished the week on 1,702.6 to Chenell’s 1,680.6.',
       },
       {
         id: 'panthers-win-mnf',
         claim: 'Carolina wins in Tampa as the underdog and goes to 6-5.',
+        verdict: 'correct',
+        resolvedWeek: 12,
+        resolution: 'Carolina won 38-20 in Tampa and went to 6-5. Four for four on the Monday.',
       },
     ],
     body: [
@@ -279,18 +499,30 @@ export const RECAPS: Recap[] = [
       {
         id: 'jesse-beats-jay',
         claim: 'Jesse beats Jay in week 12. Five straight, and Jay carries a magic number of one into the final week.',
+        verdict: 'partial',
+        resolvedWeek: 12,
+        resolution: 'Jesse won, five straight. Jay carries no magic number into the final week, because he clinched anyway.',
       },
       {
         id: 'tyler-beats-chenell',
         claim: 'Tyler beats Chenell in week 12 and is still the league’s points leader afterward.',
+        verdict: 'partial',
+        resolvedWeek: 12,
+        resolution: 'Chenell won by 44.4, but Tyler is still the points leader, by 22.0.',
       },
       {
         id: 'justin-beats-doug',
         claim: 'Justin beats Doug in week 12, and both of them go into the final week at 3-9.',
+        verdict: 'wrong',
+        resolvedWeek: 12,
+        resolution: 'Doug won 115.2 to 84.3. Doug is 4-8 and Justin 2-10.',
       },
       {
         id: 'evan-beats-colin',
         claim: 'Evan beats Colin in week 12.',
+        verdict: 'correct',
+        resolvedWeek: 12,
+        resolution: 'By 45.0, with the Steelers defense scoring two touchdowns off Colin’s quarterback.',
       },
     ],
     body: [
@@ -1011,6 +1243,9 @@ export const RECAPS: Recap[] = [
       {
         id: 'justin-sets-lineup',
         claim: 'Justin does not start another player projected for zero this season.',
+        verdict: 'wrong',
+        resolvedWeek: 12,
+        resolution: 'Brock Purdy, ruled out and projected for zero, started at quarterback in week 12 and scored zero. It held for two Sundays.',
       },
     ],
     body: [
@@ -1692,6 +1927,9 @@ export const RECAPS: Recap[] = [
       {
         id: 'doug-last-not-in-points',
         claim: 'Doug finishes last in this league and does not finish last in points scored.',
+        verdict: 'wrong',
+        resolvedWeek: 12,
+        resolution: 'Doug beat Justin in week 12 and is 4-8 to Justin’s 2-10, so Doug cannot finish last.',
       },
     ],
     body: [

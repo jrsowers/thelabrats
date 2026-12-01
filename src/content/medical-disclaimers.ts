@@ -124,6 +124,21 @@ export const MEDICAL_DISCLAIMERS: MedicalDisclaimer[] = [
     line: 'I own exactly one stethoscope and I bought it at a Halloween store, so I’ll be leaving that there.',
     fingerprint: /Halloween store/i,
   },
+  {
+    id: 'parking-garage',
+    line: 'The only medical facility I have ever been inside was its parking garage, and I was asked to leave that too.',
+    fingerprint: /parking garage/i,
+  },
+  {
+    id: 'webmd',
+    line: 'Everything I know about this comes from a search engine that once told me a headache was three separate diseases, so I will stop there.',
+    fingerprint: /three separate diseases/i,
+  },
+  {
+    id: 'board-certified',
+    line: 'I am board-certified in nothing, a credential I earned honestly and intend to respect right here.',
+    fingerprint: /board-certified in nothing/i,
+  },
 ]
 
 /**
