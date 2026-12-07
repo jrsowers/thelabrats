@@ -139,6 +139,11 @@ export const MEDICAL_DISCLAIMERS: MedicalDisclaimer[] = [
     line: 'I am board-certified in nothing, a credential I earned honestly and intend to respect right here.',
     fingerprint: /board-certified in nothing/i,
   },
+  {
+    id: 'drove-past',
+    line: 'The closest I have come to medical school is driving past one, slowly, so that’s where the hip report ends.',
+    fingerprint: /driving past one/i,
+  },
 ]
 
 /**

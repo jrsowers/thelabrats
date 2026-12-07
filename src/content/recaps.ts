@@ -124,6 +124,155 @@ export interface Recap {
 
 export const RECAPS: Recap[] = [
   {
+    slug: 'week-13-bree-needs-jays-receivers',
+    series: 'miracles',
+    week: 13,
+    title: 'Bree’s Whole Season Belongs To Jay’s Receivers, And Jay Doesn’t Need Anything',
+    summary:
+      'Cowboys at Seahawks settles the last playoff seat and both byes. Bree needs CeeDee Lamb and Cooper Kupp to put up 60.4 for Jay, who is already in. Chenell needs 24.8 from Dak and Javonte for a bye, Doug needs 15.7 from a kicker and the Seattle defense to knock James off the top seed, and Evan needs 6.4 for a win that buys him nothing.',
+    publishedAt: '2026-12-07',
+    published: true,
+    author: BURNER,
+    coverImage: '/recaps/week-13-miracles.jpg',
+    coverAlt:
+      'A lone hooded figure in silhouette sits high in empty, rain-soaked stadium seats with hands clasped at the mouth, floodlight beams cutting through the haze above a distant field.',
+    predictions: [
+      {
+        id: 'chenell-gets-the-bye',
+        claim: 'Dak Prescott and Javonte Williams clear 24.8, Chenell beats Justin and takes a first-round bye.',
+      },
+      {
+        id: 'chenell-takes-points-title',
+        claim: 'Dak and Javonte clear 29.1 too, and Chenell passes Tyler for the season points title.',
+      },
+      {
+        id: 'james-holds-top-seed',
+        claim: 'Brandon Aubrey and the Seahawks defense stay under 15.7, James beats Doug and is the No. 1 seed.',
+      },
+      {
+        id: 'mike-takes-last-chair',
+        claim: 'Lamb and Kupp do not find 60.4 for Jay, so Mike is the sixth seed and Bree is out at 7-6.',
+      },
+      {
+        id: 'jsn-clears-evan',
+        claim: 'Jaxon Smith-Njigba clears 6.4 on his own and Evan beats Keshia, for nothing.',
+      },
+    ],
+    body: [
+      {
+        type: 'paragraph',
+        text: 'Subjects. Bree’s game is finished: 105.7 to Tyler’s 103.9, the closest score in the league this week, with nobody left on either side. That puts Bree at 7-6 on the last night of the regular season, having done every single thing that was asked of her, and her season now belongs entirely to Jay, who clinched a week ago, has nothing to play for, and has two receivers left.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Cowboys at Seahawks, 8:15 Eastern in Seattle, is carrying the whole league tonight: the last playoff chair, both first-round byes, the top seed and the season points title. Five of you have players in it, and most of the rest are watching as if they did. Dallas comes in 5-7, Seattle comes in 6-5 and a game back in the NFC wild-card race, favored by 6.5 at home with a total of 51.5, which for at least four managers is the most important number in this post.',
+      },
+      { type: 'heading', text: 'THE BOARD, AS OF THIS MORNING' },
+      {
+        type: 'paragraph',
+        text: 'The organized part, which I’m doing under protest. Two rows are settled, one needs an act of God with a fantasy account, and three are genuinely alive.',
+      },
+      {
+        type: 'scoreboard',
+        live: true,
+        rows: [
+          { top: 'PKM Playmakers', topScore: 141.1, bottom: 'Dad Bod', bottomScore: 80.8, note: 'Mike has nobody. Jay has CeeDee Lamb and Cooper Kupp.' },
+          { top: 'Substation Superstars', topScore: 121.5, bottom: 'Da Reigning Champ', bottomScore: 96.8, note: 'Justin has nobody. Chenell has Dak Prescott and Javonte Williams.' },
+          { top: 'All Bark, All Bite', topScore: 121.0, bottom: 'Burrow My Burden', bottomScore: 114.7, note: 'Keshia has nobody. Evan has Jaxon Smith-Njigba and Emanuel Wilson.' },
+          { top: 'Mr. Anderson', topScore: 119.8, bottom: 'Nix Pix a Puka Six', bottomScore: 106.6, note: 'Colin has nobody. Jesse has Zach Charbonnet.' },
+          { top: 'Soft Tissue Issues', topScore: 119.3, bottom: 'Nobody Knows', bottomScore: 103.7, note: 'James has nobody. Doug has Brandon Aubrey and the Seahawks D/ST.' },
+          { top: 'Bree’s Badass Boys', topScore: 105.7, bottom: 'Tyler’s Talented Team', bottomScore: 103.9, note: 'nobody left on either side' },
+        ],
+      },
+      { type: 'heading', text: 'THE LAST CHAIR: Bree Needs 60.4 From Jay’s Receivers, And Jay Is Already Home' },
+      {
+        type: 'paragraph',
+        text: 'I ran every outcome through the same head-to-head tiebreakers the standings page uses, and here is what came out. James, Jay, Chenell and Jesse are in. Colin is in, and fifth, whatever happens tonight. That leaves one chair, two teams at 7-6 standing next to it, and Mike already sitting in it.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Mike leads Jay 141.1 to 80.8 and has nobody left. Jay has CeeDee Lamb, projected 16.8, and Cooper Kupp, projected 6.9. If those two put up 60.4 between them, Jay wins, Mike drops to 6-7, and Bree is the sixth seed. If they don’t, Mike is in and Bree goes home with a winning record and a story nobody at Thanksgiving next year is going to want to hear.',
+      },
+      {
+        type: 'paragraph',
+        text: 'For two weeks I’ve described Jay as a weather vane who has worked out that the wind only ever blows his way. Tonight Bree needs that wind to blow sixty points through Jay’s lineup for no reason at all, which is like asking the man who already won the raffle to keep buying tickets on your behalf, and to be thrilled about it, and to do it in Seattle in December.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Kupp was limited on Thursday with a hip injury and sat out Friday’s practice, and he has since been cleared and taken off the injury report. The closest I have come to medical school is driving past one, slowly, so that’s where the hip report ends.',
+      },
+      {
+        type: 'paragraph',
+        text: 'And look at who’s actually fighting over this chair. Mike has the second-fewest points in the league, Bree has the third-fewest, and the man with the most points in the league is already out. The last playoff spot goes to whichever of the two is luckier with a Cowboys receiver, which I’d call a flaw in the experimental design if it weren’t the best thing that has ever happened to it.',
+      },
+      { type: 'heading', text: 'THE BYES: Chenell Needs 24.8 From Dallas, And Doug’s Defense Is Standing In The Way' },
+      {
+        type: 'paragraph',
+        text: 'The top two seeds skip the first round, and three people want those two weeks off. Chenell trails Justin 121.5 to 96.8 and has Dak Prescott, projected 21.5, and Javonte Williams, projected 13.7. She needs 24.8 to win outright, and a win takes her to 9-4 with a bye guaranteed no matter what else happens tonight.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Justin is 2-10, eliminated, has nobody left, and has exactly one thing he can still do to this league, which is be 24.7 points of inconvenience to the defending champion. For three straight weeks Chenell has started players on both sides of the same game. Tonight she has only Dallas, which means she has finally picked a side, and the side she picked is the 5-7 road underdog.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Then there’s James, who leads Doug 119.3 to 103.7 with nobody left. Doug has Brandon Aubrey, projected 9.6, and the Seahawks defense, projected 6.1, and ESPN has him winning by a tenth of a point. He needs 15.7. If James holds, he’s the No. 1 seed in every version of tonight. If Doug gets there, James falls to 8-5, second if Chenell loses and third if she wins.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Here’s why this is the best matchup on the board. Doug’s defense is the one whose entire job is stopping Dak and Javonte, which is Chenell’s job description in reverse. A Seattle defense that keeps Dallas out of the end zone wins Doug his game and takes Chenell’s bye in the same motion, and the man who walks away with the top seed in that world is Jesse, who has a single Seattle running back left and doesn’t need him for anything.',
+      },
+      {
+        type: 'paragraph',
+        text: 'So for one night only, James and Chenell want exactly the same thing: Dallas touchdowns. Not field goals, because every field goal pays Aubrey, but touchdowns, each one costing Doug’s defense far more than the single extra point it hands his kicker. If they both get what they want, they take both byes and Jesse plays on wild-card weekend. Jesse wants Seattle’s defense to have the game of its life. Doug, at 4-8, gets to decide the top seed with a kicker, which is the most power he has held all season.',
+      },
+      { type: 'heading', text: 'THE WIN THAT BUYS NOTHING: Evan Needs 6.4, And It Doesn’t Matter' },
+      {
+        type: 'paragraph',
+        text: 'Keshia leads Evan 121.0 to 114.7 with nobody left. Evan has Jaxon Smith-Njigba, projected 21.0, and Emanuel Wilson, projected 8.2, and needs 6.4. Seattle has lost Jadarian Price for the season with a knee injury, so the backfield belongs to Zach Charbonnet and Wilson.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Here’s the cruelty. Run a 7-6 Evan through the head-to-head tiebreakers and he finishes seventh or eighth, so he’s out with the fourth-most points in the league whether Smith-Njigba catches one ball or twelve. Last Tuesday I called Evan beating Keshia, and that one is alive. My call that Evan makes the playoffs dies tonight no matter what happens, which is the cleanest way I’ve ever been wrong: no suspense, just paperwork.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Evan is playing for pride now, and for my record, and if I’m honest, mostly for my record.',
+      },
+      { type: 'heading', text: 'THE POINTS CROWN: Tyler Has The Most Points And No Chair, Unless Dallas Takes That Too' },
+      {
+        type: 'paragraph',
+        text: 'Tyler’s season is finished: 103.9 to Bree’s 105.7, a margin of 1.8 with nobody left on either side, and he’s 6-7 and out. I called Tyler beating Bree last Tuesday. I’ll be eating that one on Tuesday, and I’d like it known in advance that it was within two points, which is not a defense, just a fact.',
+      },
+      {
+        type: 'paragraph',
+        text: 'But Tyler still leads the league in points, 1,806.5 to Chenell’s 1,777.4. Back in week 5 I said Tyler would finish with the most points and no crown, and the second half of that is now done. The first half belongs to Dallas. Chenell needs 24.8 from Dak and Javonte for her bye and 29.1 to take the points title, two numbers 4.3 apart, so the most likely version of tonight hands Chenell a bye and Tyler’s trophy within about one Dallas drive of each other.',
+      },
+      { type: 'heading', text: 'THE FORMALITIES' },
+      {
+        type: 'paragraph',
+        text: 'Jesse leads Colin 119.8 to 106.6, Colin has nobody left, and Jesse has Charbonnet for decoration. That makes my call that Colin ends the streak a dead letter, and the play-in game I sold last Tuesday as a duel to the death turns out to be a seeding argument, because both of them are in whatever happens.',
+      },
+      { type: 'heading', text: 'ON THE RECORD' },
+      {
+        type: 'paragraph',
+        text: 'I went four for four last Monday, and I’m aware the correct response is to stop. I’m not going to stop.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Dak and Javonte clear 24.8, Chenell beats Justin, and she gets her bye. They clear 29.1 as well, and Chenell takes the points title off Tyler on the same night, because she has never once in this league left anything on the table for anybody. Aubrey and the Seattle defense stay under 15.7, and James is the No. 1 seed, which sends Jesse to wild-card weekend with six straight wins and nothing to show for them but a fight.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Lamb and Kupp do not find 60.4, so Mike takes the last chair and Bree is out at 7-6. And Smith-Njigba clears 6.4 on his own, Evan beats Keshia, and it gets him exactly nothing, which I will be counting as a win.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Kickoff is 8:15 Eastern. James and Chenell, root for Dallas touchdowns, and specifically not field goals. Jesse, root for the Seattle defense, which is all that stands between you and a week off. Bree, root for Jay, a sentence I never expected to write. Mike, sit very still. The lab reopens Tuesday with a bracket.',
+      },
+    ],
+  },
+  {
     slug: 'week-12-chenell-bought-the-whole-thanksgiving-table',
     week: 12,
     title: 'Chenell Bought The Whole Thanksgiving Table, And Jay Clinched By Losing',
