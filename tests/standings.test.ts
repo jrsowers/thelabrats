@@ -105,20 +105,34 @@ describe('head-to-head tiebreaker', () => {
   })
 
   it('uses a mini round-robin for a three-way tie', () => {
-    // Teams 1, 2 and 3 all finish 2-1 having each played the others.
+    // Teams 1, 2 and 3 all finish 2-2, each having played the other two once.
     // Inside the group: 1 goes 2-0, 2 goes 1-1, 3 goes 0-2.
+    //
+    // The outside games are not padding. They equalize the records — without
+    // them these teams finish 2-1, 1-2 and 0-3 and there is no tie to break,
+    // which is how this test passed for a season without exercising the rule.
+    // They also give team 3 the most points in the league, so points-for would
+    // reverse the order and only head-to-head produces [1, 2, 3].
+    //
+    // Two outside opponents, not one: a single opponent absorbing all six of
+    // these results finishes 3-3 itself, joins the tie as a fourth team, and
+    // breaks the equal-meetings precondition it was supposed to set up.
+    const wider: TeamMeta[] = [1, 2, 3, 4, 5].map((id) => ({ seasonTeamId: id, name: `Team ${id}` }))
     const games = [
       game(1, 1, 2, 120, 100), // 1 beats 2
       game(2, 1, 3, 120, 100), // 1 beats 3
       game(3, 2, 3, 120, 100), // 2 beats 3
-      game(4, 1, 4, 80, 150),  // everyone drops one outside the group
-      game(5, 2, 4, 80, 150),
-      game(6, 3, 4, 80, 150),
+      game(4, 4, 1, 150, 80), game(5, 4, 1, 150, 80),   // 1 drops two
+      game(6, 2, 4, 150, 80), game(7, 5, 2, 150, 80),   // 2 splits two
+      game(8, 3, 5, 400, 100), game(9, 3, 5, 400, 100), // 3 wins two, huge
     ]
-    const order = computeStandings(games, teams, 6)
-      .filter((r) => r.seasonTeamId !== 4)
-      .map((r) => r.seasonTeamId)
-    expect(order).toEqual([1, 2, 3])
+    const rows = computeStandings(games, wider, 9)
+      .filter((r) => r.seasonTeamId !== 4 && r.seasonTeamId !== 5)
+    expect(rows.map((r) => r.wins)).toEqual([2, 2, 2])
+    expect(rows.map((r) => r.seasonTeamId)).toEqual([1, 2, 3])
+    expect(rows[0].tiebreakKind).toBe('HEAD_TO_HEAD')
+    // Points for would have said the opposite.
+    expect(rows[2].pointsFor).toBeGreaterThan(rows[0].pointsFor)
   })
 
   it('falls back to points for when tied teams never met', () => {
@@ -456,5 +470,203 @@ describe('movement is withheld when two weeks cannot share a rulebook', () => {
     for (const c of out.changes) {
       expect(c.from - c.to).toBe(out.movement.get(c.seasonTeamId))
     }
+  })
+})
+
+/* ============================================================
+   ESPN's tiebreak rule, pinned to the season that exposed it
+   ============================================================ */
+
+/**
+ * The 2026 regular season ended with four teams on 7-6 and two playoff places
+ * left. The engine got it wrong, and the way it was wrong is worth preserving:
+ * it scored one mini round-robin across the whole group and sorted once, which
+ * disagreed with ESPN on SEVEN of twelve seeds and would have put Mike in the
+ * playoffs instead of Evan. Only `reconcileWithEspn` handing the order to
+ * ESPN's own seeds kept the wrong table off the site.
+ *
+ * ESPN's actual rule has two parts the old code had neither of:
+ *
+ *   1. Head-to-head applies only when every pair in the group has met the SAME
+ *      number of times. These four had not — Evan and Colin played four games
+ *      inside the group, Mike and Bree three.
+ *   2. The tie is resolved ONE SEED AT A TIME. Removing a team can change
+ *      whether head-to-head is available to whoever is left.
+ *
+ * So two different rules decided the two teams that got in: Evan took the fifth
+ * seed on total points while 1-3 head-to-head against the teams he was placed
+ * above, and Colin took the sixth on head-to-head with the second-fewest points
+ * of the four. No single sort over the group produces that order — which is the
+ * whole reason this cannot be a comparator.
+ */
+describe('the 2026 four-way tie for the last two playoff places', () => {
+  const EVAN = 1, COLIN = 2, MIKE = 3, BREE = 4
+
+  /** Every game the four played against each other, verbatim. */
+  const GROUP_GAMES: StandingsInput[] = [
+    game(1, COLIN, EVAN, 118.12, 102.38),
+    game(3, COLIN, MIKE, 143.34, 92.26),
+    game(3, BREE, EVAN, 125.40, 115.06),
+    game(5, BREE, MIKE, 95.14, 122.14),
+    game(6, MIKE, EVAN, 113.50, 91.46),
+    game(11, COLIN, BREE, 114.28, 98.66),
+    game(12, EVAN, COLIN, 158.86, 113.88),
+  ]
+
+  /** Where each of them actually finished the regular season. */
+  const FINAL: Record<number, { wins: number; losses: number; pointsFor: number }> = {
+    [EVAN]: { wins: 7, losses: 6, pointsFor: 1780.04 },
+    [COLIN]: { wins: 7, losses: 6, pointsFor: 1615.94 },
+    [MIKE]: { wins: 7, losses: 6, pointsFor: 1389.14 },
+    [BREE]: { wins: 7, losses: 6, pointsFor: 1522.74 },
+  }
+
+  /**
+   * Pad each team out to its real 13-game record and real points-for total with
+   * games against throwaway opponents, so the fixture carries the season's
+   * actual numbers rather than numbers chosen to make a point. Each filler
+   * opponent is used once, so none of them lands on 7-6 and joins the tie.
+   * Arithmetic in cents, because floating-point sums of 1780.04 do not land.
+   */
+  const build = () => {
+    const games = [...GROUP_GAMES]
+    const extras: TeamMeta[] = []
+    let filler = 100
+
+    for (const id of [EVAN, COLIN, MIKE, BREE]) {
+      const own = GROUP_GAMES.filter((g) => g.homeTeamId === id || g.awayTeamId === id)
+      let wins = 0, losses = 0, cents = 0
+      for (const g of own) {
+        const mine = g.homeTeamId === id ? g.homeScore : g.awayScore
+        const theirs = g.homeTeamId === id ? g.awayScore : g.homeScore
+        cents += Math.round(mine * 100)
+        if (mine > theirs) wins++
+        else losses++
+      }
+
+      const need = FINAL[id]
+      const addWins = need.wins - wins
+      const addLosses = need.losses - losses
+      const n = addWins + addLosses
+      let remaining = Math.round(need.pointsFor * 100) - cents
+      const per = Math.floor(remaining / n)
+
+      for (let k = 0; k < n; k++) {
+        const mine = (k === n - 1 ? remaining : per) / 100
+        remaining -= Math.round(mine * 100)
+        const opponent = filler++
+        extras.push({ seasonTeamId: opponent, name: `Filler ${opponent}` })
+        // A win scores one point more than the opponent, a loss one less.
+        const theirs = k < addWins ? mine - 1 : mine + 1
+        games.push(game(13, id, opponent, mine, theirs))
+      }
+    }
+
+    const metas: TeamMeta[] = [
+      ...[EVAN, COLIN, MIKE, BREE].map((id) => ({ seasonTeamId: id, name: `Team ${id}` })),
+      ...extras,
+    ]
+    return { games, metas }
+  }
+
+  const standings = () => {
+    const { games, metas } = build()
+    const rows = computeStandings(games, metas, 13)
+    return rows.filter((r) => [EVAN, COLIN, MIKE, BREE].includes(r.seasonTeamId))
+  }
+
+  it('reproduces the real records and points-for totals', () => {
+    // Guards the fixture: if the padding drifts, every assertion below is
+    // testing a season that did not happen.
+    for (const row of standings()) {
+      const want = FINAL[row.seasonTeamId]
+      expect(row.wins, `wins for ${row.seasonTeamId}`).toBe(want.wins)
+      expect(row.losses, `losses for ${row.seasonTeamId}`).toBe(want.losses)
+      expect(row.pointsFor, `points for ${row.seasonTeamId}`).toBeCloseTo(want.pointsFor, 2)
+    }
+  })
+
+  it('seeds them exactly as ESPN did: Evan, Colin, Mike, Bree', () => {
+    expect(standings().map((r) => r.seasonTeamId)).toEqual([EVAN, COLIN, MIKE, BREE])
+  })
+
+  it('is not the order a single sort produces, either way', () => {
+    const order = standings().map((r) => r.seasonTeamId)
+    // Points for alone would be Evan, Colin, Bree, Mike — Mike and Bree swapped.
+    expect(order).not.toEqual([EVAN, COLIN, BREE, MIKE])
+    // One mini round-robin across all four would be Colin, Mike, Evan, Bree,
+    // which is what the old implementation did and is wrong at the cut line.
+    expect(order).not.toEqual([COLIN, MIKE, EVAN, BREE])
+  })
+
+  it('puts Evan in on points because the four had not met equally', () => {
+    const evan = standings()[0]
+    expect(evan.seasonTeamId).toBe(EVAN)
+    expect(evan.tiebreakKind).toBe('POINTS_FOR')
+  })
+
+  it('never shows a head-to-head note for a team head-to-head did not place', () => {
+    // The visible bug: Evan held the fifth seed captioned "Head-to-head 1-3 vs
+    // tied teams" while Colin sat below him reading 3-1. A caption that
+    // contradicts the order it sits in is worse than no caption.
+    const evan = standings()[0]
+    expect(evan.tiebreakNote ?? '').not.toMatch(/head-to-head/i)
+  })
+
+  it('puts Colin in on head-to-head once Evan is out of the group', () => {
+    // The three left had each played the other two exactly twice, so the rule
+    // that was unavailable to the four of them was available to the three.
+    const colin = standings()[1]
+    expect(colin.seasonTeamId).toBe(COLIN)
+    expect(colin.tiebreakKind).toBe('HEAD_TO_HEAD')
+    expect(colin.tiebreakNote).toMatch(/2-0/)
+  })
+
+  it('separates Mike and Bree on the one game they played', () => {
+    // Bree outscored Mike by 133.60 across the season and finished behind him
+    // on week 5 alone. That is the rule working, not the rule failing.
+    const [mike, bree] = standings().slice(2)
+    expect(mike.seasonTeamId).toBe(MIKE)
+    expect(bree.seasonTeamId).toBe(BREE)
+    expect(bree.pointsFor).toBeGreaterThan(mike.pointsFor)
+    expect(mike.tiebreakKind).toBe('HEAD_TO_HEAD')
+    expect(mike.tiebreakNote).toMatch(/1-0/)
+  })
+})
+
+describe('the equal-meetings precondition', () => {
+  it('falls through to points for when one pair has met twice and another once', () => {
+    // Teams 1, 2 and 3 all finish 2-2. Teams 1 and 2 met twice, the other
+    // pairs once, so the mini round-robin is built on unequal games and ESPN
+    // does not use it. Team 3 has the fewest head-to-head wins AND the most
+    // points, so the two rules disagree and the assertion is meaningful.
+    const games = [
+      game(1, 1, 2, 120, 100), // 1 beats 2
+      game(2, 2, 1, 120, 100), // 2 beats 1
+      game(3, 1, 3, 120, 100), // 1 beats 3
+      game(4, 2, 3, 120, 100), // 2 beats 3
+      game(5, 3, 4, 400, 100), // 3 wins big outside the group
+      game(6, 3, 4, 400, 100),
+      game(7, 1, 4, 100, 120), game(8, 2, 4, 100, 120),
+    ]
+    const rows = computeStandings(games, teams, 8).filter((r) => r.seasonTeamId !== 4)
+    expect(rows[0].seasonTeamId).toBe(3)
+    expect(rows[0].tiebreakKind).toBe('POINTS_FOR')
+  })
+
+  it('credits points for, not head-to-head, when an even round-robin settles nothing', () => {
+    // 1 and 2 split their two meetings, so head-to-head is available and
+    // decides nothing. The note must say what actually placed them.
+    const games = [
+      game(1, 1, 2, 120, 100),
+      game(2, 2, 1, 120, 100),
+      game(3, 1, 3, 200, 100),
+      game(4, 2, 3, 150, 100),
+    ]
+    const rows = computeStandings(games, teams, 4)
+    const top = rows.find((r) => r.seasonTeamId === 1)!
+    expect(rows.findIndex((r) => r.seasonTeamId === 1))
+      .toBeLessThan(rows.findIndex((r) => r.seasonTeamId === 2))
+    expect(top.tiebreakKind).toBe('POINTS_FOR')
   })
 })

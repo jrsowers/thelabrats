@@ -1569,3 +1569,54 @@ than a misleading 0%.
 ESPN publishes a number the league can see in ESPN's own UI, display THAT
 number. A locally derived equivalent will differ, and the league will trust
 ESPN — correctly.
+
+## 2026-12-08 — The standings engine implements ESPN's tiebreak rule, not a sort
+
+The 2026 regular season ended with four teams on 7-6 and two playoff places
+left. Our engine ranked them Colin, Mike, Evan, Bree. ESPN ranked them Evan,
+Colin, Mike, Bree. Across the full table we disagreed on **seven of twelve
+seeds**, and at the cut line we had the wrong team in the playoffs.
+
+Nothing wrong shipped, because `reconcileWithEspn` hands ordering to ESPN's own
+seeds once they are complete. That guard was written on the premise that "ESPN
+owns the tiebreaker rulebook" — and it is the only reason a season of wrong
+arithmetic never reached a reader.
+
+**What we had wrong.** `breakTie` scored one mini round-robin across the whole
+tied group and sorted once. ESPN does two things that cannot be expressed that
+way:
+
+1. **Head-to-head has a precondition.** It applies only when every pair in the
+   group has met the same number of times. A twelve-team schedule plays some
+   pairs twice and some once, so a four-way tie routinely contains teams with
+   four intra-group games and teams with three — and a mini round-robin over an
+   uneven set compares records built from different numbers of games.
+2. **Ties resolve one seed at a time.** Awarding a seed and dropping that team
+   out can change whether head-to-head is available to whoever is left.
+
+Both parts were needed to explain the season. The four had met 4/4/3/3 times,
+so head-to-head did not apply and points for gave Evan the fifth seed — while
+he was 1-3 head-to-head against the teams he was placed above. Remove him and
+the remaining three had each played the other two exactly twice, so head-to-head
+switched back on and gave Colin the last place at 2-0 with the second-fewest
+points of the four. **Two different rules decided the two teams that got in.**
+
+The modelled rule now reproduces all twelve of ESPN's final seeds exactly, which
+is the evidence this is ESPN's rule and not a story that happens to fit: only
+this rule puts Mike above Bree while Evan leads Colin.
+
+**The visible symptom**, and the reason this was worth finding: the site took
+its order from ESPN but its tiebreak captions from us, so `/standings` rendered
+contradictions — the top seed captioned "Head-to-head 0-3 vs tied teams", and
+Evan above Colin reading 1-3 against Colin's 3-1. A caption that argues with the
+order it sits in is worse than no caption.
+
+**Also fixed:** the existing "uses a mini round-robin for a three-way tie" test
+had been passing without exercising the rule. Its teams finished 2-1, 1-2 and
+0-3 — there was no tie in it. It now builds a real one, and needs two outside
+opponents to do so, because a single opponent absorbing those results finishes
+.500 itself and joins the tie.
+
+The season's tie is pinned as a fixture in `tests/standings.test.ts`, carrying
+the real records, the real points-for totals and the seven real games the four
+played against each other.

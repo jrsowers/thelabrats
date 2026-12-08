@@ -54,76 +54,143 @@ const isCounted = (m: StandingsInput, throughWeek: number) =>
  */
 function headToHead(
   matchups: StandingsInput[], a: number, b: number, throughWeek: number,
-): { aWins: number; bWins: number; played: number } {
-  let aWins = 0, bWins = 0, played = 0
+): { aWins: number; bWins: number; ties: number; played: number } {
+  let aWins = 0, bWins = 0, ties = 0, played = 0
   for (const m of matchups) {
     if (!isCounted(m, throughWeek)) continue
     const pair =
       (m.homeTeamId === a && m.awayTeamId === b) || (m.homeTeamId === b && m.awayTeamId === a)
     if (!pair) continue
     played++
-    if (m.homeScore === m.awayScore) continue
+    if (m.homeScore === m.awayScore) { ties++; continue }
     const winner = m.homeScore > m.awayScore ? m.homeTeamId : m.awayTeamId
     if (winner === a) aWins++
     else bWins++
   }
-  return { aWins, bWins, played }
+  return { aWins, bWins, ties, played }
+}
+
+/** A team's record against only the other teams in a tied group. */
+function recordWithin(
+  team: StandingsRow, pool: StandingsRow[], matchups: StandingsInput[], throughWeek: number,
+): { wins: number; losses: number; ties: number; points: number } {
+  let wins = 0, losses = 0, ties = 0
+  for (const other of pool) {
+    if (other.seasonTeamId === team.seasonTeamId) continue
+    const r = headToHead(matchups, team.seasonTeamId, other.seasonTeamId, throughWeek)
+    wins += r.aWins
+    losses += r.bWins
+    ties += r.ties
+  }
+  return { wins, losses, ties, points: wins + ties * 0.5 }
 }
 
 /**
- * Order a group of teams that are tied on record.
+ * ESPN's precondition on head-to-head, and the reason this file was wrong for
+ * a whole season.
  *
- * Head-to-head first — CONFIRMED by the commissioner as this league's rule. For a two-way tie that is simply
- * their record against each other. For three or more, each team is scored on a
- * mini round-robin against only the others in the tie — the standard approach,
- * and the reason this cannot be expressed as a simple comparator: a team's
- * tiebreak value depends on which teams it is tied WITH.
+ * Head-to-head only decides a tie when EVERY PAIR in the group has met the
+ * same number of times, and met at least once. A fantasy schedule does not
+ * guarantee that: in a twelve-team league some pairs play twice and some once,
+ * so a four-way tie can easily contain teams with four intra-group games and
+ * teams with three. Scoring a mini round-robin across an uneven set compares
+ * records built from different numbers of games, which is not a tiebreaker,
+ * it is an accident.
  *
- * Points-for breaks whatever head-to-head cannot.
+ * When the precondition fails, ESPN falls through to total points for.
+ */
+function metEqually(
+  group: StandingsRow[], matchups: StandingsInput[], throughWeek: number,
+): boolean {
+  const meetings: number[] = []
+  for (let i = 0; i < group.length; i++) {
+    for (let j = i + 1; j < group.length; j++) {
+      meetings.push(
+        headToHead(matchups, group[i].seasonTeamId, group[j].seasonTeamId, throughWeek).played,
+      )
+    }
+  }
+  return meetings.length > 0 && meetings[0] > 0 && meetings.every((n) => n === meetings[0])
+}
+
+/**
+ * Order a group of teams that are tied on record, the way ESPN does it.
+ *
+ * ESPN resolves a multi-way tie ONE SEED AT A TIME rather than sorting the
+ * whole block with a single comparator. It awards the next seed, drops that
+ * team out, and re-asks the question of whoever is left — which matters,
+ * because removing one team can change whether head-to-head is even available
+ * to the rest.
+ *
+ * The 2026 season is the proof, and it is why this is not a comparator:
+ *
+ *   Four teams finished 7-6. Evan and Colin had played four games inside that
+ *   group, Mike and Bree only three, so head-to-head did not apply and total
+ *   points took the fifth seed — Evan, who was 1-3 head-to-head against the
+ *   very teams he was placed above. Remove him, and the remaining three HAD
+ *   each played the other two exactly twice, so head-to-head switched back on
+ *   and gave Colin the last playoff place at 2-0, with the second-fewest
+ *   points of the four.
+ *
+ * Two different rules decided the two teams that got in. No single sort over
+ * the group produces that order, which is how the old implementation shipped a
+ * table that disagreed with ESPN on seven of twelve seeds — and would have put
+ * the wrong team in the playoffs if the site had trusted it over ESPN's own
+ * seeds. `tests/standings.test.ts` pins that season's tie as a fixture.
  */
 function breakTie(
   group: StandingsRow[], matchups: StandingsInput[], throughWeek: number,
 ): StandingsRow[] {
   if (group.length < 2) return group
 
-  const h2h = new Map<number, { wins: number; losses: number; played: number }>()
-  for (const team of group) {
-    let wins = 0, losses = 0, played = 0
-    for (const other of group) {
-      if (other.seasonTeamId === team.seasonTeamId) continue
-      const r = headToHead(matchups, team.seasonTeamId, other.seasonTeamId, throughWeek)
-      wins += r.aWins
-      losses += r.bWins
-      played += r.played
-    }
-    h2h.set(team.seasonTeamId, { wins, losses, played })
-  }
-
-  const sorted = [...group].sort((a, b) => {
-    const ha = h2h.get(a.seasonTeamId)!
-    const hb = h2h.get(b.seasonTeamId)!
-    // Only meaningful if both have actually played inside the group.
-    if (ha.played > 0 && hb.played > 0) {
-      const pa = ha.wins / Math.max(1, ha.wins + ha.losses)
-      const pb = hb.wins / Math.max(1, hb.wins + hb.losses)
-      if (pb !== pa) return pb - pa
-    }
-    if (b.pointsFor !== a.pointsFor) return b.pointsFor - a.pointsFor
-    return a.seasonTeamId - b.seasonTeamId
-  })
-
-  // Explain the result, so the table can justify itself (§21.6).
-  for (const row of sorted) {
-    const h = h2h.get(row.seasonTeamId)!
-    if (h.played > 0) {
+  const explain = (row: StandingsRow, pool: StandingsRow[], byH2H: boolean) => {
+    // The first decision a team is involved in is the one that placed it.
+    if (row.tiebreakKind !== null) return
+    if (byH2H) {
+      const r = recordWithin(row, pool, matchups, throughWeek)
       row.tiebreakKind = 'HEAD_TO_HEAD'
-      row.tiebreakNote = `Head-to-head ${h.wins}-${h.losses} vs tied teams`
+      row.tiebreakNote =
+        `Head-to-head ${r.wins}-${r.losses}${r.ties > 0 ? `-${r.ties}` : ''} vs tied teams`
     } else {
       row.tiebreakKind = 'POINTS_FOR'
       row.tiebreakNote = `Points for ${row.pointsFor.toFixed(2)}`
     }
   }
-  return sorted
+
+  const out: StandingsRow[] = []
+  let pool = [...group]
+
+  while (pool.length > 1) {
+    const h2hAvailable = metEqually(pool, matchups, throughWeek)
+    const points = new Map(
+      pool.map((r) => [r.seasonTeamId, recordWithin(r, pool, matchups, throughWeek).points]),
+    )
+
+    const ranked = [...pool].sort((a, b) => {
+      if (h2hAvailable) {
+        const d = points.get(b.seasonTeamId)! - points.get(a.seasonTeamId)!
+        if (d !== 0) return d
+      }
+      if (b.pointsFor !== a.pointsFor) return b.pointsFor - a.pointsFor
+      return a.seasonTeamId - b.seasonTeamId
+    })
+
+    // Say what actually separated them. Head-to-head being available is not
+    // the same as head-to-head deciding anything: an even mini round-robin
+    // still hands the seed to points for.
+    const byH2H = h2hAvailable
+      && points.get(ranked[0].seasonTeamId)! > points.get(ranked[1].seasonTeamId)!
+
+    explain(ranked[0], pool, byH2H)
+    // Down to two, one comparison places both of them.
+    if (pool.length === 2) explain(ranked[1], pool, byH2H)
+
+    out.push(ranked[0])
+    pool = pool.filter((r) => r.seasonTeamId !== ranked[0].seasonTeamId)
+  }
+
+  if (pool.length === 1) out.push(pool[0])
+  return out
 }
 
 export function computeStandings(
