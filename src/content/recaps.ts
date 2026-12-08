@@ -124,6 +124,231 @@ export interface Recap {
 
 export const RECAPS: Recap[] = [
   {
+    slug: 'week-13-mike-won-by-forty',
+    week: 13,
+    title: 'Mike Won By Forty, And The Rulebook Sent Him Home',
+    summary:
+      'Four teams finished 7-6 and two of them are still playing. Evan took the fifth seed on total points while 1-3 head-to-head against the men he beat out; Colin took the sixth on head-to-head with the second-fewest points of the four. Carnell Tate broke a Titans record that had stood since 1960 on the first play of a game and paid two managers at once, and Doug lost his quarterback in the first quarter and beat the second seed anyway.',
+    publishedAt: '2026-12-08',
+    published: true,
+    coverImage: '/recaps/week-13.jpg',
+    coverAlt:
+      'A lone player in full pads stands in silhouette at the mouth of a stadium tunnel, side on, looking out at an empty floodlit field.',
+    author: BURNER,
+    predictions: [
+      {
+        id: 'jesse-beats-colin-round-one',
+        claim:
+          'Jesse beats Colin again in week 14, and by less than 38.7.',
+      },
+      {
+        id: 'evan-beats-jay-round-one',
+        claim:
+          'Evan beats Jay in week 14 and ends the season of a man who has been in the top four since October.',
+      },
+      {
+        id: 'chenell-does-not-win-it',
+        claim:
+          'Chenell does not win this title. The top seed has lost two of her last three.',
+      },
+      {
+        id: 'colin-moves-most-in-playoffs',
+        claim:
+          'Colin makes more roster moves in week 14 than anybody else still playing, and it does not save him.',
+      },
+    ],
+    body: [
+      {
+        type: 'paragraph',
+        text: 'Mike Schmitz spent Sunday doing every single thing this game asks of a person. Six of his starters beat their projections. His quarterback was a backup nobody in this league drafted. He beat the man who had spent most of November in first place, by 40.3, which is the largest margin anybody managed all week.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Then he finished seventh in a league that takes six, and not one point was scored against him to do it. Three other teams finished 7-6 alongside him and two of them are still playing. What separated them was not football. It was a rule, and it is a stranger rule than any of you think.',
+      },
+      { type: 'heading', text: 'TITANS 27, COMMANDERS 20 — One Snap Paid Two Managers' },
+      {
+        type: 'paragraph',
+        text: 'Tennessee opened the game with an 83-yard touchdown from Cam Ward to Carnell Tate, and that turned out to be the most ordinary thing Tate did all afternoon. He finished with six catches for 187 yards, the most a Titans rookie has ever had, which means he went past a mark Bill Groman set in 1960 back when the franchise was the Houston Oilers.',
+      },
+      {
+        type: 'paragraph',
+        text: 'He had 174 of those before halftime, which ties the rookie record for a half that Jerry Rice set in 1985. Ward threw for 285 and two scores. In this league that opening play landed on Chenell, who owns Ward and took 30.1 from him, and on Evan, who owns Tate and took 27.7. Same play, two managers in the black, and the one it rescued is not the one you would guess.',
+      },
+      {
+        type: 'paragraph',
+        text: 'The other side of that game belongs to Doug. Jayden Daniels left in the first quarter with a left ankle injury, came back briefly, and was gone before halftime; x-rays were normal and Marcus Mariota finished the game. Doug had him in the lineup for 0.4 points against a 25.8 projection. I am board-certified in nothing, a credential I earned honestly and intend to respect right here.',
+      },
+      { type: 'heading', text: '49ERS 33, GIANTS 23 — The Last Team In This League Had The Best Player In It' },
+      {
+        type: 'paragraph',
+        text: 'Brock Purdy went 25 of 34 for 308 yards and four touchdowns on an ankle that had kept him out the week before, and those four went to Luke Farrell, Christian McCaffrey, George Kittle and Keenan Allen. That is 37.3 points, the best score anybody in this league got out of anybody, and it belongs to Justin Moore, who finished 3-10.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Purdy was 31 percent of the total that beat Chenell — The Prime Specimen and The One Man Army, both landing on the man in last place, who spent his Sunday beating the eventual top seed. Then there is Keenan Allen, who caught one of those four touchdowns and gave Justin 19.4 points from the bench. Finishing last does not mean the roster was empty. It means it was arranged badly, repeatedly, with real talent sitting inside it.',
+      },
+      { type: 'heading', text: 'BROWNS 27, BENGALS 10 — Evan Claimed A Quarterback On Wednesday And Made The Playoffs On Sunday' },
+      {
+        type: 'paragraph',
+        text: 'Shedeur Sanders made his first start as Cleveland’s full-time starter, threw two touchdowns, ran eleven times for 75 yards and outplayed Joe Burrow in the rain to put the Browns at 7-5. Career best, and the kind of afternoon that rearranges a depth chart for good.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Evan claimed him on waivers this week and dropped Geno Smith to do it. That is 25.9 points, The Waiver Wire Wizard, and an 8.6-point win over Keshia that turned out to be his entire season. Evan’s team is called Burrow My Burden. He is in the playoffs because of the quarterback who beat Joe Burrow. I do not make the schedule and I certainly did not name the teams.',
+      },
+      { type: 'heading', text: 'SEAHAWKS 36, COWBOYS 10 — One Backfield, Two Opposite Mondays' },
+      {
+        type: 'paragraph',
+        text: 'Zach Charbonnet carried it 23 times for 111 yards and two touchdowns while Seattle ran for 208 and buried Dallas on Monday night. That is the running back crown and 25.5 for Jesse, who needed precisely none of it, having already beaten Colin by 38.7 before anybody kicked off.',
+      },
+      {
+        type: 'paragraph',
+        text: 'On the same field, Jaxon Smith-Njigba caught two balls for 32 yards — a season low in catches, yards and targets — and handed Evan 4.2 against a 21.0 projection. Seattle scored 36 points and Evan’s receiver was not invited to any of them. Dallas falling to 5-8 was Jay’s business too: CeeDee Lamb gave him 18.4 inside a ten-point offense, which was comfortably the best thing that happened to Jay all day, and I mean that in the bleakest way available.',
+      },
+      { type: 'heading', text: 'THE SCOREBOARD' },
+      {
+        type: 'paragraph',
+        text: 'Last call of the regular season. The organized part, and then the part that actually decided who is still here.',
+      },
+      {
+        type: 'scoreboard',
+        rows: [
+          { top: 'Mr. Anderson', topScore: 145.3, bottom: 'Nix Pix a Puka Six', bottomScore: 106.6, note: 'largest margin of the week' },
+          { top: 'PKM Playmakers', topScore: 141.1, bottom: 'Dad Bod', bottomScore: 100.9, note: 'highest and lowest scores of the week' },
+          { top: 'Burrow My Burden', topScore: 129.6, bottom: 'All Bark, All Bite', bottomScore: 121.0 },
+          { top: 'Nobody Knows', topScore: 122.7, bottom: 'Soft Tissue Issues', bottomScore: 119.3 },
+          { top: 'Substation Superstars', topScore: 121.5, bottom: 'Da Reigning Champ', bottomScore: 115.7 },
+          { top: 'Bree’s Badass Boys', topScore: 105.7, bottom: 'Tyler’s Talented Team', bottomScore: 103.9, note: 'closest game of the week' },
+        ],
+      },
+      { type: 'heading', text: 'Mike Won By Forty. Four Teams Tied. Two Different Rules Decided It.' },
+      {
+        type: 'paragraph',
+        text: 'Start with what I got wrong, out loud, in print, on Monday morning: I said Mike would take the last chair. Lamb and Kupp came nowhere near the 60.4 Jay needed, exactly as I said they would not, and Mike finished seventh anyway. I had the football right and the rulebook wrong, which is a brand new way for me to lose and I do not care for it.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Evan, Colin, Mike and Bree all ended the year at 7-6, for two places. ESPN did not sort those four and read off the top two. It handed out one seed, removed that team, and asked the question again, which is the part nobody expects and the part that changed everything.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Head-to-head is this league’s tiebreaker, but it only applies when everybody in the tie has played everybody else the same number of times. These four had not. Evan and Colin had four games inside the group; Mike and Bree had three. So head-to-head was off the table entirely, and the fifth seed went to total points — to Evan, at 1780.04, third-most in the league.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Sit with that one, because it is magnificent. Evan went 1-3 head-to-head against the three men he was placed above. He lost to Colin, he lost to Bree, he lost to Mike, and he was seeded in front of all three on a technicality about scheduling symmetry.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Then ESPN took Evan out of the group and asked again — and the three who were left had each played the other two exactly twice. Even. So head-to-head switched back on. Colin beat Mike in week 3 and Bree in week 11, went 2-0, and took the last playoff place in this league with the second-fewest points of the four.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Which leaves Mike and Bree, separated by a single game: week 5, Mike 122.14, Bree 95.14. Bree outscored Mike by 133.60 across thirteen weeks and finished behind him on one Sunday in October that neither of them remembers.',
+      },
+      {
+        type: 'paragraph',
+        text: 'So the two who got in did it on two different rules. Evan on points, having lost nearly every game that mattered to the men he beat out. Colin on head-to-head, having scored 190.54 fewer points than Tyler, who finished ninth. If you want one sentence for the group chat: the fifth seed is 1-3 against the teams he eliminated, and the sixth seed was outscored by four teams who are already home.',
+      },
+      { type: 'heading', text: 'Doug Lost His Quarterback In The First Quarter And Beat The Second Seed Anyway' },
+      {
+        type: 'paragraph',
+        text: 'Doug trailed by 72.5 during the Sunday afternoon games. Seventy-two and a half, with his quarterback already in the locker room. He won by 3.4.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Justin Jefferson cleared his projection by 21.4 on the way to 36.4 and the receiver crown, the Seattle defense he started gave him 15.0, and the man on the other side was James Sowers, who needed the win to hold the top seed he had spent the season near. Doug finished 5-8 and tenth and took the number one seed off somebody on his way out of the building. He also had the Bears defense on his bench for 17.0, because of course he did.',
+      },
+      { type: 'heading', text: 'Bree And Tyler Played For 1.8 Points, And Tyler’s Season Is The Saddest Number In The File' },
+      {
+        type: 'paragraph',
+        text: 'Bree won the closest game of the week by 1.8 with the lowest winning score in it, 105.7. The Photo Finish and The Cat Burglar in one afternoon, plus The Bench Bum for the 21.8 she left sitting there, which is a hell of a haul for one game and still was not enough to keep her alive.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Tyler lost it and fell from sixth to ninth on the final day, which is Free Fallin’ and which is also the entire year in one line. He finished with 1806.48 points, more than anybody else in this league, and he finished ninth. I called that in week 5 and I would genuinely rather I had not.',
+      },
+      { type: 'heading', text: 'Colin Set The Best Lineup He Had And Lost By Thirty-Eight' },
+      {
+        type: 'paragraph',
+        text: 'Colin made nine roster moves this week — The Galaxy Brain — and then built a lineup that left exactly 2.0 points on his bench, which is The Mastermind and the closest anybody in the league came to perfect. He lost by 38.7.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Both of those awards went to the same man in the same game, which tells you the honest thing about this sport: you can optimize a roster right up to the edge of what it is capable of and still run into Josh Allen, Caleb Williams and Zach Charbonnet on the same afternoon. He is the sixth seed. He gets Jesse again on Sunday. Sleep well, Colin.',
+      },
+      { type: 'heading', text: 'Jay Posted The Worst Score In The League And Made The Playoffs' },
+      {
+        type: 'paragraph',
+        text: 'The Dumpster Fire, The Public Execution and The Socialist, all three to the same man, which takes real commitment: worst score in the league at 100.9, beaten by 40.3, and only 19.3 points between his best starter and his worst, which is what the spread looks like when nobody does anything at all.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Kyren Williams gave him 2.0. Ollie Gordon gave him 4.6. Justin Herbert, activated off injured reserve this week and put straight into the lineup, gave him 7.0. Jay is the fourth seed and opens against Evan, which is the kindest available description of what is coming.',
+      },
+      { type: 'heading', text: 'THE PLAYOFF FORECAST' },
+      {
+        type: 'paragraph',
+        text: 'There is nothing to forecast. The regular season is over, every status in the file is mathematically settled, and all six survivors read 100.0 percent — the least useful number this column has ever printed, and I am printing it because the rule is that I print it.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Chenell is the top seed at 8-5 with a first-round bye, having lost on the final day to the worst team in the league. James is second at 8-5 with the other bye, having lost on the final day to the tenth-place team. Both of them are resting this week because of games they lost, which would be a scandal if the arithmetic were not so plainly on their side: four teams finished 8-5, the meetings were uneven again, and points decided it. Chenell’s 1796.36 and James’s 1771.08 were the top two.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Jesse is third and Jay fourth, and those two were settled by head-to-head, because they played twice and Jesse won both. Sunday is Jesse against Colin and Jay against Evan, and the survivors get the two men who earned a week off by losing.',
+      },
+      { type: 'heading', text: 'THE INVOICE' },
+      {
+        type: 'paragraph',
+        text: 'Eleven season-long calls came due at once, plus five from Monday morning, and it was carnage.',
+      },
+      {
+        type: 'paragraph',
+        text: 'The good ones first, since there were three. Tyler finished with the most points in the league and did not finish first, called in week 5. Evan made the playoffs from 3-4, called in week 7, and he got there by a mechanism I could not have described at the time and had to be taught on Monday night. And Evan beat Keshia, called last Tuesday, in the game that turned out to be his season.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Now the rest. Mike did not finish top four. Bree did not finish top four. James did not outscore Tyler; Tyler took it by 35.40. Colin did not beat Jesse; Jesse won by 38.7 and took six of his last seven. Tyler did not beat Bree; Bree won by 1.8. Doug never had another forty-move week after that 51-move Tuesday in September, which means I watched one enormous afternoon and built a whole personality around it.',
+      },
+      {
+        type: 'paragraph',
+        text: 'And the worst of them: I said Evan would make the most roster moves in the league and finish below .500. James made the most, 47 to Evan’s 43, and Evan finished above .500 and in the playoffs. Wrong in both halves of one sentence, which is a thing I had done once before this season and sincerely hoped to leave behind.',
+      },
+      {
+        type: 'paragraph',
+        text: 'One more I am refusing half-credit on. Week 1: “Jesse has the most dangerous roster in the league and is its second-most dangerous manager.” He finished third at 8-5, so the roster was real enough. But that sentence was built so that no result could ever collect on it, which makes it a horoscope rather than a call, and I would rather take the loss than the loophole.',
+      },
+      {
+        type: 'paragraph',
+        text: 'The season’s ledger: 33 right, 29 wrong, eight half-right and one void. Seventy-one calls, barely better than a coin, and a coin would have cost this league considerably less of its time.',
+      },
+      { type: 'heading', text: 'FINDINGS' },
+      {
+        type: 'paragraph',
+        text: 'Four for the first round. Nobody still playing has a starter on bye this week, which I checked before writing a word, because a call the schedule has already made is not a call.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Jesse beats Colin again, and by less than 38.7, because nothing is ever that easy twice. Evan beats Jay, and the fifth seed who got in without winning a relevant head-to-head game ends the season of a man who has been in the top four since October.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Chenell does not win this thing. She is the top seed, she has lost two of her last three, and I am putting it in writing where she can find it. And Colin makes more roster moves next week than anybody else still playing, and it does not save him.',
+      },
+      {
+        type: 'paragraph',
+        text: 'That is the regular season. Thirteen weeks, seventy-eight games, and it came down to whether four men had happened to play each other an even number of times, which I promise you is not what any of you signed up for in August.',
+      },
+      {
+        type: 'paragraph',
+        text: 'The lab stays open through the playoffs. Mike, Bree, Tyler — the door is that way, and all three of you were better than this. Everybody else, I will see you Sunday, when six of you find out that the regular season was the easy part.',
+      },
+    ],
+  },
+  {
     slug: 'week-13-bree-needs-jays-receivers',
     series: 'miracles',
     week: 13,
@@ -140,22 +365,42 @@ export const RECAPS: Recap[] = [
       {
         id: 'chenell-gets-the-bye',
         claim: 'Dak Prescott and Javonte Williams clear 24.8, Chenell beats Justin and takes a first-round bye.',
+        verdict: 'partial',
+        resolvedWeek: 13,
+        resolution:
+          'Dak and Javonte found 17.9 of the 24.8, and Chenell lost to the worst team in the league. She took the first-round bye anyway, on total points, which means the only part of that sentence I got right is the part that had nothing to do with the game I was writing about.',
       },
       {
         id: 'chenell-takes-points-title',
         claim: 'Dak and Javonte clear 29.1 too, and Chenell passes Tyler for the season points title.',
+        verdict: 'wrong',
+        resolvedWeek: 13,
+        resolution:
+          'Tyler held the points title by 10.12. Chenell needed 29.1 from two Cowboys on a night Dallas scored ten, which in hindsight was less a prediction than a wish.',
       },
       {
         id: 'james-holds-top-seed',
         claim: 'Brandon Aubrey and the Seahawks defense stay under 15.7, James beats Doug and is the No. 1 seed.',
+        verdict: 'wrong',
+        resolvedWeek: 13,
+        resolution:
+          'Aubrey and the Seattle defense found 19.0 between them, James lost to Doug by 3.4, and the top seed went to a manager who also lost. Wrong in both halves and wrong about who it would help.',
       },
       {
         id: 'mike-takes-last-chair',
         claim: 'Lamb and Kupp do not find 60.4 for Jay, so Mike is the sixth seed and Bree is out at 7-6.',
+        verdict: 'partial',
+        resolvedWeek: 13,
+        resolution:
+          'Lamb and Kupp found 20.1 of the 60.4, so the football went exactly as I said. Then Mike finished seventh and Colin took the sixth seed. I had the games right and the rulebook wrong, which is a new way for me to lose.',
       },
       {
         id: 'jsn-clears-evan',
         claim: 'Jaxon Smith-Njigba clears 6.4 on his own and Evan beats Keshia, for nothing.',
+        verdict: 'partial',
+        resolvedWeek: 13,
+        resolution:
+          'Smith-Njigba managed 4.2 of the 6.4 on a night Seattle scored 36, Evan won anyway, and the two words I would like back are “for nothing.” That win was the fifth seed.',
       },
     ],
     body: [
@@ -288,14 +533,26 @@ export const RECAPS: Recap[] = [
       {
         id: 'colin-beats-jesse',
         claim: 'Colin beats Jesse in week 13 and ends the streak at five.',
+        verdict: 'wrong',
+        resolvedWeek: 13,
+        resolution:
+          'Jesse won by 38.7 and took six of his last seven. Colin played the best lineup his roster allowed and lost by nearly forty, which is its own kind of news.',
       },
       {
         id: 'tyler-beats-bree',
         claim: 'Tyler beats Bree in week 13.',
+        verdict: 'wrong',
+        resolvedWeek: 13,
+        resolution:
+          'Bree won by 1.8, the closest game of the week, and knocked Tyler from sixth to ninth on the last day of the season.',
       },
       {
         id: 'evan-beats-keshia',
         claim: 'Evan beats Keshia in week 13.',
+        verdict: 'correct',
+        resolvedWeek: 13,
+        resolution:
+          'Evan won by 8.6 with a quarterback he claimed on waivers on Wednesday. That win is the entire reason he is still playing.',
       },
     ],
     body: [
@@ -1034,6 +1291,10 @@ export const RECAPS: Recap[] = [
       {
         id: 'james-outscores-tyler',
         claim: 'James finishes the regular season with more points than Tyler.',
+        verdict: 'wrong',
+        resolvedWeek: 13,
+        resolution:
+          'Tyler beat him by 35.40 over the season. James finished fourth in points and second in the league, which is the trade he would have taken, but it is not what I said.',
       },
     ],
     body: [
@@ -1388,6 +1649,10 @@ export const RECAPS: Recap[] = [
       {
         id: 'bree-top-four',
         claim: 'Bree finishes the regular season in the top four. The 142.4 loss is the worst thing that happens to her all year.',
+        verdict: 'wrong',
+        resolvedWeek: 13,
+        resolution:
+          'Bree finished eighth. And the 142.4 loss was not the worst thing that happened to her all year — that arrived in a tiebreaker on Monday night, which is somehow worse, because nothing was even being played.',
       },
       {
         id: 'justin-sets-lineup',
@@ -2068,10 +2333,18 @@ export const RECAPS: Recap[] = [
       {
         id: 'evan-makes-playoffs',
         claim: 'Evan makes the playoffs from 3-4.',
+        verdict: 'correct',
+        resolvedWeek: 13,
+        resolution:
+          'From 3-4 to the fifth seed, and he got there on total points in a four-way tie. The best call I have made all year, and I would love to tell you I saw the mechanism.',
       },
       {
         id: 'mike-top-four',
         claim: 'Mike finishes in the top four with the fewest points of any team in it.',
+        verdict: 'wrong',
+        resolvedWeek: 13,
+        resolution:
+          'Mike finished seventh with the fewest points of anybody who won seven games, which is the second half of that sentence attached to the wrong half of the table.',
       },
       {
         id: 'doug-last-not-in-points',
@@ -2465,6 +2738,10 @@ export const RECAPS: Recap[] = [
       {
         id: 'evan-moves-most',
         claim: 'Evan finishes the season having made more roster moves than anybody in this league, and finishes below .500 anyway.',
+        verdict: 'wrong',
+        resolvedWeek: 13,
+        resolution:
+          'Wrong in both halves. James made the most moves — 47 acquisitions to Evan’s 43 — and Evan finished 7-6, which is above .500 and in the playoffs.',
       },
     ],
     body: [
@@ -2845,6 +3122,10 @@ export const RECAPS: Recap[] = [
       {
         id: 'tyler-points-no-crown',
         claim: 'Tyler finishes the regular season with more points scored than anybody in the league and does not finish first.',
+        verdict: 'correct',
+        resolvedWeek: 13,
+        resolution:
+          'Tyler finished with 1806.48, the most points in the league by 10.12, and finished ninth. Called in week 5 and it aged like it was carved somewhere.',
       },
       {
         id: 'keshia-191-stands',
@@ -3704,6 +3985,10 @@ export const RECAPS: Recap[] = [
         id: 'doug-fiddles-again',
         claim:
           'Doug makes another forty-plus roster moves in a single week before the season ends.',
+        verdict: 'wrong',
+        resolvedWeek: 13,
+        resolution:
+          'Doug never got near it again. The 51 moves in week 3 stand as his peak and the season’s, and he finished with 16 acquisitions, third-fewest in the league. I watched a man have one enormous Tuesday and built a personality around it.',
       },
     ],
     body: [
@@ -4377,6 +4662,10 @@ export const RECAPS: Recap[] = [
         id: 'jesse-roster',
         claim:
           'Jesse has the most dangerous roster in the league and is its second-most dangerous manager.',
+        verdict: 'partial',
+        resolvedWeek: 13,
+        resolution:
+          'Jesse finished third at 8-5 with five straight wins in the middle of it, so the roster was real. The rest of the sentence — most dangerous roster, second-most dangerous manager — was written so that no result could ever collect on it. That is not a prediction, it is a vibe with a number of syllables.',
       },
       {
         id: 'tyler-highest-losing-score',
