@@ -9,6 +9,7 @@ import {
   latestCompletedWeek, computePlayoffStatus,
   reconcileWithEspn,
 } from '@/lib/standings/compute'
+import { regularSeasonOnly } from '@/lib/season/calendar'
 import { simulateSeason } from '@/lib/league/preview'
 import { AppShell } from '@/components/navigation/app-shell'
 import { FieldBackdrop } from '@/components/ui/field-backdrop'
@@ -51,7 +52,10 @@ export default async function StandingsPage({
   )
   const results = isPreview ? simulateSeason(rawResults, previewWeek) : rawResults
 
-  const throughWeek = latestCompletedWeek(results)
+  // The table is the regular season. A quarterfinal win is not a fourteenth
+  // regular-season win, and a consolation game is not a result in this column
+  // at all — both arrive as FINAL matchups and would be counted otherwise.
+  const throughWeek = latestCompletedWeek(regularSeasonOnly(results, overview))
   const metas = teams.map((t) => ({ seasonTeamId: t.seasonTeamId, name: t.name }))
   const computed = computeStandings(results, metas, throughWeek || 1)
 

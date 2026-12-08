@@ -14,6 +14,7 @@
  * Sunday would be ~600 rows per matchup for no added insight.
  */
 import { createServiceClient } from '@/lib/supabase/server'
+import { regularSeasonOnly } from '@/lib/season/calendar'
 
 /** A score must move by at least this much to be worth a new row. */
 const SIGNIFICANT_POINTS = 3
@@ -77,12 +78,33 @@ export async function captureSnapshots(seasonId: number): Promise<SnapshotResult
 async function captureStandingsSnapshot(seasonId: number): Promise<number> {
   const db = createServiceClient()
 
-  const { data: matchups } = await db
+  const { data: season } = await db
+    .from('seasons').select('regular_season_weeks, playoff_team_count')
+    .eq('id', seasonId).maybeSingle()
+  if (!season) return 0
+
+  const { data: rawMatchups } = await db
     .from('matchups')
     .select('matchup_period, home_team_id, away_team_id, home_score, away_score, status')
     .eq('season_id', seasonId)
 
-  const finals = (matchups ?? []).filter((m) => m.status === 'FINAL')
+  // ⚠️ THE STANDINGS TABLE IS THE REGULAR SEASON, AND ONLY THE REGULAR SEASON.
+  //
+  // Every playoff-week row carries is_playoff = true, consolation games
+  // included, and all of them are FINAL matchups with scores. Counted here they
+  // would have written a week-14 snapshot with the quarterfinal winners on
+  // 9-5 and their points-for inflated by a game that was never part of the
+  // table — and a snapshot is the one thing in this system that cannot be
+  // recomputed later, so it would have been wrong permanently.
+  //
+  // There is also no second table to record: the regular season produced one
+  // final standing, and weeks 14 through 17 do not change it.
+  const matchups = regularSeasonOnly(
+    (rawMatchups ?? []).map((m) => ({ ...m, week: m.matchup_period })),
+    { regularSeasonWeeks: season.regular_season_weeks, playoffTeamCount: season.playoff_team_count },
+  )
+
+  const finals = matchups.filter((m) => m.status === 'FINAL')
   if (finals.length === 0) return 0
 
   const week = finals.reduce((max, m) => Math.max(max, m.matchup_period), 0)
@@ -97,7 +119,7 @@ async function captureStandingsSnapshot(seasonId: number): Promise<number> {
 
   // Only capture once every matchup in the week is final — a partial week
   // would record a standings row that never actually existed.
-  const weekGames = (matchups ?? []).filter((m) => m.matchup_period === week)
+  const weekGames = matchups.filter((m) => m.matchup_period === week)
   if (weekGames.some((m) => m.status !== 'FINAL')) return 0
 
   const totals = new Map<number, {

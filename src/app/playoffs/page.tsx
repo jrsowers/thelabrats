@@ -8,7 +8,8 @@ import { SyncStatus } from '@/components/ui/sync-status'
 import {
   computeStandings, computePlayoffStatus, latestCompletedWeek, reconcileWithEspn,
 } from '@/lib/standings/compute'
-import { buildBracket } from '@/lib/playoffs/bracket'
+import { regularSeasonOnly } from '@/lib/season/calendar'
+import { buildBracket, resolveBracket } from '@/lib/playoffs/bracket'
 import { simulateSeason } from '@/lib/league/preview'
 import { AppShell } from '@/components/navigation/app-shell'
 import { FieldBackdrop } from '@/components/ui/field-backdrop'
@@ -42,7 +43,10 @@ export default async function PlayoffsPage({
   )
   const results = isPreview ? simulateSeason(rawResults, previewWeek) : rawResults
 
-  const throughWeek = latestCompletedWeek(results)
+  // The table is the regular season. A quarterfinal win is not a fourteenth
+  // regular-season win, and a consolation game is not a result in this column
+  // at all — both arrive as FINAL matchups and would be counted otherwise.
+  const throughWeek = latestCompletedWeek(regularSeasonOnly(results, overview))
   const metas = teams.map((t) => ({ seasonTeamId: t.seasonTeamId, name: t.name }))
   const computed = computeStandings(results, metas, throughWeek || 1)
 
@@ -75,13 +79,23 @@ export default async function PlayoffsPage({
     .slice(0, overview.playoffTeamCount)
     .map((r) => ({ seed: r.rank, seasonTeamId: r.seasonTeamId }))
 
-  const rounds = buildBracket(
-    seeds,
-    overview.playoffTeamCount,
-    overview.regularSeasonWeeks + 1,
-    overview.playoffRoundLengths,
+  // Projection until a playoff game is final, then a record. Without the
+  // resolve step every seat past round one reads "To be decided" for the whole
+  // postseason, while the recap published beside it names the semifinalists —
+  // the page in the nav contradicting the writing is worse than either alone.
+  const rounds = resolveBracket(
+    buildBracket(
+      seeds,
+      overview.playoffTeamCount,
+      overview.regularSeasonWeeks + 1,
+      overview.playoffRoundLengths,
+    ),
+    results,
   )
   const hasPlayed = throughWeek > 0
+  // Once a playoff game has a score the bracket stops being a forecast, and
+  // the heading should stop claiming to be one.
+  const postseasonStarted = rounds.some((r) => r.games.some((g) => g.status != null))
 
   const inField = rows.slice(0, overview.playoffTeamCount)
   const outField = rows.slice(overview.playoffTeamCount)
@@ -140,7 +154,9 @@ export default async function PlayoffsPage({
       {/* ---- Bracket ---- */}
       <section className="mb-9">
         <div className="mb-6 border-b border-border pb-1.5">
-          <h2 className="display text-2xl">Current Projection</h2>
+          <h2 className="display text-2xl">
+            {postseasonStarted ? 'The Bracket' : 'Current Projection'}
+          </h2>
         </div>
         <Bracket rounds={rounds} teams={byId} />
       </section>

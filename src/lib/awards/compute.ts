@@ -201,10 +201,22 @@ function winnerIds(all: AwardMatchup[], week: number): Set<number> {
   return out
 }
 
-/** One row per team, which is the shape every manager award reasons over. */
+/**
+ * One row per team, which is the shape every manager award reasons over.
+ *
+ * ⚠️ A BYE IS NOT A GAME AND PRODUCES NO SIDE. ESPN stores a rest week as a
+ * matchup with one team and a null opponent, and the playoff weeks of a
+ * twelve-team league with a six-team field contain two of them. Admitted here
+ * the resting team arrives with a score of 0.00 against an opponent that does
+ * not exist, and wins the Dumpster Fire — the award for the lowest score in the
+ * league — for the crime of having finished in the top two.
+ *
+ * Nobody has to be excluded by name: a matchup missing a side is not a result.
+ */
 function toSides(matchups: AwardMatchup[]): Side[] {
   const out: Side[] = []
   for (const m of matchups) {
+    if (m.homeTeamId == null || m.awayTeamId == null) continue
     if (m.homeTeamId != null) {
       out.push({
         teamId: m.homeTeamId, opponentId: m.awayTeamId,

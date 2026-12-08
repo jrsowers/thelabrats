@@ -42,6 +42,31 @@ const byKeyWith = (m: AwardMatchup[], players: AwardPlayer[], w = 1) =>
 const byKey = (m: AwardMatchup[], w = 1) =>
   new Map(computeWeeklyAwards(m, w).map((a) => [a.key, a]))
 
+describe('computeWeeklyAwards — byes are not games', () => {
+  // ESPN stores a playoff rest week as a matchup with one side and a null
+  // opponent. In this league's first playoff week there are two of them, held
+  // by the top two seeds. Counted as results they arrive on 0.00 and take the
+  // award for the worst score in the league.
+  const bye = (matchupId: number, team: number): AwardMatchup => ({
+    matchupId, week: 1, homeTeamId: team, awayTeamId: null,
+    homeScore: 0, awayScore: 0, status: 'FINAL',
+  })
+
+  it('does not hand the Dumpster Fire to a team that rested', () => {
+    const a = byKey([...week1, bye(9, 9), bye(10, 10)]).get('dumpster_fire')!
+    expect(a.teamId).toBe(2)    // 60.0, the worst score actually posted
+  })
+
+  it('leaves a resting team out of every score-based award', () => {
+    const awards = computeWeeklyAwards([...week1, bye(9, 9)], 1)
+    expect(awards.map((a) => a.teamId)).not.toContain(9)
+  })
+
+  it('still works when the whole week is byes', () => {
+    expect(computeWeeklyAwards([bye(1, 1), bye(2, 2)], 1)).toEqual([])
+  })
+})
+
 describe('computeWeeklyAwards', () => {
   it('returns nothing before any game is final', () => {
     expect(computeWeeklyAwards(week1.map((m) => ({ ...m, status: 'LIVE' })), 1)).toEqual([])
