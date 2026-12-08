@@ -462,3 +462,45 @@ carted off — invented detail, caught on review.
 movement arrow, so Doug renders as "rank 6, down 6" while Free Fallin' says he
 went 3 → 9. Two pages, two ranks, same week. The recap deliberately avoids
 naming Doug's rank.
+
+## Session 11 — 2026-12-08 (the regular season ends, and the tiebreaker that was wrong all along)
+
+**MEMORY.md skipped weeks 3–12.** The entries below jump from week 2 to week 13
+because nobody wrote them, not because nothing happened. `DECISIONS.md` and the
+git log carried the period instead, and they did it well enough that the gap
+cost nothing — but the housekeeping rule in CLAUDE.md was not followed for ten
+weeks and this is the honest record of that.
+
+**The standings engine disagreed with ESPN on seven of twelve seeds, all
+season.** Four teams finished 7-6 for two places. `breakTie` scored one mini
+round-robin across the tied group and sorted once; ESPN applies head-to-head
+only when every pair in the group has met an equal number of times, and
+resolves ties one seed at a time. Both parts were load-bearing here. Full
+reasoning in `DECISIONS.md`, 2026-12-08.
+
+**Nothing wrong ever reached a reader, because of a guard written in September.**
+`reconcileWithEspn` hands ordering to ESPN's own seeds once they are complete,
+on the stated premise that "ESPN owns the tiebreaker rulebook." That premise was
+right and it absorbed a season of wrong arithmetic. **The symptom that did show
+was the seam:** the page took its order from ESPN and its tiebreak captions from
+us, so `/standings` rendered a top seed captioned "Head-to-head 0-3 vs tied
+teams". When two sources feed one row, the disagreement surfaces wherever they
+touch — look there first.
+
+**A test can name a rule and never exercise it.** "uses a mini round-robin for a
+three-way tie" had teams finishing 2-1, 1-2 and 0-3. No tie, no round-robin, and
+it passed for a season. Rebuilding it needed two outside opponents, because one
+opponent absorbing those results finishes .500 itself and joins the tie — which
+is also how the first replacement failed.
+
+**Week 13 recap published** at `/recaps/week-13-mike-won-by-forty`, 2,419 words,
+carrying a plain-language version of the tiebreaker. Sixteen predictions settled
+at once; the season ledger closed at 33 right, 29 wrong, eight half-right, one
+void. The Monday call that Mike would take the last chair had the football exactly
+right and the rulebook wrong, which is the most useful thing this column got
+wrong all year.
+
+**The Tuesday recap routine was disabled for one run and re-enabled afterward.**
+It fires at 10:04 ET and would have published a second week 13 recap seven
+minutes into this session. Next fire is 2026-12-15 — the first playoff week, and
+nobody has decided yet whether the series continues through the playoffs.
