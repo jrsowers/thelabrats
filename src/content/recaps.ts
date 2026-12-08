@@ -128,7 +128,7 @@ export const RECAPS: Recap[] = [
     week: 13,
     title: 'Mike Won By Forty, And The Rulebook Sent Him Home',
     summary:
-      'Four teams finished 7-6 and two of them are still playing. Evan took the fifth seed on total points while 1-3 head-to-head against the men he beat out; Colin took the sixth on head-to-head with the second-fewest points of the four. Carnell Tate broke a Titans record that had stood since 1960 on the first play of a game and paid two managers at once, and Doug lost his quarterback in the first quarter and beat the second seed anyway.',
+      'Four teams finished 7-6 and two of them are still playing. Evan took the fifth seed on total points while 1-3 head-to-head against the three he beat out; Colin took the sixth on head-to-head with the second-fewest points of the four. Carnell Tate broke a Titans record that had stood since 1960 on the first play of a game and paid two managers at once, and Doug lost his quarterback in the first quarter and beat the second seed anyway.',
     publishedAt: '2026-12-08',
     published: true,
     coverImage: '/recaps/week-13.jpg',
@@ -195,7 +195,7 @@ export const RECAPS: Recap[] = [
       },
       {
         type: 'paragraph',
-        text: 'Evan claimed him on waivers this week and dropped Geno Smith to do it. That is 25.9 points, The Waiver Wire Wizard, and an 8.6-point win over Keshia that turned out to be his entire season. Evan’s team is called Burrow My Burden. He is in the playoffs because of the quarterback who beat Joe Burrow. I do not make the schedule and I certainly did not name the teams.',
+        text: 'Evan claimed him on waivers this week and dropped Geno Smith to do it. That is 25.9 points, The Waiver Wire Wizard, and an 8.6-point win over Keshia that turned out to be Evan’s entire season. Evan’s team is called Burrow My Burden. He is in the playoffs because of the quarterback who beat Joe Burrow. I do not make the schedule and I certainly did not name the teams.',
       },
       { type: 'heading', text: 'SEAHAWKS 36, COWBOYS 10 — One Backfield, Two Opposite Mondays' },
       {
@@ -237,7 +237,7 @@ export const RECAPS: Recap[] = [
       },
       {
         type: 'paragraph',
-        text: 'Sit with that one, because it is magnificent. Evan went 1-3 head-to-head against the three men he was placed above. He lost to Colin, he lost to Bree, he lost to Mike, and he was seeded in front of all three on a technicality about scheduling symmetry.',
+        text: 'Sit with that one, because it is magnificent. Evan went 1-3 head-to-head against the three managers he was placed above. He lost to Colin, he lost to Bree, he lost to Mike, and he was seeded in front of all three on a technicality about scheduling symmetry.',
       },
       {
         type: 'paragraph',
@@ -249,7 +249,7 @@ export const RECAPS: Recap[] = [
       },
       {
         type: 'paragraph',
-        text: 'So the two who got in did it on two different rules. Evan on points, having lost nearly every game that mattered to the men he beat out. Colin on head-to-head, having scored 190.54 fewer points than Tyler, who finished ninth. If you want one sentence for the group chat: the fifth seed is 1-3 against the teams he eliminated, and the sixth seed was outscored by four teams who are already home.',
+        text: 'So the two who got in did it on two different rules. Evan on points, having lost nearly every game that mattered to the managers he beat out. Colin on head-to-head, having scored 190.54 fewer points than Tyler, who finished ninth. If you want one sentence for the group chat: the fifth seed is 1-3 against the teams he eliminated, and the sixth seed was outscored by four teams who are already home.',
       },
       { type: 'heading', text: 'Doug Lost His Quarterback In The First Quarter And Beat The Second Seed Anyway' },
       {
@@ -298,7 +298,7 @@ export const RECAPS: Recap[] = [
       },
       {
         type: 'paragraph',
-        text: 'Jesse is third and Jay fourth, and those two were settled by head-to-head, because they played twice and Jesse won both. Sunday is Jesse against Colin and Jay against Evan, and the survivors get the two men who earned a week off by losing.',
+        text: 'Jesse is third and Jay fourth, and those two were settled by head-to-head, because they played twice and Jesse won both. Sunday is Jesse against Colin and Jay against Evan, and the survivors get the two who earned a week off by losing.',
       },
       { type: 'heading', text: 'THE INVOICE' },
       {
@@ -307,7 +307,7 @@ export const RECAPS: Recap[] = [
       },
       {
         type: 'paragraph',
-        text: 'The good ones first, since there were three. Tyler finished with the most points in the league and did not finish first, called in week 5. Evan made the playoffs from 3-4, called in week 7, and he got there by a mechanism I could not have described at the time and had to be taught on Monday night. And Evan beat Keshia, called last Tuesday, in the game that turned out to be his season.',
+        text: 'The good ones first, since there were three. Tyler finished with the most points in the league and did not finish first, called in week 5. Evan made the playoffs from 3-4, called in week 7, and he got there by a mechanism I could not have described at the time and had to be taught on Monday night. And Evan beat Keshia, called last Tuesday, in the game that turned out to be Evan’s whole season.',
       },
       {
         type: 'paragraph',
@@ -340,7 +340,7 @@ export const RECAPS: Recap[] = [
       },
       {
         type: 'paragraph',
-        text: 'That is the regular season. Thirteen weeks, seventy-eight games, and it came down to whether four men had happened to play each other an even number of times, which I promise you is not what any of you signed up for in August.',
+        text: 'That is the regular season. Thirteen weeks, seventy-eight games, and it came down to whether four managers had happened to play each other an even number of times, which I promise you is not what any of you signed up for in August.',
       },
       {
         type: 'paragraph',
@@ -703,7 +703,7 @@ export const RECAPS: Recap[] = [
       },
       {
         type: 'paragraph',
-        text: 'And Evan is ninth, the lowest of the four, at 42.0 percent, nearly double Mike and Bree, because he has the fourth-most points in the league and plays Keshia, who is eliminated. He also starts Geno Smith, Tyler Warren and Spencer Shrader, and all three are on bye along with Fernando Mendoza on his bench, so the biggest lineup decision of Evan’s season has already been made for him, and it’s “change it.”',
+        text: 'And Evan is ninth, the lowest of the four, at 42.0 percent, nearly double Mike and Bree, because he has the fourth-most points in the league and plays Keshia, who is eliminated. Evan also starts Geno Smith, Tyler Warren and Spencer Shrader, and all three are on bye along with Fernando Mendoza on his bench, so the biggest lineup decision of Evan’s season has already been made for him, and it’s “change it.”',
       },
       {
         type: 'paragraph',

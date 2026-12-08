@@ -504,3 +504,64 @@ wrong all year.
 It fires at 10:04 ET and would have published a second week 13 recap seven
 minutes into this session. Next fire is 2026-12-15 — the first playoff week, and
 nobody has decided yet whether the series continues through the playoffs.
+
+## Session 12 — 2026-12-08
+
+**Both series continue through the playoffs, and the pipeline now knows the
+difference.** James asked for the logic to live in the code rather than in a
+rule somebody has to remember: *"I want you to already know the difference
+between how to write a regular season recap and a playoff recap."*
+
+**`src/lib/season/calendar.ts` is the single source of "what kind of week is
+this".** `describeWeek(week, shape)` returns the phase, and for a playoff week
+the round, its name, its span, which week of it this is, and whether this week
+decides it. All of it derived from `regular_season_weeks`, `playoff_team_count`
+and ESPN's round lengths. The bracket builds its weeks from the same function,
+so the two cannot drift. Both gather scripts print the phase in their header
+and branch; `references/playoffs.md` is the craft spec for the article.
+
+**The next post to hit playoff mode is the Monday one, not the recap.** Monday
+Night Miracles fires 2026-12-14 at 9:07 ET and the recap 2026-12-15 at 10:04,
+both into the quarterfinal week. Both task definitions were updated.
+
+**Five things were already broken for week 14 and would have fired
+automatically.** Full list in `DECISIONS.md`. The two worth carrying:
+
+- **`matchups.is_playoff` is true for consolation games.** It is
+  `playoffTierType !== 'NONE'` and ESPN tiers the consolation ladder too. Seven
+  rows in week 14, all `is_playoff`, two of them quarterfinals. Ask the bracket.
+- **A bye is a matchup row with a null opponent, and it reads as a 0-0 game.**
+  The recap's gather crashed on it, the Monday gather rendered "Chenell 0.0
+  leads ? 0.0", and the awards engine was going to give the top two seeds the
+  award for the worst score in the league. A matchup missing a side is not a
+  result — that one line covers all three.
+
+**Identity, never the label.** `resolveBracket`'s first version matched a seat
+to the game that fills it by comparing the placeholder prose. It worked on a
+fresh bracket and stopped advancing anybody past round two the instant a label
+was rewritten — which is precisely when it matters. Seats carry `fromGameId`
+now. Any time two records are joined on a human-readable string, this is the
+bug waiting.
+
+**Unresolved on purpose: does ESPN count playoff results into
+`espn_team_standings.wins`?** Our standings now exclude them. If ESPN includes
+them, `/standings` will show a record mismatch for all twelve teams, which is
+the designed behavior for that disagreement. Settle it with week-14 data.
+
+**The week 13 recap misgendered Bree and Chenell, and James caught it.** Four
+sentences called mixed groups of managers "men" — the 7-6 tie was Evan, Colin,
+Mike and **Bree**, and the two byes were **Chenell** and James. Fixed, along
+with three pronouns sitting next to Keshia's name that referred to Evan.
+
+**`check-pronouns.ts` could not have caught it, and had been crying wolf.** It
+only looked at pronouns, and every pronoun in "the three men he was placed
+above" is correct — the error is a collective noun. It now has a second pass for
+plural gendered group nouns (~20 a season, one or two a post, all reviewable).
+
+And it had reported seven false alarms across weeks 9-12, which is why its
+output stopped being read: it split copy into sentences and lost the antecedent,
+so "...after Evan put 77.1 on her" flagged `her` as wrong because only Evan is
+named in that sentence. The window is now the paragraph and the one before it,
+which takes the season from seven false alarms to one. **A check that is wrong
+most of the time trains people to ignore it, which is worse than no check** —
+and the thing it then missed was in the same subject area it claimed to cover.
