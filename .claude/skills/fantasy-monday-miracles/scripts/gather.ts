@@ -29,6 +29,8 @@
  */
 import { createClient } from '@supabase/supabase-js'
 import { notesForWeek } from '../../../../src/content/league-notes'
+import { describeWeek, regularSeasonOnly, type SeasonShape } from '../../../../src/lib/season/calendar'
+import { describePlayoffWeek, type PlayedGame, type Seed } from '../../../../src/lib/playoffs/bracket'
 
 const WEEK_ARG = process.argv[2] ? Number(process.argv[2]) : null
 
@@ -47,10 +49,20 @@ const sum = (s: Side) => s.remaining.reduce((n, p) => n + p.projected, 0)
 async function main() {
   const db = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SECRET_KEY!)
   const { data: season } = await db.from('seasons')
-    .select('id, year, current_matchup_period')
+    .select('id, year, current_matchup_period, regular_season_weeks, playoff_team_count, playoff_round_lengths')
     .order('year', { ascending: false }).limit(1).maybeSingle()
   const seasonId = season!.id
   const week = WEEK_ARG ?? (season!.current_matchup_period as number)
+
+  // Which KIND of week is in flight. A Monday in the regular season is about
+  // the table; a Monday in the playoffs is about survival, and three of the
+  // games on the board decide nothing at all.
+  const shape: SeasonShape = {
+    regularSeasonWeeks: season!.regular_season_weeks,
+    playoffTeamCount: season!.playoff_team_count,
+    playoffRoundLengths: (season!.playoff_round_lengths ?? {}) as Record<string, number>,
+  }
+  const ctx = describeWeek(week, shape)
 
   const { data: teams } = await db.from('season_teams')
     .select('id, team_name, franchises ( manager_name )').eq('season_id', seasonId)
@@ -157,7 +169,48 @@ async function main() {
     }
   }
 
-  console.log(`\n=== WEEK ${week}, IN FLIGHT ===`)
+  // ---- what kind of Monday this is ----
+  const { data: finalTable } = await db.from('standings_snapshots')
+    .select('season_team_id, espn_seed')
+    .eq('season_id', seasonId).eq('week', shape.regularSeasonWeeks)
+  const seeds: Seed[] = (finalTable ?? [])
+    .filter((r) => r.espn_seed != null)
+    .map((r) => ({ seed: r.espn_seed as number, seasonTeamId: r.season_team_id as number }))
+    .sort((a, b) => a.seed - b.seed)
+  const seedOf = new Map(seeds.map((x) => [x.seasonTeamId, x.seed]))
+
+  const { data: seasonM } = await db.from('matchups')
+    .select('week, home_team_id, away_team_id, home_score, away_score, status')
+    .eq('season_id', seasonId)
+  const played: PlayedGame[] = (seasonM ?? []).map((x) => ({
+    week: x.week as number,
+    homeTeamId: x.home_team_id, awayTeamId: x.away_team_id,
+    homeScore: Number(x.home_score), awayScore: Number(x.away_score),
+    status: x.status as string,
+  }))
+  const playoff = ctx.phase === 'PLAYOFFS'
+    ? describePlayoffWeek(week, shape, seeds, played,
+        (matchups ?? []).map((x) => ({
+          week, homeTeamId: x.home_team_id, awayTeamId: x.away_team_id,
+          homeScore: Number(x.home_score), awayScore: Number(x.away_score),
+          status: x.status as string,
+        })))
+    : null
+
+  console.log(`\n=== WEEK ${week}, IN FLIGHT — ${ctx.phase} ===`)
+  if (playoff) {
+    const r = playoff.round
+    console.log(`⚑ PLAYOFF MONDAY. ${r.name}`
+      + (r.weekEnd > r.week ? `, weeks ${r.week}–${r.weekEnd}` : `, week ${r.week}`)
+      + `. READ ../fantasy-weekly-recap/references/playoffs.md.`)
+    if (r.weekEnd > r.week) {
+      console.log(`  Week ${ctx.weekOfRound} of ${r.weekEnd - r.week + 1}: `
+        + (ctx.decidesRound ? 'tonight can end it.' : 'tonight cannot end it. There is another week.'))
+    }
+    console.log(`  A miracle is only a miracle for the ${playoff.aliveTeamIds.length} still in the bracket.`)
+    console.log(`  Of the ${playoff.games.length} games on the board, `
+      + `${playoff.games.filter((g) => g.kind === 'BRACKET').length} decide anything.`)
+  }
   console.log(`NFL teams yet to play: ${yetToPlay.join(', ') || '(none — the week is over)'}\n`)
 
   const side = (teamId: number, score: number): Side => ({
@@ -168,7 +221,34 @@ async function main() {
     remaining: remainingFor(teamId),
   })
 
-  for (const m of matchups ?? []) {
+  // ⚠️ A BYE IS A ROW WITH ONE SIDE. ESPN stores a rest week as a matchup whose
+  // away team is null, so reading it as a game renders "Chenell 0.0 leads ?
+  // 0.0" — which is how a Monday post would have opened the first playoff week.
+  const byes = (matchups ?? []).filter((m) => m.home_team_id == null || m.away_team_id == null)
+  if (byes.length > 0) {
+    console.log('RESTING THIS WEEK — not playing, cannot be caught, needs nothing:')
+    for (const m of byes) {
+      const id = (m.home_team_id ?? m.away_team_id) as number
+      console.log(`  ${meta.get(id)?.label} (${meta.get(id)?.manager})`
+        + `${seedOf.has(id) ? ` — ${seedOf.get(id)} seed` : ''}`)
+    }
+    console.log()
+  }
+
+  // Bracket games first: in a playoff week they are the only ones anybody is
+  // sweating, and a consolation knife-edge is not a miracle.
+  const kindOf = (home: number | null, away: number | null): string => {
+    if (!playoff) return ''
+    const g = playoff.games.find((x) => x.homeTeamId === home && x.awayTeamId === away)
+    return g?.kind === 'BRACKET' ? `${playoff.round.name.toUpperCase()}` : 'CONSOLATION'
+  }
+  const ordered = (matchups ?? [])
+    .filter((m) => m.home_team_id != null && m.away_team_id != null)
+    .sort((x, y) =>
+      Number(kindOf(x.home_team_id, x.away_team_id) === 'CONSOLATION')
+      - Number(kindOf(y.home_team_id, y.away_team_id) === 'CONSOLATION'))
+
+  for (const m of ordered) {
     const a = side(m.home_team_id as number, m.home_score as number)
     const b = side(m.away_team_id as number, m.away_score as number)
     const [lead, trail] = a.current >= b.current ? [a, b] : [b, a]
@@ -188,8 +268,13 @@ async function main() {
     else if (projLead - projTrail < 10) verdict = `KNIFE EDGE — projects to ${f(projLead - projTrail)}`
     else verdict = `${lead.manager} projects to hold by ${f(projLead - projTrail)}`
 
-    console.log(`${lead.label} (${lead.manager}) ${f(lead.current)}  leads  ${trail.label} (${trail.manager}) ${f(trail.current)}   by ${f(margin)}`)
+    const tag = kindOf(m.home_team_id, m.away_team_id)
+    console.log(`${tag ? `[${tag}] ` : ''}${lead.label} (${lead.manager}) ${f(lead.current)}  leads  ${trail.label} (${trail.manager}) ${f(trail.current)}   by ${f(margin)}`)
     console.log(`   ${verdict}`)
+    if (tag && tag !== 'CONSOLATION') {
+      const g = playoff!.games.find((x) => x.homeTeamId === m.home_team_id)
+      if (g?.atStake) console.log(`   AT STAKE: ${g.atStake}`)
+    }
     for (const [who, s] of [[lead, leadLeft], [trail, trailLeft]] as [Side, number][]) {
       if (who.remaining.length === 0) { console.log(`   ${who.manager.padEnd(9)} nobody left`); continue }
       const list = who.remaining.map((p) => `${p.name} (${p.position} ${p.nflTeam}, ${f(p.projected)})`).join(', ')
@@ -199,15 +284,18 @@ async function main() {
   }
 
   // Standings going in, so the stakes of each swing are visible.
-  const { data: allM } = await db.from('matchups')
-    .select('week, home_team_id, away_team_id, home_score, away_score, status')
-    .eq('season_id', seasonId).lt('week', week)
+  //
+  // ⚠️ REGULAR SEASON ONLY. A quarterfinal win is not a fourteenth
+  // regular-season win, and a consolation result is not a result in this
+  // column at all — both arrive as FINAL matchups and would be counted.
+  const allM = regularSeasonOnly(played.filter((x) => x.week < week), shape)
   const rec = new Map<number, { w: number; l: number; pf: number }>()
-  for (const m of allM ?? []) {
+  for (const m of allM) {
     if (m.status !== 'FINAL') continue
+    if (m.homeTeamId == null || m.awayTeamId == null) continue
     for (const [id, mine, theirs] of [
-      [m.home_team_id, m.home_score, m.away_score],
-      [m.away_team_id, m.away_score, m.home_score],
+      [m.homeTeamId, m.homeScore, m.awayScore],
+      [m.awayTeamId, m.awayScore, m.homeScore],
     ] as [number, number, number][]) {
       const a = rec.get(id) ?? { w: 0, l: 0, pf: 0 }
       a.pf += Number(mine)
@@ -215,7 +303,9 @@ async function main() {
       rec.set(id, a)
     }
   }
-  console.log('RECORDS GOING IN (before this week):')
+  console.log(playoff
+    ? 'FINAL REGULAR-SEASON RECORDS — settled, and the source of every seed:'
+    : 'RECORDS GOING IN (before this week):')
   for (const [id, r] of [...rec.entries()].sort((x, y) => y[1].w - x[1].w || y[1].pf - x[1].pf)) {
     console.log(`  ${String(meta.get(id)?.manager).padEnd(9)} ${r.w}-${r.l}  PF ${f(r.pf)}`)
   }

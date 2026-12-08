@@ -1620,3 +1620,79 @@ opponents to do so, because a single opponent absorbing those results finishes
 The season's tie is pinned as a fixture in `tests/standings.test.ts`, carrying
 the real records, the real points-for totals and the seven real games the four
 played against each other.
+
+## 2026-12-08 — The pipeline knows the difference between a regular-season week and a playoff week
+
+James, on the Tuesday routine firing into the first playoff week: *"You might
+need to write in the underlying logic to make sure this happens automatically
+next season. I want you to already know the difference between how to write a
+regular season recap and a playoff recap."*
+
+The instinct would have been to add a rule to the skill file — "after week 13,
+write it differently". That is a thing somebody has to remember every December,
+and it is wrong the first year the league changes its schedule. So the phase is
+computed instead.
+
+**`src/lib/season/calendar.ts`** is the one place that answers what kind of week
+a week is. `describeWeek(week, shape)` returns `REGULAR` / `PLAYOFFS` /
+`OFFSEASON`, and for a playoff week the round, its name, how many weeks it
+spans, which week of it this is, and whether this week decides it. Everything is
+derived from `regular_season_weeks`, `playoff_team_count` and ESPN's
+`playoffMatchupPeriodLengthByRound` — nothing knows this league's thirteen weeks
+or six places. The bracket now builds its round geometry from the same function,
+so the bracket and the recap cannot disagree about which week the semifinal is.
+
+Both gather scripts print the phase in their header and branch their whole
+output on it. `references/playoffs.md` is the craft spec for the article that
+results. The skill reads the banner; it does not remember the date.
+
+### Five things that were already broken for week 14, found by building this
+
+1. **`matchups.is_playoff` does not mean "playoff game".** It is
+   `playoffTierType !== 'NONE'`, and ESPN tiers the consolation ladder too. Of
+   the seven rows in week 14, all seven are `is_playoff` and two are
+   quarterfinals. Bracket membership is now derived from the bracket:
+   `describePlayoffWeek` says a game is a bracket game when the bracket says
+   those two teams meet in that round. Everything else is consolation.
+2. **A bye is a matchup row with a null opponent.** The recap's gather script
+   crashed on it outright; the Monday script rendered it as "Chenell 0.0 leads
+   ? 0.0"; and the awards engine admitted the resting team on a score of 0.00,
+   where the top two seeds would have won the Dumpster Fire — the award for the
+   worst score in the league — for having finished first and second. Byes now
+   produce no award-eligible side at all, on the general principle that a
+   matchup missing a side is not a result.
+3. **The bracket never advanced anybody.** `buildBracket` produced placeholders
+   past round one and nothing ever filled them, so `/playoffs` would have read
+   "To be decided" through the entire postseason while the recap beside it named
+   the semifinalists. `resolveBracket` fills it in from real results, sums the
+   two weeks of a multi-week round, and declares a winner only once every week
+   of that round is FINAL. Empty seats now name their source round, so a
+   championship box reads "Winner, Semifinals" instead of "Winner TBD".
+4. **Playoff results were about to become regular-season wins.** Standings,
+   snapshots and the Monday post's records all counted every FINAL matchup, so
+   a quarterfinal win would have read as a fourteenth regular-season win and a
+   consolation game as a result in a column it has no business in. The standings
+   table is the regular season by definition — `regularSeasonOnly()` is the
+   filter, and snapshots now stop at the last regular week, which matters most
+   because a snapshot is the one thing here that cannot be recomputed later.
+5. **The scheduled task would have published nothing, silently.** Its readiness
+   check required exactly 6 FINAL matchups and 24 awards. Week 14 has seven
+   rows. It now compares FINAL against the week's own row count.
+
+### Open, and deliberately not guessed
+
+`espn_team_standings.wins` is ESPN's current figure, and whether ESPN starts
+counting playoff results into it is unverified. Our table now excludes them, so
+if ESPN includes them the standings page will show a record mismatch for every
+team — which is the designed behavior for exactly this disagreement, and an
+observation worth having rather than a guess worth making. `gather.ts` prints a
+warning beside those figures. Resolve it with real week-14 data, not reasoning.
+
+### One bug worth remembering for its shape
+
+The first version of `resolveBracket` matched a seat to the game that fills it
+by comparing prose: the placeholder string `"Winner 3 vs 6"` against
+`"Winner " + game.label`. It worked on a fresh bracket and stopped advancing
+anybody past round two the moment a label was rewritten from `TBD` to a real
+pairing — which is the exact moment it matters. Seats now carry `fromGameId`.
+Identity, never the label.

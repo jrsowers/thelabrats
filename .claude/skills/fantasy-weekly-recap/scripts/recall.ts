@@ -161,6 +161,13 @@ for (const [m, weeks] of ranked) {
       (stale ? '   ← OVERDUE' : ''),
   )
 }
+// ⚠️ OVERDUE IS ADVISORY ONCE THE FIELD NARROWS. This file deliberately reads
+// nothing but `src/content/recaps.ts` — no database, no env — so it cannot know
+// whether the week being written is a playoff week. In the postseason a manager
+// knocked out in November SHOULD go unmentioned, and forcing him in to clear
+// the flag produces filler. `gather.ts` knows the phase; this list does not.
+console.log('\n  In a playoff week, read OVERDUE as advice and ignore it for')
+console.log('  anyone already eliminated. gather.ts knows who that is; this does not.')
 
 // ------------------------------------------------ 3. phrases already spent
 // The folding-chair detector. Week 1 used the same bench metaphor three times

@@ -40,6 +40,16 @@ margin, who still has players on the field, exactly who those players are with
 their projections, and a verdict on whether the leader is safe. Plus records
 going in, so the stakes of each swing are visible.
 
+**Its header says which Monday this is** — `=== WEEK 14, IN FLIGHT —
+PLAYOFFS ===` — and in the postseason it prints a `⚑ PLAYOFF MONDAY` banner,
+tags every game `[QUARTERFINALS]` or `[CONSOLATION]`, lists the teams resting
+on a bye, and prints what each bracket winner plays for. The phase is computed
+from league configuration in `src/lib/season/calendar.ts`, not remembered.
+
+A playoff Monday is a different post. Read
+`../fantasy-weekly-recap/references/playoffs.md` for the full difference; the
+three that change this post are in the section below.
+
 Two traps it already handles, and you should understand both before trusting
 any number:
 
@@ -98,6 +108,27 @@ The Monday game identifies itself from the data: the NFL teams with zero
 rostered starters holding a stat line are the ones yet to play. Confirm it with
 a search rather than assuming.
 
+### 2b. If it is a playoff Monday
+
+Everything about tense and desperation holds. Three things change:
+
+- **A miracle is only a miracle for a team in the bracket.** A consolation game
+  on a knife edge is not one, however close it is — nobody's season is on it.
+  `gather.ts` prints the bracket games first and tags the rest. Lead with the
+  bracket, and give consolation a line at most.
+- **A bye team needs nothing and can lose nothing.** They are not in the board.
+  Say so once, because watching football you have no stake in while two rivals
+  fight for the right to play you is its own kind of Monday.
+- **In a multi-week round, tonight cannot end it.** `gather.ts` says
+  `tonight cannot end it. There is another week.` when the round does not close
+  this week. A 40-point lead in week one of a two-week final is not a
+  championship, and the Monday post is the most likely place in this whole
+  pipeline to accidentally call one.
+
+The stakes get easier here, not harder: in the regular season a win is worth a
+fraction of a playoff place, and in the postseason it is worth a named
+opponent in a named round. Use the name.
+
 ### 3. Find the stories
 
 In rough order of how much anybody cares:
@@ -155,6 +186,9 @@ npm test && npx tsc --noEmit && npm run build && npm run test:responsive
   published copy that breaks it. "defence" has reached the league twice.
 
 - **Present tense. No result is called.** See above; it is the whole point.
+- **A bye is not a 0-0 game.** ESPN stores a rest week as a matchup with one
+  side and a null opponent. `gather.ts` lists those separately; read as games
+  they render as scoreless ties between the two best teams in the league.
 - **The roast boundary is SOUL.md's.** Managers for decisions, never bodies.
   An injury to a player still to come is reported flat — it changes the odds
   and that is all it does.

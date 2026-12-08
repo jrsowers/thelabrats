@@ -11,14 +11,31 @@ import { createClient } from '@supabase/supabase-js'
 import { notesForWeek } from '../../../../src/content/league-notes'
 import { buildPlayoffPicture } from '../../../../src/lib/standings/playoff-picture'
 import type { StandingsRow } from '../../../../src/lib/standings/compute'
+import { describeWeek, type SeasonShape } from '../../../../src/lib/season/calendar'
+import {
+  describePlayoffWeek, type PlayedGame, type Seed,
+} from '../../../../src/lib/playoffs/bracket'
 
 const WEEK = Number(process.argv[2] ?? 1)
 
 async function main() {
   const db = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SECRET_KEY!)
-  const { data: season } = await db.from('seasons').select('id, year')
+  const { data: season } = await db.from('seasons')
+    .select('id, year, regular_season_weeks, playoff_team_count, playoff_round_lengths')
     .order('year', { ascending: false }).limit(1).maybeSingle()
   const seasonId = season!.id
+
+  // ---- which KIND of week this is ----
+  // Read before anything else, because it decides which article is being
+  // written. Everything downstream — the scoreboard, the forecast, the whole
+  // structure — branches here rather than on somebody remembering in December
+  // that the regular season ended.
+  const shape: SeasonShape = {
+    regularSeasonWeeks: season!.regular_season_weeks,
+    playoffTeamCount: season!.playoff_team_count,
+    playoffRoundLengths: (season!.playoff_round_lengths ?? {}) as Record<string, number>,
+  }
+  const ctx = describeWeek(WEEK, shape)
 
   const { data: teams } = await db.from('season_teams')
     .select('id, team_name, franchises ( manager_name )').eq('season_id', seasonId)
@@ -48,24 +65,136 @@ async function main() {
     }
   }
 
-  console.log(`=== WEEK ${WEEK} ===\n`)
+  // Every matchup of the season: the bracket cannot be resolved from one week,
+  // because who is alive in round three depends on rounds one and two.
+  const { data: allMatchups } = await db.from('matchups')
+    .select('week, home_team_id, away_team_id, home_score, away_score, status')
+    .eq('season_id', seasonId).order('week').order('espn_matchup_id')
+  const played: PlayedGame[] = (allMatchups ?? []).map((x) => ({
+    week: x.week as number,
+    homeTeamId: x.home_team_id, awayTeamId: x.away_team_id,
+    homeScore: Number(x.home_score), awayScore: Number(x.away_score),
+    status: x.status as string,
+  }))
+  const m = played.filter((x) => x.week === WEEK)
 
-  const { data: m } = await db.from('matchups')
-    .select('home_team_id, away_team_id, home_score, away_score, status')
-    .eq('season_id', seasonId).eq('week', WEEK).order('espn_matchup_id')
-  console.log('MATCHUPS')
-  for (const x of m ?? []) {
-    const h = Number(x.home_score), a = Number(x.away_score)
+  // Final regular-season seeds. Taken from the snapshot of the last regular
+  // week rather than the live ESPN table, because espn_team_standings is
+  // current-state and is overwritten on every sync — the seeds the bracket was
+  // drawn from have to be the ones that existed when it was drawn.
+  const { data: finalTable } = await db.from('standings_snapshots')
+    .select('season_team_id, espn_seed')
+    .eq('season_id', seasonId).eq('week', shape.regularSeasonWeeks)
+  let seeds: Seed[] = (finalTable ?? [])
+    .filter((r) => r.espn_seed != null)
+    .map((r) => ({ seed: r.espn_seed as number, seasonTeamId: r.season_team_id as number }))
+    .sort((a, b) => a.seed - b.seed)
+  if (seeds.length === 0) {
+    const { data: live } = await db.from('espn_team_standings')
+      .select('season_team_id, playoff_seed').eq('season_id', seasonId)
+    seeds = (live ?? [])
+      .filter((r) => r.playoff_seed != null)
+      .map((r) => ({ seed: r.playoff_seed as number, seasonTeamId: r.season_team_id as number }))
+      .sort((a, b) => a.seed - b.seed)
+  }
+  const seedOf = new Map(seeds.map((s) => [s.seasonTeamId, s.seed]))
+
+  const playoff = ctx.phase === 'PLAYOFFS'
+    ? describePlayoffWeek(WEEK, shape, seeds, played, m)
+    : null
+
+  // ------------------------------------------------------------ what this is
+  console.log(`=== WEEK ${WEEK} — ${ctx.phase} ===\n`)
+  if (ctx.phase === 'PLAYOFFS' && playoff) {
+    const r = ctx.round!
+    console.log(`⚑ THIS IS A PLAYOFF RECAP. It is a different article from the`)
+    console.log(`  thirteen before it. READ references/playoffs.md BEFORE WRITING.\n`)
+    console.log(`  Round ${r.round} of ${ctx.totalRounds}: ${r.name}`
+      + (r.weekEnd > r.week ? `, weeks ${r.week}–${r.weekEnd}` : `, week ${r.week}`))
+    if (r.weekEnd > r.week) {
+      console.log(`  Week ${ctx.weekOfRound} of ${r.weekEnd - r.week + 1} in the round — `
+        + (ctx.decidesRound
+          ? 'this is the week it is decided.'
+          : 'NOTHING IS DECIDED THIS WEEK. A lead is a lead, not a trophy.'))
+    }
+    console.log(`  Alive in the bracket: ${playoff.aliveTeamIds.length} `
+      + `(${playoff.aliveTeamIds.map((id) => first.get(id)).join(', ')})`)
+    if (playoff.knockedOutTeamIds.length > 0) {
+      console.log(`  Knocked out of the bracket: `
+        + `${playoff.knockedOutTeamIds.map((id) => first.get(id)).join(', ')}`)
+    }
+    if (playoff.consolationTeamIds.length > 0) {
+      console.log(`  Never in the field, playing consolation: `
+        + `${playoff.consolationTeamIds.map((id) => first.get(id)).join(', ')}`)
+    }
+    console.log()
+  } else if (ctx.phase === 'REGULAR') {
+    console.log(`  Regular season, week ${WEEK} of ${shape.regularSeasonWeeks}.`
+      + ` ${Math.max(0, shape.regularSeasonWeeks - WEEK)} to go.\n`)
+  } else {
+    console.log(`  ⚠️  Week ${WEEK} is outside the season `
+      + `(regular season ends ${shape.regularSeasonWeeks}, postseason ends ${ctx.finalWeek}).`)
+    console.log(`  There is no week to recap. Check the week argument before writing anything.\n`)
+  }
+
+  const describe = (x: PlayedGame) => {
+    const h = Number(x.homeScore), a = Number(x.awayScore)
     const margin = Math.abs(h - a).toFixed(1)
-    console.log(`  ${label.get(x.home_team_id!)!.padEnd(38)} ${h.toFixed(1).padStart(6)} - ${a.toFixed(1).padEnd(6)} ${label.get(x.away_team_id!)!.padEnd(38)} (by ${margin}) ${x.status}`)
+    const away = x.awayTeamId == null ? '— bye —' : label.get(x.awayTeamId)!
+    return `${label.get(x.homeTeamId!)!.padEnd(38)} ${h.toFixed(1).padStart(6)} - `
+      + `${a.toFixed(1).padEnd(6)} ${away.padEnd(38)} (by ${margin}) ${x.status}`
+  }
+
+  if (playoff) {
+    // ⚠️ A PLAYOFF WEEK IS MOSTLY NOT THE PLAYOFFS. In this league's shape,
+    // week 14 is two quarterfinals, two byes and three consolation games, and
+    // matchups.is_playoff is TRUE for all seven of them — it comes from ESPN's
+    // playoffTierType, and the consolation ladder carries a tier too. A recap
+    // that treats the board as one scoreboard reports a toilet-bowl win as a
+    // playoff result.
+    const kind = (k: string) => playoff.games.filter((g) => g.kind === k)
+    console.log(`THE BRACKET — ${playoff.round.name}. THESE ARE THE ONLY GAMES THAT MATTER.`)
+    for (const g of kind('BRACKET')) {
+      console.log('  ' + describe(g as unknown as PlayedGame))
+      console.log(`      ${g.label} — the winner plays for ${g.atStake}`)
+    }
+    const byes = kind('BYE')
+    if (byes.length > 0) {
+      console.log(`\nBYES — resting, not playing. A bye is NOT a 0-0 game.`)
+      for (const g of byes) {
+        console.log(`  ${label.get(g.homeTeamId)} `
+          + `(${seedOf.get(g.homeTeamId) ?? '?'} seed)${g.inBracket ? '' : ' — outside the field'}`)
+      }
+    }
+    const con = kind('CONSOLATION')
+    if (con.length > 0) {
+      console.log(`\nCONSOLATION — decides nothing. Worth a paragraph at most, and never`)
+      console.log(`  written as a playoff game. Seeding and pride only.`)
+      for (const g of con) console.log('  ' + describe(g as unknown as PlayedGame))
+    }
+  } else {
+    console.log('MATCHUPS')
+    for (const x of m) console.log('  ' + describe(x))
   }
 
   const { data: awards } = await db.from('awards')
     .select('award_type, award_name, recipient_team_id, score, headline, supporting_stats')
     .eq('season_id', seasonId).eq('week', WEEK).order('id')
+  // In a playoff week an award can land on a manager who was eliminated in
+  // November. That is good material and a trap in equal measure: the week's
+  // highest score meaning nothing is a story, and reporting it as a playoff
+  // performance is simply false. The tag says which.
+  const standing = (teamId: number): string => {
+    if (!playoff) return ''
+    if (playoff.aliveTeamIds.includes(teamId)) return ' [alive]'
+    if (playoff.knockedOutTeamIds.includes(teamId)) return ' [knocked out]'
+    return ' [consolation]'
+  }
   console.log(`\nAWARDS — the engine already found the week's stories. Do not contradict these.`)
   for (const a of (awards ?? []).filter((x) => !x.award_type.startsWith('position_king_'))) {
-    console.log(`  ${a.award_name.padEnd(24)} ${String(label.get(a.recipient_team_id!)).padEnd(38)} ${a.headline}`)
+    console.log(`  ${a.award_name.padEnd(24)} `
+      + `${(String(label.get(a.recipient_team_id!)) + standing(a.recipient_team_id!)).padEnd(52)} `
+      + `${a.headline}`)
   }
   console.log('\nPOSITION KINGS')
   for (const a of (awards ?? []).filter((x) => x.award_type.startsWith('position_king_'))) {
@@ -178,7 +307,7 @@ async function main() {
   const { data: espn } = await db.from('espn_team_standings')
     .select('season_team_id, playoff_odds, playoff_clinch, eliminated').eq('season_id', seasonId)
 
-  if (cfg && (snaps ?? []).length > 0) {
+  if (ctx.phase === 'REGULAR' && cfg && (snaps ?? []).length > 0) {
     const rows: StandingsRow[] = (snaps ?? []).map((r) => ({
       seasonTeamId: r.season_team_id as number,
       rank: r.espn_seed as number,
@@ -222,6 +351,60 @@ async function main() {
     console.log('  magic = extra wins that guarantee a place. "—" means no number of wins')
     console.log('  guarantees it, which covers dead teams AND live teams who need help;')
     console.log('  read the status column to tell those two apart.')
+  }
+
+  // ---- bracket state ----
+  // The playoff-week replacement for the forecast. There is no cut line and no
+  // magic number in the postseason; there is a bracket, and the only questions
+  // are who is still in it and who they play next.
+  if (playoff) {
+    console.log(`\nTHE BRACKET SO FAR — replaces the Playoff Forecast. No cut line, no`)
+    console.log(`  magic numbers, no ESPN odds. The regular season is over and those`)
+    console.log(`  numbers no longer describe anything.`)
+    for (const r of playoff.rounds) {
+      const span = r.weekEnd > r.week ? `weeks ${r.week}–${r.weekEnd}` : `week ${r.week}`
+      const marker = r.round === playoff.round.round ? '  <- this week' : ''
+      console.log(`\n  ${r.name} (${span})${marker}`)
+      for (const g of r.games) {
+        const side = (slotTeamId: number | null, seed: number | null, ph: string | null) =>
+          slotTeamId != null
+            ? `${seed ?? '?'} ${first.get(slotTeamId) ?? '?'}`
+            : (ph ?? 'TBD')
+        const home = side(g.home.seasonTeamId, g.home.seed, g.home.placeholder)
+        const away = side(g.away.seasonTeamId, g.away.seed, g.away.placeholder)
+        const score = g.homeScore == null
+          ? ''
+          : `  ${g.homeScore.toFixed(2)} - ${g.awayScore!.toFixed(2)} (${g.status})`
+        const won = g.winnerSeasonTeamId != null
+          ? `  → ${first.get(g.winnerSeasonTeamId)} advances`
+          : ''
+        console.log(`    ${home.padEnd(16)} vs ${away.padEnd(16)}${score}${won}`)
+      }
+      for (const b of r.byes) {
+        console.log(`    ${b.seed} ${first.get(b.seasonTeamId)} — bye`)
+      }
+    }
+
+    // ---- the record that is now fixed ----
+    // The regular-season table stops moving at the final whistle of week N.
+    // Printed here so the recap can refer to seeds and records without
+    // reaching for a standings query that no longer changes.
+    console.log(`\nFINAL REGULAR-SEASON TABLE — settled, and the source of every seed`)
+    const { data: espnNow } = await db.from('espn_team_standings')
+      .select('season_team_id, wins, losses, ties, points_for').eq('season_id', seasonId)
+    const recordOf = new Map((espnNow ?? []).map((e) => [e.season_team_id as number, e]))
+    for (const sd of seeds) {
+      const e = recordOf.get(sd.seasonTeamId)
+      const rec = e ? `${e.wins}-${e.losses}${e.ties ? `-${e.ties}` : ''}` : '?'
+      const inField = sd.seed <= shape.playoffTeamCount
+      console.log(`  ${String(sd.seed).padStart(3)}  ${String(first.get(sd.seasonTeamId)).padEnd(10)} `
+        + `${rec.padEnd(7)} ${e ? Number(e.points_for).toFixed(2).padStart(8) : ''}`
+        + `${inField ? '' : '   (missed the field)'}`)
+    }
+    console.log(`\n  ⚠️  ESPN's wins/losses above are its CURRENT figures. If they have`)
+    console.log(`  started counting playoff results, these will drift from the`)
+    console.log(`  regular-season records the site shows, and the recap must use the`)
+    console.log(`  regular-season ones. Say so rather than guessing which is which.`)
   }
 }
 void main()

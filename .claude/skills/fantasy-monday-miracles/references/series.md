@@ -43,3 +43,17 @@ this one had to guess at. Make that worth something: state what you expect
 clearly enough that Tuesday can quote it back. A Monday prediction that lands
 is the best callback material the recap gets all week, and one that misses is
 better.
+
+## In the postseason
+
+Both posts change shape in a playoff week, and the full difference is in
+`../fantasy-weekly-recap/references/playoffs.md`. The short version for this
+series: **a miracle requires something to lose.** In the regular season every
+one of the twelve has something to lose on a Monday night. In the postseason
+most of them do not — they are in a consolation game or they were knocked out
+in November — and the post belongs to the handful still in the bracket.
+
+The gather script tags every game, so this is a reading problem rather than a
+remembering problem. The one that will still catch you is a multi-week final:
+tonight can be the last night of the season, or it can be the halfway point,
+and the script says which.

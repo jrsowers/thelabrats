@@ -10,6 +10,11 @@ npx tsx .claude/skills/fantasy-weekly-recap/scripts/gather.ts 1
 
 ## What it returns, and what each section is for
 
+The first thing it prints is the **phase**: `=== WEEK 7 — REGULAR ===` or
+`=== WEEK 14 — PLAYOFFS ===`. That decides which article you are writing, and
+several sections below change or disappear with it. In the postseason see
+`playoffs.md`.
+
 | Section | Use it for |
 | --- | --- |
 | **MATCHUPS** | The scoreboard block. Margins are pre-computed — a 2.6-point loss is a story, a 69-point loss is a different one. |
@@ -19,6 +24,22 @@ npx tsx .claude/skills/fantasy-weekly-recap/scripts/gather.ts 1
 | **BUSTS** | Projected 12+, delivered under 6. Where most of the comedy is. |
 | **BENCH SCORES OVER 15** | The "what were you thinking" list. IR is excluded — a player who could not legally be started is not a decision anybody made. |
 | **ROSTER MOVES** | Waiver heroics and panic. Lineup swaps are excluded here; they are counted by The Galaxy Brain but would drown this list. |
+| **PLAYOFF PICTURE** | Regular season only, and only the numbers printed. See the Playoff Forecast section of `SKILL.md`. |
+
+Playoff weeks swap three of those out:
+
+| Section | Use it for |
+| --- | --- |
+| **THE BRACKET** | The only games that decide anything. Each one carries its seed pairing and what the winner plays for. |
+| **BYES** | Teams resting. A bye arrives from ESPN as a matchup with one side, which reads as a 0-0 tie if you let it. |
+| **CONSOLATION** | Games between teams who missed the field. One paragraph, comedy only, never written as playoff results. |
+| **THE BRACKET SO FAR** | Replaces PLAYOFF PICTURE. Every round, winners advanced, who plays whom next. |
+| **FINAL REGULAR-SEASON TABLE** | Settled, and the source of every seed. The table stops moving when the regular season ends. |
+
+Award lines in a playoff week carry `[alive]`, `[knocked out]` or
+`[consolation]` beside the recipient — the week's best score can belong to
+somebody whose season ended in November, and that is a joke rather than a
+headline.
 
 ## Rules
 

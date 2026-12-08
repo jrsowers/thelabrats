@@ -23,7 +23,7 @@ the joke is. The league is the point; the NFL is the setup.
 
 ## Process
 
-### 1. Establish the week
+### 1. Establish the week, and which recap it is
 
 ```bash
 set -a; . ./.env.local; set +a
@@ -32,6 +32,22 @@ set -a; . ./.env.local; set +a
 The recap covers the week whose awards were just published. Confirm it is
 actually settled before writing — a recap of a half-finished week ages badly
 within hours.
+
+**There are two recaps, and `gather.ts` tells you which one you are writing.**
+Its header reads `=== WEEK 14 — PLAYOFFS ===` or `=== WEEK 7 — REGULAR ===`,
+and in the postseason it prints a `⚑ THIS IS A PLAYOFF RECAP` banner with the
+round name, who is still alive, and which of the games on the board decide
+anything.
+
+A playoff recap is a different article: different structure, no cut line, no
+odds, most of the scoreboard decorative, and four seasons ending at once.
+**When the banner appears, read `references/playoffs.md` before writing a
+word.** Everything in this file still applies — the voice, the research rule,
+the roast boundary, the prediction ledger — but the shape comes from there.
+
+The phase is computed, not remembered: `src/lib/season/calendar.ts` derives it
+from `regular_season_weeks`, `playoff_team_count` and ESPN's round lengths, and
+it is unit tested. Nobody has to know in December that the season ended.
 
 ### 2. Pull the league's own week
 
@@ -146,17 +162,21 @@ moment to trust the draft-night version of the roster in your head.
 
 ### 4. Write it
 
-Structure — borrowed from James's own newsletters, not copied:
+Structure — borrowed from James's own newsletters, not copied. **This is the
+regular-season structure. A playoff week uses the one in
+`references/playoffs.md`.**
 
 ```
 Cold open          1–2 full paragraphs. Walk in sideways on one person or one
                    number; let the week's thesis land at the end.
 2–4 NFL beats      Bold headline per beat. Score, what happened, who in the
                    league it hit. NOT every game — only the ones that matter here.
-THE SCOREBOARD     All six matchups, results and margins.
+THE SCOREBOARD     Every matchup, results and margins.
 3–5 league stories One bold heading each. This is the heart of the recap.
-PLAYOFF FORECAST   From week 9 on. Who's in, who's out, who's sweating.
-                   See the section below — the numbers are not yours to invent.
+PLAYOFF FORECAST   Weeks 9 to the end of the regular season. Who's in, who's
+                   out, who's sweating. See the section below — the numbers are
+                   not yours to invent. Replaced by BRACKET WATCH in the
+                   postseason; a cut line means nothing once there isn't one.
 Sign-off           Burner's send-off. The page renders his byline card
                    automatically, so end on prose — do not type a signature.
 ```
@@ -179,10 +199,14 @@ report and 2,549 as a set, with nothing added and three passes of trimming in
 between. Do not hit the old number by going back to the old cadence; that trade
 is exactly what the rewrite was undoing.
 
-### 4b. The Playoff Forecast
+### 4b. The Playoff Forecast — regular season only
 
-**Every recap from week 9 onward carries one**, as its own headed section
-before the sign-off. James asked for it on 2026-11-23: *"who's in, who's out,
+**Every regular-season recap from week 9 onward carries one**, as its own headed
+section before the sign-off. In a playoff week it is replaced by BRACKET WATCH
+(`references/playoffs.md`): there is no cut line to be above, no magic number to
+reach, and ESPN's odds have collapsed to 100% and 0% and describe nothing.
+`gather.ts` prints the forecast block only in the regular season, so if it is
+not there, do not go looking for the numbers elsewhere. James asked for it on 2026-11-23: *"who's in, who's out,
 and who's on the bubble... full of drama and humor with a little sprinkle of
 self deprecation."*
 
@@ -263,6 +287,11 @@ and `coverImage`, then run the gate: `npm test`, `npx tsc --noEmit`,
 
 ## Hard rules
 
+- **Never write a playoff week in the regular season's shape.** `gather.ts`
+  says which week it is and `references/playoffs.md` says what to do about it.
+  The expensive version of this mistake is a scoreboard that gives a
+  consolation game the same weight as a semifinal, in a league where five of
+  seven rows on that board decide nothing.
 - **American spelling.** Defense, offense, color, gray, judgment, while. The
   list is `src/lib/style/american-english.ts` and a test fails the build on any
   published copy that breaks it. "defence" has reached the league twice.

@@ -83,6 +83,21 @@ Supabase (Postgres, Auth, Edge Functions, Realtime, pg_cron) · Resend · Zod
 - Lineup slots: `20` = Bench, `21` = IR, `23` = FLEX.
 - `mTransactions2` may require cookies even on a public league.
 - Lineup optimization is a constrained assignment problem — greedy is wrong.
+- **`matchups.is_playoff` does not mean "playoff game".** It is
+  `playoffTierType !== 'NONE'`, and the consolation ladder carries a tier too.
+  In the first playoff week of a 12-team league with a 6-team field it is true
+  for all seven rows, of which two are quarterfinals. Ask the bracket
+  (`describePlayoffWeek`), never that column alone.
+- **A bye is a matchup row with a null opponent, not a 0-0 game.** Read as a
+  game it scores the resting team zero, which is how the top seed came within
+  one commit of winning the award for the worst score in the league.
+- **Which kind of week it is comes from `src/lib/season/calendar.ts`** —
+  `describeWeek(week, shape)`, derived from `regular_season_weeks`,
+  `playoff_team_count` and ESPN's round lengths. Never from a remembered week
+  number, and never hardcoded as "after week 13".
+- **The standings table is the regular season only.** Playoff and consolation
+  results arrive as FINAL matchups and silently become wins in a W-L column.
+  `regularSeasonOnly()` is the filter; snapshots stop at the final regular week.
 
 ## Supabase access — CLI ONLY
 
