@@ -565,3 +565,37 @@ named in that sentence. The window is now the paragraph and the one before it,
 which takes the season from seven false alarms to one. **A check that is wrong
 most of the time trains people to ignore it, which is worse than no check** —
 and the thing it then missed was in the same subject area it claimed to cover.
+
+## Session 13 — 2026-12-08 (the lint backlog, and the two rules that were right)
+
+**`npm run lint` is clean.** Fourteen problems, every one of them pre-existing.
+Most were dead bindings and unused imports. Two were the linter catching
+something real, and one was the build environment rather than the code.
+
+**`Date.now()` ran during the draft feed's render.** The purity rule flags it
+because a component that re-renders can get a different answer than the one it
+drew with. Moved to a module-scope helper — which is where `admin/page.tsx`
+already keeps the same kind of call, and why that one was never flagged.
+
+**The mobile nav closed itself in an effect.** `useEffect(() => setOpen(false),
+[pathname])` costs a second render on every navigation, with the panel drawn
+over the new page in between. It now remembers which route it was opened on —
+`open` is `openedOn === pathname` — so a route change closes it during the
+render that follows, with no effect at all. A `setOpen` wrapper was the wrong
+shape: a fresh function each render that the Escape effect then has to depend
+on. Call the setter. Checked by hand at 320px: open, navigate, reopen, Escape.
+
+**The awards page queried `getPlayerWeekScores` on every view and threw the
+result away.** Dropped the call, not just the binding — a `Promise.all` with an
+unread slot still pays for the query.
+
+**§21.4's IN half of the bubble was never built.** `inField` was its only trace.
+The spec asks for an IN list above the playoff line and OUT below; `/playoffs`
+renders only OUT, because the bracket above it already shows who is in. Deleted
+with a comment saying where to start if it is ever wanted.
+
+**A fresh worktree has no `node_modules` of its own, and only the build
+notices.** vitest, tsc and eslint resolve up to the main checkout and pass;
+Turbopack will not compile outside its workspace root, so `npm run build` fails
+with "Could not find the Next.js package" until `npm ci` runs in the worktree.
+Three green checks and a red one, all from the same tree. Run `npm ci` first.

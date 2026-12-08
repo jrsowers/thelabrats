@@ -1,5 +1,4 @@
 import type { PublishedKing } from '@/lib/league/queries'
-import { Eyebrow } from '@/components/ui/primitives'
 import { PlayerHeadshot } from '@/components/ui/player-headshot'
 
 /**

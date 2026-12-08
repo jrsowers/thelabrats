@@ -189,7 +189,7 @@ export async function writeRoasts(
   if (!apiKey || batch.length === 0) return fallbackAll()
 
   try {
-    let byId = await generate(batch, opts, apiKey)
+    const byId = await generate(batch, opts, apiKey)
 
     // Style problems get ONE rewrite, with the specific complaint attached.
     // Stiff prose is still a joke, so this never falls back — unlike an

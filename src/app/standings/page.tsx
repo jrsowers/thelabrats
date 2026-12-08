@@ -225,11 +225,11 @@ export default async function StandingsPage({
           </div>
           <div className="flex items-center gap-1.5">
             <dt className="uppercase tracking-wider">Playoff %</dt>
-            <dd>ESPN's simulation</dd>
+            <dd>ESPN&rsquo;s simulation</dd>
           </div>
           <div className="flex items-center gap-1.5">
             <dt className="uppercase tracking-wider">Moves</dt>
-            <dd>ESPN's own counter: pickups and claims</dd>
+            <dd>ESPN&rsquo;s own counter: pickups and claims</dd>
           </div>
         </dl>
       </div>

@@ -14,7 +14,7 @@ import { simulateSeason } from '@/lib/league/preview'
 import { AppShell } from '@/components/navigation/app-shell'
 import { FieldBackdrop } from '@/components/ui/field-backdrop'
 import { Bracket } from '@/components/playoffs/bracket'
-import { Eyebrow, TeamAvatar, Tag, LockIcon } from '@/components/ui/primitives'
+import { Eyebrow, TeamAvatar, Tag } from '@/components/ui/primitives'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = { title: 'Playoff Picture' }
@@ -97,7 +97,9 @@ export default async function PlayoffsPage({
   // the heading should stop claiming to be one.
   const postseasonStarted = rounds.some((r) => r.games.some((g) => g.status != null))
 
-  const inField = rows.slice(0, overview.playoffTeamCount)
+  // Only the teams below the line are listed. The bracket above already shows
+  // who is in, so §21.4's IN half would repeat it; if it is ever wanted, it is
+  // rows.slice(0, overview.playoffTeamCount).
   const outField = rows.slice(overview.playoffTeamCount)
 
   return (

@@ -130,15 +130,16 @@ export function SideNav({
 function MobileNav({
   leagueName, logoUrl, pathname,
 }: { leagueName: string; logoUrl: string | null; pathname: string }) {
-  const [open, setOpen] = useState(false)
-
-  // Close on route change, or the panel stays open over the page just opened.
-  useEffect(() => { setOpen(false) }, [pathname])
+  // The route the panel was opened on. Comparing it to the live pathname closes
+  // the panel on navigation — otherwise it stays open over the page just
+  // opened — and derives that from render rather than from an effect.
+  const [openedOn, setOpenedOn] = useState<string | null>(null)
+  const open = openedOn === pathname
 
   // Escape closes it, and the page behind must not scroll while it is open.
   useEffect(() => {
     if (!open) return
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpenedOn(null) }
     document.addEventListener('keydown', onKey)
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
@@ -166,7 +167,7 @@ function MobileNav({
 
         <button
           type="button"
-          onClick={() => setOpen((v) => !v)}
+          onClick={() => setOpenedOn(open ? null : pathname)}
           aria-expanded={open}
           aria-controls="mobile-nav-panel"
           aria-label={open ? 'Close menu' : 'Open menu'}
@@ -182,7 +183,7 @@ function MobileNav({
           type="button"
           aria-hidden
           tabIndex={-1}
-          onClick={() => setOpen(false)}
+          onClick={() => setOpenedOn(null)}
           className="fixed inset-0 z-40 bg-black/50 lg:hidden"
         />
       )}
@@ -197,7 +198,7 @@ function MobileNav({
           <span className="eyebrow !text-rail-muted">Menu</span>
           <button
             type="button"
-            onClick={() => setOpen(false)}
+            onClick={() => setOpenedOn(null)}
             aria-label="Close menu"
             className="tap-target flex items-center justify-center rounded-md px-2 text-rail-text hover:bg-white/8"
           >

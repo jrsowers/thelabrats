@@ -78,6 +78,7 @@ for (const file of readdirSync(RAW).filter((f) => f.endsWith('.json'))) {
   }
   // Strip notification settings — noisy, personal, irrelevant to transforms.
   if (Array.isArray(data.members)) {
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars -- destructured to drop it
     data.members = data.members.map(({ notificationSettings, ...rest }) => rest)
   }
   // Neutralize league name.

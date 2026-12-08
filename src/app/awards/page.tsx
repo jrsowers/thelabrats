@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import {
   getLeagueOverview, getSeasonTeams, getSeasonResults, getReigningChampion,
-  getPlayerSample, getPlayerWeekScores, getLastSync, hasActiveGames,
+  getPlayerSample, getLastSync, hasActiveGames,
   getPublishedAwards, getPublishedAwardWeeks, getPublishedPositionKings,
   type StandingsTeam,
 } from '@/lib/league/queries'
@@ -135,12 +135,11 @@ export default async function AwardsPage({
   )
 
   const champion = await getReigningChampion()
-  const [teams, rawResults, players, weekScores, published, kings, lastSync, gamesActive] =
+  const [teams, rawResults, players, published, kings, lastSync, gamesActive] =
     await Promise.all([
       getSeasonTeams(overview.seasonId, champion),
       getSeasonResults(overview.seasonId),
       getPlayerSample(150),
-      getPlayerWeekScores(overview.seasonId, week),
       getPublishedAwards(overview.seasonId, week),
       getPublishedPositionKings(overview.seasonId, week),
       getLastSync(),
@@ -214,7 +213,6 @@ export default async function AwardsPage({
   const placeholders = cards.filter((c) => c.placeholder)
   const pending = placeholders.filter((c) => !isComputable(c.def))
   const uncontested = placeholders.filter((c) => isComputable(c.def))
-  const unearned = cards.filter((c) => c.unearned)
 
   return (
     <AppShell leagueName={overview.leagueName}>

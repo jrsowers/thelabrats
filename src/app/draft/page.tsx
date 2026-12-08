@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { getLeagueOverview } from '@/lib/league/queries'
 import { AppShell } from '@/components/navigation/app-shell'
 import { FieldBackdrop } from '@/components/ui/field-backdrop'
-import { Eyebrow, EmptyState, LiveBadge } from '@/components/ui/primitives'
+import { Eyebrow, LiveBadge } from '@/components/ui/primitives'
 import { PickRow, RoundMarker } from '@/components/draft/pick-row'
 import { OnTheClockCard } from '@/components/draft/on-the-clock'
 import { DraftCountdown } from '@/components/ui/draft-countdown'
@@ -13,6 +13,14 @@ import { LiveRefresh } from '@/components/ui/live-refresh'
 import { getDraftFeed, newestFirst, slugFor } from '@/lib/draft/feed-data'
 
 export const dynamic = 'force-dynamic'
+
+/**
+ * Has the scheduled start passed? Derived from the clock rather than stored, so
+ * it needs no schema change and self-corrects. It lives out here because
+ * reading the clock inside a component body is an impure render.
+ */
+const startHasPassed = (scheduledAt: string | null) =>
+  scheduledAt != null && Date.now() >= new Date(scheduledAt).getTime()
 
 /**
  * Roast content is deliberately kept out of search results. The jokes name real
@@ -64,12 +72,9 @@ export default async function DraftPage(
 
   const picks = newestFirst(visible)
 
-  // The start time has passed but no picks have arrived. Derived from the clock
-  // rather than stored, so it needs no schema change and self-corrects.
+  // The start time has passed but no picks have arrived.
   const underway =
-    feed.picks.length === 0 &&
-    overview.draftScheduledAt != null &&
-    Date.now() >= new Date(overview.draftScheduledAt).getTime()
+    feed.picks.length === 0 && startHasPassed(overview.draftScheduledAt)
 
   // A round marker goes above the first pick of each round in DISPLAY order,
   // which works whichever direction the feed is running.

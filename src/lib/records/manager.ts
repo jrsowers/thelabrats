@@ -62,7 +62,7 @@ export function computeManagerRecords(
 ): LeagueRecord[] {
   const records: LeagueRecord[] = []
 
-  const add = <T>(
+  const add = (
     key: string, label: string, tone: RecordTone, scope: RecordScope,
     format: RecordFormat,
     result: { value: number; winners: { holder: RecordHolder }[] } | null,

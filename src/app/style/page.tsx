@@ -14,7 +14,6 @@ export const metadata: Metadata = { title: 'Style Guide' }
 
 const GROUND = ['bg', 'surface', 'surface-2', 'surface-3', 'border', 'border-strong'] as const
 const INK = ['text', 'text-muted', 'text-dim'] as const
-const SIGNAL = ['brand', 'live', 'win', 'loss', 'warn'] as const
 const SERIES = ['series-1', 'series-2', 'series-3', 'series-4', 'series-5', 'series-6'] as const
 
 /** Four teams for §06. Real shape, invented numbers. */
