@@ -37,6 +37,8 @@ leagues:
   - name: The Lab Rats
     platform: espn
     league_id: "793230160"
-    my_team_id: 1            # James's Scary Team
+    my_team_id: 1            # James's team: "Soft Tissue Issues" (yes, same
+                             # name as the Yahoo league above — the team id,
+                             # not the name, is what identifies it)
     private: false           # public league — no cookies needed
     notes: 12-team, 6 playoff spots. Friends league.
