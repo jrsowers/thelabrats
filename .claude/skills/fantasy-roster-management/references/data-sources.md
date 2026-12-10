@@ -60,14 +60,15 @@ Parsing gotchas (verified against a live league):
 
 ## 3. Yahoo Fantasy (official API, OAuth2)
 
-> **Access status (2026-09-02):** Yahoo now gates the Fantasy Sports API
-> behind an application review (sports.yahoo.com/developer/access). James's
-> app ("Fantasy Waiver Wire Bot") has valid OAuth credentials and a minted
-> refresh token, but Fantasy API calls return 401
-> `additional_authorization_required` until Yahoo approves the application.
-> **Try the API first each run** — approval may land at any time. On 401,
-> fall back to §3b for the public leagues and report The Vinegar Strokes
-> (private) as blocked-pending-approval.
+> **Access status (2026-12-10): APPROVED.** Yahoo approved James's
+> application and issued a new app — "James Sowers Fantasy Waiver Wire Bot"
+> (App ID `tBVMujII`), replacing the old unapproved "Fantasy Waiver Wire Bot".
+> Credentials and a fresh refresh token live in env vars
+> (`YAHOO_CLIENT_ID`/`YAHOO_CLIENT_SECRET`/`YAHOO_REFRESH_TOKEN`). Verified
+> end-to-end 2026-12-10: league discovery, and a full roster read from The
+> Vinegar Strokes (private league). **The API is the primary Yahoo path for
+> all four leagues.** Keep §3b only as a degradation fallback if the API
+> errors mid-run.
 
 Every call needs a fresh access token — run
 `scripts/yahoo-access-token.sh` (uses `YAHOO_CLIENT_ID`, `YAHOO_CLIENT_SECRET`,
@@ -99,7 +100,7 @@ awkward (arrays of single-key objects) — parse defensively.
 - Player objects include `status` (Q/O/IR), `bye_weeks`, and
   `percent_owned` sub-resources.
 
-## 3b. Yahoo public-league pages (fallback while API approval is pending)
+## 3b. Yahoo public-league pages (fallback only — API is approved and primary)
 
 Yahoo *public* leagues render without login at
 `https://football.fantasysports.yahoo.com/f1/{league_id}` (use a browser
