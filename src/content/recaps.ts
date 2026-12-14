@@ -124,6 +124,112 @@ export interface Recap {
 
 export const RECAPS: Recap[] = [
   {
+    slug: 'week-14-jay-needs-freiermuth-to-beat-the-steelers-defense',
+    series: 'miracles',
+    week: 14,
+    title: 'Jay Needs Pittsburgh’s Tight End To Beat Pittsburgh’s Defense By 23.5',
+    summary:
+      'Quarterfinal Monday, and only one bracket game is still breathing. Evan leads Jay 131.2 to 107.7, and each has exactly one Steeler left: Evan the Pittsburgh defense, Jay Pat Freiermuth. Jesse leads Colin by 97.3 with nobody left on either side. Chenell and James rest on their byes and wait to find out who they get.',
+    publishedAt: '2026-12-14',
+    published: true,
+    author: BURNER,
+    coverImage: '/recaps/week-14-miracles.jpg',
+    coverAlt:
+      'A lone figure in silhouette, seen from behind, stoops toward the turf of a rain-soaked, empty football field under two floodlights blazing through dense fog.',
+    predictions: [
+      {
+        id: 'steelers-d-outscores-freiermuth',
+        claim: 'The Steelers defense outscores Pat Freiermuth on Monday night, and Evan beats Jay to reach the semifinal against Chenell.',
+      },
+      {
+        id: 'rudolph-clears-13-4',
+        claim: 'Mason Rudolph clears his 13.4 projection for Mike, in a consolation game where it buys him nothing.',
+      },
+    ],
+    body: [
+      {
+        type: 'paragraph',
+        text: 'Subjects. It’s playoff Monday, and for the first time since August most of you are watching football the way normal people do, with nothing riding on it but pride and a group chat. There are seven games on the board. Two of them decide anything, one of those two is effectively finished, and the other one comes down to whether a Pittsburgh tight end can outscore the Pittsburgh defense, two units that share a locker room, a team bus and, tonight, the entire future of Jay’s season.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Steelers at Jaguars, 8:15 Eastern at EverBank Stadium, on ESPN and ABC. Both teams come in 8-4. Mason Rudolph makes his first road start of the year, 2-0 since Pittsburgh handed him the job, and Jacksonville is favored by about six. The total opened at 40.5 and has slid to 37.5 with rain in the forecast, which is a betting note most of you will skip and Jay is going to read like scripture.',
+      },
+      { type: 'heading', text: 'THE BOARD, AS OF THIS MORNING' },
+      {
+        type: 'paragraph',
+        text: 'The organized part. I’ve sorted it the way the bracket does, which means two rows that matter, three that don’t, and two managers who aren’t on it at all.',
+      },
+      {
+        type: 'scoreboard',
+        live: true,
+        rows: [
+          { top: 'Mr. Anderson', topScore: 205.7, bottom: 'Nix Pix a Puka Six', bottomScore: 108.4, note: 'Quarterfinal. Nobody left on either side.' },
+          { top: 'Burrow My Burden', topScore: 131.2, bottom: 'Dad Bod', bottomScore: 107.7, note: 'Quarterfinal. Evan has the Steelers D/ST. Jay has Pat Freiermuth.' },
+          { top: 'Tyler’s Talented Team', topScore: 179.4, bottom: 'Nobody Knows', bottomScore: 114.0, note: 'Consolation. Tyler has the Jaguars D/ST. Doug has Brenton Strange.' },
+          { top: 'PKM Playmakers', topScore: 128.1, bottom: 'Bree’s Badass Boys', bottomScore: 82.3, note: 'Consolation. Mike has Mason Rudolph. Bree has nobody.' },
+          { top: 'All Bark, All Bite', topScore: 117.8, bottom: 'Substation Superstars', bottomScore: 106.3, note: 'Consolation. Keshia has Jaylen Warren and Jakobi Meyers. Justin has nobody.' },
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: 'Chenell and James aren’t on the board at all. They’re the top two seeds, they earned the week off, and they’re spending it the way you’d spend a week off if your employer made you sit in on your replacement’s interview. Chenell plays whoever survives tonight. James plays Jesse, which he’s known since Sunday night and has presumably been trying very hard not to think about.',
+      },
+      { type: 'heading', text: 'THE MIRACLE: Jay Needs Pittsburgh’s Tight End To Beat Pittsburgh’s Defense By 23.5' },
+      {
+        type: 'paragraph',
+        text: 'Evan leads Jay 131.2 to 107.7. Each of them has one player left, and both players wear black and gold. Evan has the Steelers defense, projected 7.7. Jay has Pat Freiermuth, projected 5.2. ESPN has Evan holding by 26.0, and the arithmetic for Jay is beautifully simple: Freiermuth has to outscore the Steelers defense by more than 23.5. If the defense lands on its projection, that’s 31.2 from a tight end projected for 5.2, which is asking a man to do six times his job in the rain.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Think about what Jay actually needs from that building tonight. Every point Jacksonville scores lowers his bar, and every ball Rudolph throws to Freiermuth chips away at the rest, so the perfect evening for Jay is the Steelers having the best and worst nights of their season at the same time, ideally on alternating possessions. He needs Pittsburgh’s offense to carve up a playoff-caliber defense while Pittsburgh’s defense waves Jacksonville through like a crossing guard on his last day. And Pittsburgh turns red-zone trips into touchdowns at the lowest rate in the NFL, which is the only statistic in this preview I’d describe as a personal attack on Jay.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Evan, meanwhile, needs nothing at all. He needs Freiermuth to have a normal night, and he would like it noted that this same defense has done him favors before. On Black Friday it scored twice off Bo Nix, handed Evan 29.0 on an 8.5 projection, and did it against Colin, who owned the quarterback it was busy dismantling. That defense has already ended one Lab Rats week from Evan’s roster this season. Tonight he’s asking it to end a season.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Here’s the case for Jay, and I want to make it properly, because he’s earned it in the strangest possible way. For weeks I have called him a weather vane that has worked out the wind only ever blows his way. He clinched a playoff spot by losing. Last week he posted the worst score in the league and made the playoffs anyway. If anybody alive can get a tight end to thirty-one points in a Florida rainstorm, it is the man who has been rewarded for nothing since October, and that is the only reason this section has a heading.',
+      },
+      {
+        type: 'paragraph',
+        text: 'It isn’t enough. Last Tuesday I called Evan ending the season of a man who has been in the top four since October, and I’m standing on it. The Steelers defense outscores Freiermuth, Evan holds, and the fifth seed, the one who got in on a points tiebreak while 1-3 against the three teams he beat out, walks into a semifinal against Chenell. The wind has to stop eventually. I would simply like it to stop in Jacksonville.',
+      },
+      { type: 'heading', text: 'THE ONE THAT’S DONE BREATHING: Jesse Leads Colin By 97.3, And Nobody Is Coming' },
+      {
+        type: 'paragraph',
+        text: 'Jesse leads Colin 205.7 to 108.4 and neither of them has a player left. There’s no miracle here, because there’s nobody left to perform one. That 205.7 is the highest score on the board by 26.3, and it arrived in a playoff game against a sixth seed who got in on head-to-head with fewer points than four teams already sitting at home. The bracket is now explaining, at length and in public, why that tiebreaker lives in the rulebook and not on the scoreboard.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Last Tuesday I said Jesse would beat Colin again, and by less than 38.7, because nothing is ever that easy twice. It turns out it is exactly that easy twice, plus another fifty-eight points for luck. I know which half of that call is headed for the invoice, and so do you.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Which leaves James, resting comfortably on the second seed, having spent his Sunday watching the man he plays next week put up two hundred. A bye is supposed to be a reward. James is treating this one like a man who got a front-row seat to his opponent’s warmup and is now quietly checking whether the venue offers refunds.',
+      },
+      { type: 'heading', text: 'THE CONSOLATION LADDER, BRIEFLY' },
+      {
+        type: 'paragraph',
+        text: 'Three games, no seasons riding on any of them, and all three would like you to know they’re still technically happening. Mike leads Bree 128.1 to 82.3, Bree has nobody left, and Mike has Mason Rudolph still to come at a projection of 13.4. Mike picked Rudolph up the same week Pittsburgh handed him the offense, because Mike reads depth charts faster than the teams that print them, and tonight that foresight earns him a win in a bracket whose trophy is shaped like nothing.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Tyler leads Doug 179.4 to 114.0, and they’ve built a little mirror of the quarterfinal: Tyler has the Jaguars defense, Doug has Brenton Strange, the Jaguars tight end. Same game, same shape, 65.4 instead of 23.5, and no season on it. Keshia leads Justin 117.8 to 106.3, Justin has nobody left, and Keshia has Jaylen Warren and Jakobi Meyers to play with for no reason whatsoever.',
+      },
+      { type: 'heading', text: 'ON THE RECORD' },
+      {
+        type: 'paragraph',
+        text: 'Two calls, so Tuesday has something to collect. The Steelers defense outscores Pat Freiermuth tonight, Evan beats Jay, and Chenell draws the fifth seed in the semifinal. And Rudolph clears his 13.4 for Mike, in the one game this season where it can’t possibly help him, because Mike’s quarterbacks only ever seem to do their best work when nobody needs it.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Kickoff is 8:15 Eastern. Jay, root for Jacksonville touchdowns and Freiermuth catches, simultaneously, in the rain. Evan, root for the defense that has already paid you once this season. Chenell, you’re watching to find out who you get, so try to act surprised. James, Jesse is warmed up. The lab reopens Tuesday with four teams left and a bracket that finally means it.',
+      },
+    ],
+  },
+  {
     slug: 'week-13-mike-won-by-forty',
     week: 13,
     title: 'Mike Won By Forty, And The Rulebook Sent Him Home',
