@@ -1696,3 +1696,28 @@ by comparing prose: the placeholder string `"Winner 3 vs 6"` against
 anybody past round two the moment a label was rewritten from `TBD` to a real
 pairing — which is the exact moment it matters. Seats now carry `fromGameId`.
 Identity, never the label.
+
+### Found with real week-14 data: ESPN never decides a bye (2026-12-18)
+
+Week 14 published no awards and no recap. All five real games were FINAL; the
+two byes were LIVE, and were going to stay LIVE forever. ESPN leaves `winner:
+'UNDECIDED'` on a one-sided schedule entry permanently, confirmed on 2026-12-15
+with `currentMatchupPeriod` already at 15, and our parser reads "undecided, has
+points" as a game in progress.
+
+**A bye now settles when the league moves past its matchup period**, in
+`toMatchups`, so every consumer sees one answer. Not earlier: during its own
+week the resting team's number still moves. The rejected alternative was
+teaching each "is this week settled" check to ignore one-sided rows, which is
+four places to remember and one of them is a scheduled task's prompt.
+
+Making a bye FINAL exposed three readers that had only been safe because byes
+never finished. Each now skips a matchup missing a side:
+
+- `records/team.ts` would have filed a 111-0 blowout as the largest win ever.
+- `awards/compute.ts` `winnerIds` counted outscoring nobody as a win.
+- `league/queries.ts` `getTeamRecords` read "no winner" as a home **loss**, so
+  the top two seeds would have been charged a defeat for resting.
+
+The fixture is `fixtures/mMatchupScore-playoffs.json`, real weeks 14 and 15.
+Awards about a LINEUP rather than a result still include resting teams.

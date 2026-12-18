@@ -41,22 +41,28 @@ interface Side {
   opponentId: number | null
 }
 
+/**
+ * A finished game between two teams.
+ *
+ * ⚠️ A BYE IS FINAL AND IS NOT A GAME. It is stored as a matchup with a null
+ * opponent on zero, so admitted here a top seed's rest week becomes a 111-0 win
+ * and the largest margin of victory in league history.
+ */
+const isResult = (m: RecordMatchup): m is RecordMatchup & { homeTeamId: number; awayTeamId: number } =>
+  m.status === 'FINAL' && m.homeTeamId != null && m.awayTeamId != null
+
 export function toSides(matchups: RecordMatchup[]): Side[] {
   const out: Side[] = []
   for (const m of matchups) {
-    if (m.status !== 'FINAL') continue
-    if (m.homeTeamId != null) {
-      out.push({
-        teamId: m.homeTeamId, score: m.homeScore, against: m.awayScore,
-        week: m.week, year: m.year, opponentId: m.awayTeamId,
-      })
-    }
-    if (m.awayTeamId != null) {
-      out.push({
-        teamId: m.awayTeamId, score: m.awayScore, against: m.homeScore,
-        week: m.week, year: m.year, opponentId: m.homeTeamId,
-      })
-    }
+    if (!isResult(m)) continue
+    out.push({
+      teamId: m.homeTeamId, score: m.homeScore, against: m.awayScore,
+      week: m.week, year: m.year, opponentId: m.awayTeamId,
+    })
+    out.push({
+      teamId: m.awayTeamId, score: m.awayScore, against: m.homeScore,
+      week: m.week, year: m.year, opponentId: m.homeTeamId,
+    })
   }
   return out
 }
@@ -121,7 +127,7 @@ export function computeTeamRecords(
   snapshots: RecordSnapshot[] = [],
 ): LeagueRecord[] {
   const sides = toSides(matchups)
-  const finals = matchups.filter((m) => m.status === 'FINAL')
+  const finals = matchups.filter(isResult)
   if (sides.length === 0) return []
 
   const records: LeagueRecord[] = []
@@ -195,7 +201,6 @@ export function computeTeamRecords(
     const total = m.homeScore + m.awayScore
     const ctx = `${f(m.homeScore)} – ${f(m.awayScore)}`
     return [m.homeTeamId, m.awayTeamId]
-      .filter((id): id is number => id != null)
       .map((teamId) => ({ total, holder: { teamId, year: m.year, week: m.week, context: ctx } }))
   })
   add('highest_combined', 'Highest Combined Score', 'good', 'week', 'points',

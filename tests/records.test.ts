@@ -142,6 +142,18 @@ describe('computeRecords', () => {
   })
 })
 
+describe('a bye is not a result', () => {
+  const bye: RecordMatchup = { ...g(2, 1, 0, 900, 0), awayTeamId: null }
+
+  it('changes no record, however much the resting team scored', () => {
+    expect(computeRecords({ matchups: [...season, bye] })).toEqual(computeRecords({ matchups: season }))
+  })
+
+  it('is not a career win', () => {
+    expect(computeCareers([...season, bye])).toEqual(computeCareers(season))
+  })
+})
+
 describe('computeCareers', () => {
   it('accumulates across every season', () => {
     const lines = computeCareers(season)

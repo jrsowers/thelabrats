@@ -159,6 +159,22 @@ function matchupStatus(winner: string | null | undefined, homePts: number, awayP
   return 'SCHEDULED'
 }
 
+/**
+ * ⚠️ ESPN NEVER DECIDES A BYE. A rest week is a schedule entry with one side,
+ * and its `winner` stays 'UNDECIDED' forever — verified 2026-12-15, a full
+ * matchup period after the quarterfinals closed. Its one team has points, so
+ * `matchupStatus` alone calls it LIVE for the rest of time, and every "is this
+ * week settled" check downstream waits on a game that does not exist. That is
+ * how week 14 of 2026 published no awards.
+ *
+ * So a bye settles when the league moves past its period, never before: until
+ * then the resting team's number can still move.
+ */
+function byeStatus(period: number, currentPeriod: number, points: number): MatchupStatus {
+  if (currentPeriod > period) return 'FINAL'
+  return points > 0 ? 'LIVE' : 'SCHEDULED'
+}
+
 type MatchupSide = NonNullable<LeagueResponse['schedule']>[number]['home']
 
 /**
@@ -220,13 +236,17 @@ function sideProjected(side: MatchupSide): number | null {
  * these shapes may fill in, particularly mLiveScoring.
  */
 export function toMatchups(res: LeagueResponse): Matchup[] {
+  const { currentMatchupPeriod } = toLeagueStatus(res)
   return (res.schedule ?? [])
     .filter((m): m is typeof m & { id: number; matchupPeriodId: number } =>
       typeof m.id === 'number' && typeof m.matchupPeriodId === 'number')
     .map((m) => {
     const homePts = sideScore(m.home)
     const awayPts = sideScore(m.away)
-    const status = matchupStatus(m.winner, homePts, awayPts)
+    const isBye = (m.home?.teamId == null) !== (m.away?.teamId == null)
+    const status = isBye
+      ? byeStatus(m.matchupPeriodId, currentMatchupPeriod, homePts + awayPts)
+      : matchupStatus(m.winner, homePts, awayPts)
 
     let winnerTeamId: number | null = null
     if (status === 'FINAL') {

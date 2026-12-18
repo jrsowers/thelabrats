@@ -62,6 +62,18 @@ describe('computeWeeklyAwards — byes are not games', () => {
     expect(awards.map((a) => a.teamId)).not.toContain(9)
   })
 
+  it('does not count outscoring nobody as a win', () => {
+    // One Man Army is winners-only, and a resting team "leads" 90 to nothing.
+    const star = (teamId: number, id: number, points: number): AwardPlayer => ({
+      seasonTeamId: teamId, espnPlayerId: id, name: `P${id}`, position: 'RB', nflTeam: 'DAL',
+      isStarter: true, lineupSlotId: 2, eligibleSlots: [2],
+      actualPoints: points, projectedPoints: 10,
+    })
+    const roster = [star(9, 91, 89), star(9, 92, 1), star(1, 11, 80), star(1, 12, 70)]
+    const a = byKeyAll([...week1, { ...bye(9, 9), homeScore: 90 }], roster, [])
+    expect(a.get('one_man_army')?.teamId).toBe(1)
+  })
+
   it('still works when the whole week is byes', () => {
     expect(computeWeeklyAwards([bye(1, 1), bye(2, 2)], 1)).toEqual([])
   })

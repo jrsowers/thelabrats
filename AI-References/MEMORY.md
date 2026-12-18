@@ -599,3 +599,19 @@ notices.** vitest, tsc and eslint resolve up to the main checkout and pass;
 Turbopack will not compile outside its workspace root, so `npm run build` fails
 with "Could not find the Next.js package" until `npm ci` runs in the worktree.
 Three green checks and a red one, all from the same tree. Run `npm ci` first.
+
+## Session 14 — 2026-12-18 (the byes that never finished)
+
+**Week 14 awards and recap did not publish on Tuesday 2026-12-15.** ESPN leaves
+a bye's `winner` UNDECIDED forever, so two rows sat LIVE and the all-FINAL check
+never passed. `toMatchups` now settles a bye once `currentMatchupPeriod` passes
+it. Detail, and the three readers it would have broken, in `DECISIONS.md`.
+
+**FINAL does not mean "a game was played".** Anything new that reads FINAL
+matchups has to skip rows with a null team.
+
+**Still open:** `getTeamRecords` (the record under each name on the scoreboard)
+counts playoff and consolation results, where the standings table does not.
+Also, `src/app/page.tsx` clamps the scoreboard to `regularSeasonWeeks`, so it has
+shown week 13 since the playoffs began. Lifting that clamp means deciding how a
+bye renders: `MatchupRow` currently prints an absent opponent as "TBD".

@@ -1,0 +1,305 @@
+{
+  "id": 793230160,
+  "scoringPeriodId": 15,
+  "seasonId": 2026,
+  "status": {
+    "currentMatchupPeriod": 15,
+    "finalScoringPeriod": 17
+  },
+  "schedule": [
+    {
+      "id": 79,
+      "matchupPeriodId": 14,
+      "playoffTierType": "WINNERS_BRACKET",
+      "winner": "UNDECIDED",
+      "home": {
+        "adjustment": 0.0,
+        "eliminationMatchupPeriod": 0,
+        "teamId": 3,
+        "tiebreak": 0.0,
+        "totalPoints": 105.14
+      }
+    },
+    {
+      "id": 80,
+      "matchupPeriodId": 14,
+      "playoffTierType": "WINNERS_BRACKET",
+      "winner": "AWAY",
+      "home": {
+        "adjustment": 0.0,
+        "eliminationMatchupPeriod": 0,
+        "teamId": 4,
+        "tiebreak": 0.0,
+        "totalPoints": 114.92
+      },
+      "away": {
+        "adjustment": 0.0,
+        "eliminationMatchupPeriod": 0,
+        "teamId": 10,
+        "tiebreak": 0.0,
+        "totalPoints": 135.22
+      }
+    },
+    {
+      "id": 81,
+      "matchupPeriodId": 14,
+      "playoffTierType": "WINNERS_BRACKET",
+      "winner": "HOME",
+      "home": {
+        "adjustment": 0.0,
+        "eliminationMatchupPeriod": 0,
+        "teamId": 8,
+        "tiebreak": 0.0,
+        "totalPoints": 205.72
+      },
+      "away": {
+        "adjustment": 0.0,
+        "eliminationMatchupPeriod": 0,
+        "teamId": 2,
+        "tiebreak": 0.0,
+        "totalPoints": 108.42
+      }
+    },
+    {
+      "id": 82,
+      "matchupPeriodId": 14,
+      "playoffTierType": "WINNERS_BRACKET",
+      "winner": "UNDECIDED",
+      "home": {
+        "adjustment": 0.0,
+        "eliminationMatchupPeriod": 0,
+        "teamId": 1,
+        "tiebreak": 0.0,
+        "totalPoints": 111.62
+      }
+    },
+    {
+      "id": 83,
+      "matchupPeriodId": 14,
+      "playoffTierType": "LOSERS_CONSOLATION_LADDER",
+      "winner": "HOME",
+      "home": {
+        "adjustment": 0.0,
+        "eliminationMatchupPeriod": 0,
+        "teamId": 9,
+        "tiebreak": 0.0,
+        "totalPoints": 136.96
+      },
+      "away": {
+        "adjustment": 0.0,
+        "eliminationMatchupPeriod": 0,
+        "teamId": 12,
+        "tiebreak": 0.0,
+        "totalPoints": 82.3
+      }
+    },
+    {
+      "id": 84,
+      "matchupPeriodId": 14,
+      "playoffTierType": "LOSERS_CONSOLATION_LADDER",
+      "winner": "HOME",
+      "home": {
+        "adjustment": 0.0,
+        "eliminationMatchupPeriod": 0,
+        "teamId": 7,
+        "tiebreak": 0.0,
+        "totalPoints": 191.42
+      },
+      "away": {
+        "adjustment": 0.0,
+        "eliminationMatchupPeriod": 0,
+        "teamId": 6,
+        "tiebreak": 0.0,
+        "totalPoints": 114.0
+      }
+    },
+    {
+      "id": 85,
+      "matchupPeriodId": 14,
+      "playoffTierType": "LOSERS_CONSOLATION_LADDER",
+      "winner": "HOME",
+      "home": {
+        "adjustment": 0.0,
+        "eliminationMatchupPeriod": 0,
+        "teamId": 11,
+        "tiebreak": 0.0,
+        "totalPoints": 144.98
+      },
+      "away": {
+        "adjustment": 0.0,
+        "eliminationMatchupPeriod": 0,
+        "teamId": 5,
+        "tiebreak": 0.0,
+        "totalPoints": 106.28
+      }
+    },
+    {
+      "id": 86,
+      "matchupPeriodId": 15,
+      "playoffTierType": "WINNERS_BRACKET",
+      "winner": "UNDECIDED",
+      "home": {
+        "adjustment": 0.0,
+        "eliminationMatchupPeriod": 0,
+        "teamId": 3,
+        "tiebreak": 0.0,
+        "totalPoints": 0.0,
+        "totalPointsLive": 0.0,
+        "totalProjectedPoints": 130.6734971,
+        "totalProjectedPointsLive": 130.6734971,
+        "winProbability": 0.43
+      },
+      "away": {
+        "adjustment": 0.0,
+        "eliminationMatchupPeriod": 0,
+        "teamId": 10,
+        "tiebreak": 0.0,
+        "totalPoints": 0.0,
+        "totalPointsLive": 0.0,
+        "totalProjectedPoints": 145.67629448,
+        "totalProjectedPointsLive": 145.67629448,
+        "winProbability": 0.57
+      }
+    },
+    {
+      "id": 87,
+      "matchupPeriodId": 15,
+      "playoffTierType": "WINNERS_BRACKET",
+      "winner": "UNDECIDED",
+      "home": {
+        "adjustment": 0.0,
+        "eliminationMatchupPeriod": 0,
+        "teamId": 1,
+        "tiebreak": 0.0,
+        "totalPoints": 0.0,
+        "totalPointsLive": 0.0,
+        "totalProjectedPoints": 134.97426827,
+        "totalProjectedPointsLive": 134.97426827,
+        "winProbability": 0.43
+      },
+      "away": {
+        "adjustment": 0.0,
+        "eliminationMatchupPeriod": 0,
+        "teamId": 8,
+        "tiebreak": 0.0,
+        "totalPoints": 0.0,
+        "totalPointsLive": 0.0,
+        "totalProjectedPoints": 151.62136211,
+        "totalProjectedPointsLive": 151.62136211,
+        "winProbability": 0.57
+      }
+    },
+    {
+      "id": 88,
+      "matchupPeriodId": 15,
+      "playoffTierType": "WINNERS_CONSOLATION_LADDER",
+      "winner": "UNDECIDED",
+      "home": {
+        "adjustment": 0.0,
+        "eliminationMatchupPeriod": 0,
+        "teamId": 4,
+        "tiebreak": 0.0,
+        "totalPoints": 0.0,
+        "totalPointsLive": 0.0,
+        "totalProjectedPoints": 131.19545758,
+        "totalProjectedPointsLive": 131.19545758,
+        "winProbability": 0.6
+      },
+      "away": {
+        "adjustment": 0.0,
+        "eliminationMatchupPeriod": 0,
+        "teamId": 2,
+        "tiebreak": 0.0,
+        "totalPoints": 0.0,
+        "totalPointsLive": 0.0,
+        "totalProjectedPoints": 109.3570776,
+        "totalProjectedPointsLive": 109.3570776,
+        "winProbability": 0.4
+      }
+    },
+    {
+      "id": 89,
+      "matchupPeriodId": 15,
+      "playoffTierType": "LOSERS_CONSOLATION_LADDER",
+      "winner": "UNDECIDED",
+      "home": {
+        "adjustment": 0.0,
+        "eliminationMatchupPeriod": 0,
+        "teamId": 9,
+        "tiebreak": 0.0,
+        "totalPoints": 0.0,
+        "totalPointsLive": 0.0,
+        "totalProjectedPoints": 115.46054343,
+        "totalProjectedPointsLive": 115.46054343,
+        "winProbability": 0.43
+      },
+      "away": {
+        "adjustment": 0.0,
+        "eliminationMatchupPeriod": 0,
+        "teamId": 7,
+        "tiebreak": 0.0,
+        "totalPoints": 0.0,
+        "totalPointsLive": 0.0,
+        "totalProjectedPoints": 129.09189775,
+        "totalProjectedPointsLive": 129.09189775,
+        "winProbability": 0.57
+      }
+    },
+    {
+      "id": 90,
+      "matchupPeriodId": 15,
+      "playoffTierType": "LOSERS_CONSOLATION_LADDER",
+      "winner": "UNDECIDED",
+      "home": {
+        "adjustment": 0.0,
+        "eliminationMatchupPeriod": 0,
+        "teamId": 12,
+        "tiebreak": 0.0,
+        "totalPoints": 0.0,
+        "totalPointsLive": 0.0,
+        "totalProjectedPoints": 113.7539243,
+        "totalProjectedPointsLive": 113.7539243,
+        "winProbability": 0.45
+      },
+      "away": {
+        "adjustment": 0.0,
+        "eliminationMatchupPeriod": 0,
+        "teamId": 11,
+        "tiebreak": 0.0,
+        "totalPoints": 0.0,
+        "totalPointsLive": 0.0,
+        "totalProjectedPoints": 123.3811875,
+        "totalProjectedPointsLive": 123.3811875,
+        "winProbability": 0.55
+      }
+    },
+    {
+      "id": 91,
+      "matchupPeriodId": 15,
+      "playoffTierType": "LOSERS_CONSOLATION_LADDER",
+      "winner": "UNDECIDED",
+      "home": {
+        "adjustment": 0.0,
+        "eliminationMatchupPeriod": 0,
+        "teamId": 6,
+        "tiebreak": 0.0,
+        "totalPoints": 0.0,
+        "totalPointsLive": 0.0,
+        "totalProjectedPoints": 135.21603148,
+        "totalProjectedPointsLive": 135.21603148,
+        "winProbability": 0.54
+      },
+      "away": {
+        "adjustment": 0.0,
+        "eliminationMatchupPeriod": 0,
+        "teamId": 5,
+        "tiebreak": 0.0,
+        "totalPoints": 0.0,
+        "totalPointsLive": 0.0,
+        "totalProjectedPoints": 126.71608863,
+        "totalProjectedPointsLive": 126.71608863,
+        "winProbability": 0.46
+      }
+    }
+  ]
+}

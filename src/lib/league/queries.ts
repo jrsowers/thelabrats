@@ -127,6 +127,9 @@ export async function getTeamRecords(seasonId: number): Promise<Map<number, stri
   }
 
   for (const m of data ?? []) {
+    // A bye is FINAL with no winner, which the line below would read as a loss
+    // for the resting team — the top two seeds, for having earned the week off.
+    if (m.home_team_id == null || m.away_team_id == null) continue
     const tie = Number(m.home_score) === Number(m.away_score)
     if (tie) {
       bump(m.home_team_id, 2)

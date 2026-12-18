@@ -170,6 +170,41 @@ describe('toMatchups', () => {
   })
 })
 
+describe('toMatchups — playoff byes', () => {
+  // Captured 2026-12-15, after ESPN had moved to period 15. Rosters stripped.
+  const captured = load('mMatchupScore-playoffs.json')
+  const isBye = (m: { awayTeamId: number | null }) => m.awayTeamId == null
+  const week14 = (res: typeof captured) => toMatchups(res).filter((m) => m.week === 14)
+
+  it('settles a bye once the league has moved past its week', () => {
+    // ESPN leaves winner UNDECIDED on these permanently.
+    const raw = captured.schedule!.filter((m) => m.matchupPeriodId === 14 && !m.away)
+    expect(raw.map((m) => m.winner)).toEqual(['UNDECIDED', 'UNDECIDED'])
+
+    const byes = week14(captured).filter(isBye)
+    expect(byes).toHaveLength(2)
+    expect(byes.every((m) => m.status === 'FINAL' && m.winnerTeamId === null)).toBe(true)
+  })
+
+  it('leaves the whole week settled, which is what releases the awards', () => {
+    expect(week14(captured)).toHaveLength(7)
+    expect(week14(captured).every((m) => m.status === 'FINAL')).toBe(true)
+  })
+
+  it('does not settle a bye while its own week is being played', () => {
+    const during = { ...captured, status: { ...captured.status, currentMatchupPeriod: 14 } }
+    expect(week14(during).filter(isBye).every((m) => m.status === 'LIVE')).toBe(true)
+  })
+
+  it('never settles a real game ESPN has not decided', () => {
+    const undecided = {
+      ...captured,
+      schedule: captured.schedule!.map((m) => (m.id === 80 ? { ...m, winner: 'UNDECIDED' } : m)),
+    }
+    expect(toMatchups(undecided).find((m) => m.espnMatchupId === 80)!.status).toBe('LIVE')
+  })
+})
+
 describe('id maps', () => {
   it('labels the slots this league uses', () => {
     expect(lineupSlotLabel(LINEUP_SLOT.BENCH)).toBe('BE')

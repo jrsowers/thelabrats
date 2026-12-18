@@ -195,8 +195,10 @@ function winnerIds(all: AwardMatchup[], week: number): Set<number> {
   const out = new Set<number>()
   for (const m of all) {
     if (m.week !== week || m.status !== 'FINAL') continue
-    if (m.homeScore > m.awayScore && m.homeTeamId != null) out.add(m.homeTeamId)
-    if (m.awayScore > m.homeScore && m.awayTeamId != null) out.add(m.awayTeamId)
+    // Outscoring nobody is not a win. See toSides.
+    if (m.homeTeamId == null || m.awayTeamId == null) continue
+    if (m.homeScore > m.awayScore) out.add(m.homeTeamId)
+    if (m.awayScore > m.homeScore) out.add(m.awayTeamId)
   }
   return out
 }
