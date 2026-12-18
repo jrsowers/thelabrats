@@ -143,7 +143,7 @@ export interface Recap {
 
 export const RECAPS: Recap[] = [
   {
-    slug: 'season-autopsy-mike-went-46-97',
+    slug: '2026-season-autopsy',
     series: 'feature',
     week: 15,
     weekLabel: 'Weeks 1–13',
