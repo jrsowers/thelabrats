@@ -124,6 +124,198 @@ export interface Recap {
 
 export const RECAPS: Recap[] = [
   {
+    slug: 'week-14-jays-quarterback-won-and-jay-went-home',
+    week: 14,
+    title: 'Jay’s Quarterback Beat Evan’s Quarterback 41-18, And Evan Is In The Semifinals',
+    summary:
+      'Jesse has won seven straight since starting 2-5, and the seventh was a 205.7 that beat Colin by 97.3. Evan started the wrong running back in a playoff game, left 22.7 on his bench, and beat Jay by 20.3 anyway. Chenell and James come off their byes to find out that nobody soft is left.',
+    publishedAt: '2026-12-18',
+    published: true,
+    coverImage: '/recaps/week-14.jpg',
+    coverAlt:
+      'Two football players in silhouette shake hands at midfield after a night game, one with his head bowed, as the last of the crowd leaves a nearly empty stadium.',
+    author: BURNER,
+    predictions: [
+      {
+        id: 'jesse-beats-james-semifinal',
+        claim: 'Jesse beats James in the week 15 semifinal, even with Christian McCaffrey’s 24.7 from Thursday already on James’s side of the board.',
+      },
+      {
+        id: 'evan-beats-chenell-semifinal',
+        claim: 'Evan beats Chenell in the week 15 semifinal and the fifth seed plays for the title.',
+      },
+      {
+        id: 'jesse-wins-the-title',
+        claim: 'Jesse wins the championship, from 2-5.',
+      },
+    ],
+    body: [
+      {
+        type: 'paragraph',
+        text: 'Jay Clouse got the best game of Justin Herbert’s season on the Sunday his own season ended. Herbert threw for three touchdowns, ran in a fourth, and handed Jay 39.6 points, the second-highest score any starter in this league produced all week. If you’d shown Jay that number the night before he’d have slept like a child.',
+      },
+      {
+        type: 'paragraph',
+        text: 'The quarterback on the other sideline belonged to Evan. Herbert beat that quarterback 41-18, in the same building, on the same afternoon, in a playoff game where Jay was playing Evan. Evan is in the semifinals. Jay is at home, and I’ve been trying to work out how to explain it to him without using the phrase “everybody else.”',
+      },
+      {
+        type: 'paragraph',
+        text: 'One housekeeping note before the bodies. This report is three days late, because the lab’s instruments spent Tuesday insisting that Chenell and James were still playing. They were on byes. The machine was waiting patiently for two games against nobody to finish, which, to be fair, is also how I spend most holidays. It’s fixed, and everything below is final.',
+      },
+      { type: 'heading', text: 'CHARGERS 41, RAIDERS 18 — Jay Won The Matchup Inside The Matchup' },
+      {
+        type: 'paragraph',
+        text: 'Los Angeles fired its offensive coordinator, gave the headset to Shane Day, and scored touchdowns on its first three drives with him calling the plays. Herbert finished with 272 yards through the air and 57 on the ground, including a 70-yard touchdown to Quentin Johnston, for a team that is now 2-11 and apparently had this in a drawer since September.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Evan’s man in that game was Fernando Mendoza, who returned 10.3 on a 22.1 projection. He had Shedeur Sanders on the bench with 17.7, and I’m not going to touch that one, because the projections leaned Mendoza and a reasonable person follows them. Remember that I was reasonable here. It doesn’t last.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Colin, meanwhile, had spent a waiver claim on the Raiders defense and dropped Green Bay’s to make room. The logic was flawless: find the team facing an offense with one win. The offense with one win then scored 41, and Colin received two points and a lesson about small sample sizes.',
+      },
+      { type: 'heading', text: 'BILLS 40, PACKERS 37 — Josh Allen Came Back From Seventeen Down To Win A Game Jesse Had Already Won' },
+      {
+        type: 'paragraph',
+        text: 'Buffalo trailed by 17 in the second half at Lambeau on Sunday night. Allen went 28 of 34 with four touchdown passes, then finished it himself on a one-yard sneak with 21 seconds left. That’s 44.1 points and The Prime Specimen, and it’s the kind of night a fantasy manager tells strangers about.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Jesse did not need one yard of it. Take Allen, Christian Watson and Dalton Kincaid off his total and he’s sitting on 142.0 before kickoff, which already beats everything Colin scored all week. Allen staged one of the great comebacks of the year for a man who could have started an empty chair and gone to bed.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Colin had a stake in that game too, and it’s worse. James Cook gave him 25.2, the best thing on his roster, and Tyler Bass gave him 2.0 from a team that put up forty. A kicker, on a forty-point offense, returned two. That’s like working the buffet and going home hungry.',
+      },
+      { type: 'heading', text: 'PANTHERS 52, SAINTS 35 — Jesse Had Money On Both Horses' },
+      {
+        type: 'paragraph',
+        text: 'Carolina tied the franchise scoring record, and Chuba Hubbard carried it a career-high 31 times for 174 yards and three touchdowns. That’s 38.5 for Jesse and the running back crown. New Orleans threw for 327 yards trying to keep up, and Chris Olave turned his share of it into 24.1 points for, let me check the file, also Jesse.',
+      },
+      {
+        type: 'paragraph',
+        text: 'So there was a shootout, and he owned the gun at each end. Tyler got 36.2 from Bryce Young’s four touchdown passes, in a bracket that doesn’t count, and Evan got eight-tenths of a point from Audric Estime, whose team scored 35. We’ll be coming back to Audric Estime.',
+      },
+      { type: 'heading', text: 'COLTS 27, EAGLES 0 — One Shutout, Three Victims' },
+      {
+        type: 'paragraph',
+        text: 'Philadelphia hadn’t been shut out since 2017. Anthony Richardson threw a career-high three touchdowns, and Joe Milton completed ten passes for 69 yards before Tanner McKee was sent in to finish the paperwork.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Milton was Colin’s second quarterback, for 3.0 points against a 21.0 projection. Keshia had Richardson for 32.5 and Saquon Barkley for 5.6, which is what it feels like to win an argument with yourself. And DeVonta Smith was targeted four times and caught none of them for Chenell, on the one Sunday of the entire year when a zero in her lineup cost her absolutely nothing. The top seed gets a week off and even her disasters take it with her.',
+      },
+      { type: 'heading', text: 'THE BRACKET' },
+      {
+        type: 'paragraph',
+        text: 'Seven rows went on the board this week and two of them were playoff games. Here are the two. Neither was close, and the one that was closer was decided by twenty.',
+      },
+      {
+        type: 'scoreboard',
+        rows: [
+          { top: 'Mr. Anderson', topScore: 205.7, bottom: 'Nix Pix a Puka Six', bottomScore: 108.4, note: 'Jesse advances. Plays James, the second seed.' },
+          { top: 'Burrow My Burden', topScore: 135.2, bottom: 'Dad Bod', bottomScore: 114.9, note: 'Evan advances. Plays Chenell, the top seed.' },
+        ],
+      },
+      { type: 'heading', text: 'Evan Tried To Give It Away And Nobody Would Take It' },
+      {
+        type: 'paragraph',
+        text: 'Let’s go back to Audric Estime. Evan added two free-agent running backs last week. One was Estime, projected 6.7. The other was Raheim Sanders, projected 8.2, who was filling in for Quinshon Judkins in Cleveland against an Atlanta team that had just lost again. Evan signed Sanders on Saturday night, with the whole evening to look at the two numbers side by side, and started the smaller one.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Sanders ran for a career-high 107 yards and two touchdowns. He scored 22.7 points, and Evan’s bench enjoyed every one of them. Estime scored 0.8. That single choice was worth 21.9 points in a playoff game he won by 20.3, so if the rest of Sunday had gone the other way, I’d be writing eleven hundred words about it and Evan would be changing his number.',
+      },
+      {
+        type: 'paragraph',
+        text: 'It didn’t go the other way, because of Jaxon Smith-Njigba. Last week he gave Evan 4.2. This week Seattle beat the Giants 38-10 and he caught seven for 171 yards and three touchdowns, one of them from 89 yards out, with all three scores coming after halftime. He cleared his projection by 22.0, which almost exactly covers the Estime decision. The universe doesn’t usually issue refunds that precise.',
+      },
+      {
+        type: 'paragraph',
+        text: 'And here’s the character read, because I’ve got the evidence now. Evan collected six awards this week: The Photo Finish, The Cat Burglar, Nostradamus, The One Man Army, The Control Group and The Waiver Wire Wizard. That last one is for Raheim Sanders. He won a trophy for finding a player he then refused to use. Evan is the guy who brings an incredible bottle to the party, leaves it in the car, tells everyone about it, and somehow gets invited back.',
+      },
+      { type: 'heading', text: 'Jay Made Fourteen Moves And The Wind Finally Changed' },
+      {
+        type: 'paragraph',
+        text: 'All season I’ve called Jay a weather vane who’d worked out that the wind only blew his way. He clinched by losing. He posted the worst score in the league and kept his seat. This week he did something I hadn’t seen from him, which was try. Fourteen roster moves, more than anybody, and The Galaxy Brain for his trouble.',
+      },
+      {
+        type: 'paragraph',
+        text: 'He was short-handed, and I’ll say so. CeeDee Lamb was on bye. Jahmyr Gibbs, who leads the NFL in rushing, sat out with a right ankle sprain. My medical badge is laminated and says VISITOR, so I’ll leave that chart where I found it.',
+      },
+      {
+        type: 'paragraph',
+        text: 'What was left around Herbert was thin. Nobody else on that roster reached sixteen points, and Tee Higgins gave him 6.1 while Pat Bryant, one of the fourteen moves, put up 15.9 on the bench. It came down to Monday in the rain, with Pat Freiermuth needing to outscore the Steelers defense by more than 23.5. He outscored it by 3.2. I’d like to note that this is technically progress.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Jay finishes as the fourth seed with The Bad Beat and three straight losses to close the year. He went 8-2 from week 2 through week 11, and that’s a real season whatever I’ve said about it. It just ended the way he’d lived it, standing perfectly still while something large went past.',
+      },
+      { type: 'heading', text: 'Jesse Was 2-5. Read That Again, Colin.' },
+      {
+        type: 'paragraph',
+        text: 'On the last Sunday in October, Jesse had lost five in a row. He was two wins into a season that had started with a 197, and I had more or less filed him under cautionary tales. He hasn’t lost since. That’s seven straight, and the seventh was 205.7, the third-highest score anybody has posted all year, in the first game of his season that could’ve ended it.',
+      },
+      {
+        type: 'paragraph',
+        text: 'The margin was 97.3, the second-largest of the season, and it made Colin The Public Execution. Colin was also The Bench Bum, with 36.2 left sitting there, most of it belonging to Jacoby Brissett, who scored 28.5 in a one-point Ravens loss while Milton was getting shut out. On the projections that was the right call by a touchdown. It wouldn’t have mattered anyway. Give Colin all 36.2 back and he loses by 61.',
+      },
+      {
+        type: 'paragraph',
+        text: 'That’s the part I’d find hardest to live with. There’s no version of this where Colin sets a better lineup and wins. He played Jesse three times this year and lost by 58.9, 38.7 and 97.3. At some point that stops being a rivalry and starts being a standing appointment.',
+      },
+      { type: 'heading', text: 'CONSOLATION, WHERE TYLER IS STILL THE BEST TEAM IN A LEAGUE HE’S NOT PLAYING IN' },
+      {
+        type: 'paragraph',
+        text: 'Tyler scored 191.4 in a game that decides nothing. It beats every total on the board except Jesse’s, it was built with Sam Darnold’s 39.4 rotting on his bench, and it belongs to the points leader who finished ninth. He beat Doug by 77.4 after trailing by 26.5, Keshia beat Justin by 38.7, and Mike beat Bree 137.0 to 82.3 with a lineup that left one single point on the table, which is The Mastermind. Cade Otton, whom Mike picked up this week, caught the touchdown that beat Baltimore on the final play of the game. Bree took The Dumpster Fire. She’s allowed. The season’s over, and the dumpster was already paid for through January.',
+      },
+      { type: 'heading', text: 'BRACKET WATCH' },
+      {
+        type: 'paragraph',
+        text: 'Four left. Chenell plays Evan and James plays Jesse, and the winners meet across weeks 16 and 17 in a final that takes two Sundays to decide, so please nobody get a tattoo after the first one.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Chenell has had a week to think, and the thing to think about is week 8, when Evan put 181.3 on her and won by 77.1. She’s the defending champion and the top seed, and she’s been handed the one opponent in the field who’s already done something unspeakable to her. Evan needs only to repeat the performance, or failing that, to start the correct running back.',
+      },
+      {
+        type: 'paragraph',
+        text: 'James has the harder side. He also has The Socialist, for getting just 15.9 points of daylight between his best starter and his worst during a week when he didn’t have a game, which makes him the first person in this league to win an award for how he sat down. Jesse beat him 126.5 to 111.7 in week 11. That was win number four of the seven.',
+      },
+      {
+        type: 'paragraph',
+        text: 'In fairness, because I’m late and you can all read a scoreboard: James has already started. Christian McCaffrey gave him 24.7 on Thursday night and Jesse hasn’t had a player take the field. So I’m making this call with one card face up, and I’m making it against the card.',
+      },
+      { type: 'heading', text: 'THE INVOICE' },
+      {
+        type: 'paragraph',
+        text: 'Five came due. One was right: Evan beat Jay, called in the last recap, and I’d like it framed.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Three were half-right, which is how I describe being wrong at parties. Jesse did beat Colin, but I said by less than 38.7, because “nothing is ever that easy twice,” and it was two and a half times easier. Colin did not save himself with roster moves, but I said he’d make the most of anyone still alive, and Jay and Evan both lapped him. And Evan did reach Chenell on Monday night, except that I also put the Steelers defense over Freiermuth on the record, and Freiermuth won it 7.2 to 4.0.',
+      },
+      {
+        type: 'paragraph',
+        text: 'The last one was just wrong. Mason Rudolph did not clear 13.4. He got 8.8, on a team that lost 27-9 and never found the end zone. Chenell not winning the title is still open, and she’s still two wins from making me eat it.',
+      },
+      {
+        type: 'paragraph',
+        text: 'The year to date: 34 right, 30 wrong, 11 half-right and one void. I have now been given every possible chance to be better than a coin.',
+      },
+      { type: 'heading', text: 'FINDINGS' },
+      {
+        type: 'paragraph',
+        text: 'Three, and they’re all about the bracket, because the rest of you have suffered enough. Jesse beats James this week, McCaffrey’s head start and all. Evan beats Chenell, which would put a fifth seed in the final on the strength of a points tiebreak and a bottle he left in the car. And Jesse wins the whole thing. A man who was 2-5 at Halloween is going to be insufferable by New Year’s, and I want it on file that I saw it coming about nine weeks after I should have.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Jay, Colin, hand in your goggles on the way out. You made it further than six other people did and you’ll be hearing from me all summer regardless. Chenell, James, the byes are over and the instruments can see you again. The lab is open Sunday, and this time I’ve checked that everybody in the experiment is actually in it.',
+      },
+    ],
+  },
+  {
     slug: 'week-14-jay-needs-freiermuth-to-beat-the-steelers-defense',
     series: 'miracles',
     week: 14,
@@ -140,10 +332,16 @@ export const RECAPS: Recap[] = [
       {
         id: 'steelers-d-outscores-freiermuth',
         claim: 'The Steelers defense outscores Pat Freiermuth on Monday night, and Evan beats Jay to reach the semifinal against Chenell.',
+        verdict: 'partial',
+        resolvedWeek: 14,
+        resolution: 'Evan beat Jay and drew Chenell, as called. Freiermuth outscored the Steelers defense 7.2 to 4.0, so the half about the actual football was the half I got wrong.',
       },
       {
         id: 'rudolph-clears-13-4',
         claim: 'Mason Rudolph clears his 13.4 projection for Mike, in a consolation game where it buys him nothing.',
+        verdict: 'wrong',
+        resolvedWeek: 14,
+        resolution: 'Rudolph gave Mike 8.8. Pittsburgh did not score a touchdown.',
       },
     ],
     body: [
@@ -246,11 +444,17 @@ export const RECAPS: Recap[] = [
         id: 'jesse-beats-colin-round-one',
         claim:
           'Jesse beats Colin again in week 14, and by less than 38.7.',
+        verdict: 'partial',
+        resolvedWeek: 14,
+        resolution: 'Jesse beat Colin by 97.3. I said under 38.7. The direction was right and the size was off by a whole other team.',
       },
       {
         id: 'evan-beats-jay-round-one',
         claim:
           'Evan beats Jay in week 14 and ends the season of a man who has been in the top four since October.',
+        verdict: 'correct',
+        resolvedWeek: 14,
+        resolution: 'Evan 135.2, Jay 114.9. The fifth seed ended the season of the fourth.',
       },
       {
         id: 'chenell-does-not-win-it',
@@ -261,6 +465,9 @@ export const RECAPS: Recap[] = [
         id: 'colin-moves-most-in-playoffs',
         claim:
           'Colin makes more roster moves in week 14 than anybody else still playing, and it does not save him.',
+        verdict: 'partial',
+        resolvedWeek: 14,
+        resolution: 'Jay made 14 moves and Evan 11 to Colin’s nine, so the first half is dead wrong. It did not save him.',
       },
     ],
     body: [

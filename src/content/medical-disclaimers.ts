@@ -144,6 +144,11 @@ export const MEDICAL_DISCLAIMERS: MedicalDisclaimer[] = [
     line: 'The closest I have come to medical school is driving past one, slowly, so that’s where the hip report ends.',
     fingerprint: /driving past one/i,
   },
+  {
+    id: 'visitor-badge',
+    line: 'My medical badge is laminated and says VISITOR, so I’ll leave that chart where I found it.',
+    fingerprint: /says VISITOR/i,
+  },
 ]
 
 /**
