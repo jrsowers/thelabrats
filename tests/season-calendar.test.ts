@@ -7,7 +7,7 @@
  */
 import { describe, it, expect } from 'vitest'
 import {
-  describeWeek, playoffRounds, playoffRoundCount, regularSeasonOnly,
+  describeWeek, lastSelectableWeek, playoffRounds, playoffRoundCount, regularSeasonOnly,
   type SeasonShape,
 } from '@/lib/season/calendar'
 
@@ -17,6 +17,26 @@ const LAB_RATS: SeasonShape = {
   playoffTeamCount: 6,
   playoffRoundLengths: { '1': 1, '2': 1, '3': 2 },
 }
+
+describe('lastSelectableWeek', () => {
+  it('reaches past the regular season, all year', () => {
+    expect(lastSelectableWeek(LAB_RATS, 3)).toBe(16)
+    expect(lastSelectableWeek(LAB_RATS, 15)).toBe(16)
+  })
+
+  it('offers the second week of a two-week final only once it is being played', () => {
+    expect(lastSelectableWeek(LAB_RATS, 16)).toBe(16)
+    expect(lastSelectableWeek(LAB_RATS, 17)).toBe(17)
+  })
+
+  it('never runs past the end of the season', () => {
+    expect(lastSelectableWeek(LAB_RATS, 18)).toBe(17)
+  })
+
+  it('stops at the regular season in a league with no playoffs', () => {
+    expect(lastSelectableWeek({ regularSeasonWeeks: 14, playoffTeamCount: 0 }, 9)).toBe(14)
+  })
+})
 
 describe('describeWeek — this league', () => {
   it('calls the regular season the regular season', () => {

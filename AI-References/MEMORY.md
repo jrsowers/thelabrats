@@ -610,11 +610,13 @@ it. Detail, and the three readers it would have broken, in `DECISIONS.md`.
 **FINAL does not mean "a game was played".** Anything new that reads FINAL
 matchups has to skip rows with a null team.
 
-**Still open:** `getTeamRecords` (the record under each name on the scoreboard)
-counts playoff and consolation results, where the standings table does not.
-Also, `src/app/page.tsx` clamps the scoreboard to `regularSeasonWeeks`, so it has
-shown week 13 since the playoffs began. Lifting that clamp means deciding how a
-bye renders: `MatchupRow` currently prints an absent opponent as "TBD".
+**Also fixed, same day:** the scoreboard and the awards page both stopped at
+`regularSeasonWeeks`, so the homepage sat on week 13 through the playoffs and the
+week 14 awards could not be opened. Both now use `lastSelectableWeek` in
+`season/calendar.ts`. `getTeamRecords` is regular season only, like standings.
+
+**Still open:** the scoreboard does not say which playoff-week rows are bracket
+games and which are consolation.
 ## Session 15 — 2026-12-18 (the season autopsy)
 
 **Three new tested modules, because the article needed numbers no page had

@@ -110,13 +110,21 @@ export async function getReigningChampion(): Promise<{ franchiseId: number; year
   return data ? { franchiseId: data.franchise_id, year: data.year } : null
 }
 
-export async function getTeamRecords(seasonId: number): Promise<Map<number, string>> {
+/**
+ * ⚠️ REGULAR SEASON ONLY, like the standings table. Playoff and consolation
+ * games are FINAL too, and counted here they put Jesse at 9-5 on the scoreboard
+ * beside a standings page that says 8-5.
+ */
+export async function getTeamRecords(
+  seasonId: number, regularSeasonWeeks: number,
+): Promise<Map<number, string>> {
   const db = createPublicClient()
   const { data } = await db
     .from('matchups')
     .select('home_team_id, away_team_id, home_score, away_score, winner_team_id, status')
     .eq('season_id', seasonId)
     .eq('status', 'FINAL')
+    .lte('matchup_period', regularSeasonWeeks)
 
   const tally = new Map<number, [number, number, number]>() // w, l, t
   const bump = (id: number | null, idx: 0 | 1 | 2) => {

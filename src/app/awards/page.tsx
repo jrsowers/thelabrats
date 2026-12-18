@@ -19,6 +19,8 @@ import { AwardGrid } from '@/components/awards/award-grid'
 import { PositionKings } from '@/components/awards/position-kings'
 import { SyncStatus } from '@/components/ui/sync-status'
 
+import { lastSelectableWeek } from '@/lib/season/calendar'
+
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = { title: 'Studs & Duds' }
 
@@ -129,9 +131,10 @@ export default async function AwardsPage({
   const latestPublished = publishedWeeks.at(-1) ?? overview.currentWeek
 
   const requested = Number(params.week)
+  const lastWeek = lastSelectableWeek(overview, overview.currentWeek)
   const week = Math.min(
     Math.max(Number.isFinite(requested) ? requested : latestPublished, 1),
-    overview.regularSeasonWeeks,
+    lastWeek,
   )
 
   const champion = await getReigningChampion()
@@ -278,7 +281,7 @@ export default async function AwardsPage({
         toolbar={
           <WeekSelect
             week={week}
-            weeks={overview.regularSeasonWeeks}
+            weeks={lastWeek}
             currentWeek={overview.currentWeek}
             basePath="/awards"
             extraParams={isPreview ? { preview: 'live' } : {}}

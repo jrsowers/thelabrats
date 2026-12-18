@@ -139,6 +139,23 @@ export function describeWeek(week: number, shape: SeasonShape): WeekContext {
 }
 
 /**
+ * The last week a week picker should offer.
+ *
+ * Both the scoreboard and the awards page used to stop at `regularSeasonWeeks`,
+ * so through the 2026 quarterfinals the homepage sat on week 13 and the week 14
+ * awards were published where nobody could open them.
+ *
+ * ⚠️ NOT SIMPLY `finalWeek`. ESPN files a multi-week round under one matchup
+ * period, so the second week of a two-week final may never have rows of its
+ * own. It is offered only once ESPN says the league is actually in it.
+ */
+export function lastSelectableWeek(shape: SeasonShape, currentWeek: number): number {
+  const finalRound = playoffRounds(shape).at(-1)
+  if (!finalRound) return shape.regularSeasonWeeks
+  return Math.min(finalRound.weekEnd, Math.max(finalRound.week, currentWeek))
+}
+
+/**
  * Keep only regular-season games.
  *
  * Standings, records and the tiebreak rule are defined over the regular

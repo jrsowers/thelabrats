@@ -24,16 +24,18 @@ import { Tag, LiveBadge, TeamAvatar } from '@/components/ui/primitives'
  *    grouping that the divider could not.
  */
 function Side({
-  side, leading, align = 'left',
+  side, leading, align = 'left', emptyLabel = 'TBD',
 }: {
   side: MatchupSide | null
   leading: boolean
   align?: 'left' | 'right'
+  /** What an absent opponent means: not known yet, or nobody at all. */
+  emptyLabel?: string
 }) {
   const right = align === 'right'
 
   if (!side) {
-    return <div className={right ? 'text-right' : ''}><span className="display text-[17px] text-dim">TBD</span></div>
+    return <div className={right ? 'text-right' : ''}><span className="display text-[17px] text-dim">{emptyLabel}</span></div>
   }
 
   return (
@@ -79,6 +81,9 @@ export function MatchupRow({ matchup, index }: { matchup: Matchup; index: number
   const { home, away, status } = matchup
   const isFinal = status === 'FINAL'
   const isLive = status === 'LIVE'
+  // Points with nobody across from them is a rest week, not an undecided seat.
+  const isBye = !home !== !away && (isFinal || isLive)
+  const emptyLabel = isBye ? 'No opponent' : undefined
   // Scores show in every state, including 0.0 before kickoff. Both Yahoo and
   // ESPN do this, and an empty column reads as broken rather than as pregame.
 
@@ -94,10 +99,12 @@ export function MatchupRow({ matchup, index }: { matchup: Matchup; index: number
       className="state-bar flex flex-col gap-2.5 bg-surface px-4 py-3.5 transition-colors hover:bg-surface-2/60 max-sm:rounded-lg max-sm:border max-sm:border-border sm:grid sm:grid-cols-[1fr_auto_1fr] sm:items-center sm:gap-6 sm:px-5"
       style={{ '--state': isLive ? 'var(--live)' : isFinal ? 'var(--border-strong)' : 'transparent' } as React.CSSProperties}
     >
-      <Side side={away} leading={awayLeads} />
+      <Side side={away} leading={awayLeads} emptyLabel={emptyLabel} />
 
       <div className="flex shrink-0 flex-row items-center justify-center gap-2 sm:flex-col sm:gap-1">
-        {isLive ? (
+        {isBye ? (
+          <Tag>Bye</Tag>
+        ) : isLive ? (
           <LiveBadge />
         ) : isFinal ? (
           <Tag>Final</Tag>
@@ -111,7 +118,7 @@ export function MatchupRow({ matchup, index }: { matchup: Matchup; index: number
         )}
       </div>
 
-      <Side side={home} leading={homeLeads} align="right" />
+      <Side side={home} leading={homeLeads} align="right" emptyLabel={emptyLabel} />
     </li>
   )
 }

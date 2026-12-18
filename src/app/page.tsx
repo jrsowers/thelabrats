@@ -11,6 +11,7 @@ import { DraftCountdown } from '@/components/ui/draft-countdown'
 import { SyncStatus } from '@/components/ui/sync-status'
 import { Eyebrow, EmptyState, LabSeal, BracketIcon, Tag } from '@/components/ui/primitives'
 import { applyLivePreview } from '@/lib/league/preview'
+import { lastSelectableWeek } from '@/lib/season/calendar'
 
 export const dynamic = 'force-dynamic'
 
@@ -50,14 +51,14 @@ export default async function Page({
   const requested = Number(params.week)
   // No ?week= means "wherever the season actually is", from ESPN's
   // mStatus.currentMatchupPeriod — never a hardcoded 1.
+  const lastWeek = lastSelectableWeek(overview, overview.currentWeek)
   const week = Math.min(
     Math.max(Number.isFinite(requested) ? requested : overview.currentWeek, 1),
-    overview.regularSeasonWeeks,
+    lastWeek,
   )
 
-
   const [records, champion] = await Promise.all([
-    getTeamRecords(overview.seasonId),
+    getTeamRecords(overview.seasonId, overview.regularSeasonWeeks),
     getReigningChampion(),
   ])
   const [realMatchups, lastSync] = await Promise.all([
@@ -154,9 +155,9 @@ export default async function Page({
               <h2 className="display px-1 text-lg tnum sm:px-2">Week {week}</h2>
 
               <Link
-                href={`/?week=${Math.min(overview.regularSeasonWeeks, week + 1)}${isPreview ? '&preview=live' : ''}`}
+                href={`/?week=${Math.min(lastWeek, week + 1)}${isPreview ? '&preview=live' : ''}`}
                 className={`tap-target flex items-center justify-center gap-1.5 rounded px-1.5 py-1 font-mono text-[10.5px] uppercase tracking-wider sm:px-2 ${
-                  week === overview.regularSeasonWeeks
+                  week === lastWeek
                     ? 'pointer-events-none text-dim/40'
                     : 'text-muted hover:bg-surface-3 hover:text-text'
                 }`}
