@@ -84,11 +84,24 @@ export interface ScoreboardRow {
  * mistake — a Monday post that says "won" instead of "leads" is wrong by
  * Tuesday and cannot be unpublished from anybody's memory.
  */
-export type Series = 'recap' | 'miracles'
+export type Series = 'recap' | 'miracles' | 'feature'
 
 export const SERIES_LABEL: Record<Series, string> = {
   recap: 'Weekly Recap',
   miracles: 'Monday Night Miracles',
+  feature: 'Special Report',
+}
+
+/**
+ * The archive and the article foot both need a call to action, and both used to
+ * build one from `series === 'miracles' ? … : 'Read the recap'`. That ternary
+ * calls anything which is not Monday Night Miracles a recap, which was fine
+ * while there were two series and wrong the moment there were three.
+ */
+export const SERIES_CTA: Record<Series, string> = {
+  recap: 'Read the recap',
+  miracles: 'Read the preview',
+  feature: 'Read the report',
 }
 
 export interface Recap {
@@ -97,6 +110,12 @@ export interface Recap {
   /** Defaults to 'recap' for everything written before the series split. */
   series?: Series
   week: number
+  /**
+   * Overrides the "Week N" chip and the numeral burned onto the cover art.
+   * A season review labelled "Week 15" is a lie about its own scope: it was
+   * published in week 15 and it covers weeks 1-13.
+   */
+  weekLabel?: string
   /** Headline. Written like a broadcast, not a report (SOUL.md). */
   title: string
   /** One or two sentences for the archive card. */
@@ -123,6 +142,333 @@ export interface Recap {
 }
 
 export const RECAPS: Recap[] = [
+  {
+    slug: 'season-autopsy-mike-went-46-97',
+    series: 'feature',
+    week: 15,
+    weekLabel: 'Weeks 1–13',
+    title: 'The Autopsy: Mike Went 46-97 Against This League And Finished Seventh',
+    summary:
+      'Thirteen weeks, twelve drafts, 180 picks and 1,560 starting-lineup decisions, run back through the lab. Who actually drafted well, who managed well, who was carried by a schedule, and who got robbed by one. The strongest draft in the league finished ninth. The weakest is in the semifinal.',
+    publishedAt: '2026-12-18',
+    published: true,
+    author: BURNER,
+    coverImage: '/recaps/season-autopsy.jpg',
+    coverAlt:
+      'A single unmarked football helmet on a stainless steel examination table under one hard overhead lamp, deep in a concrete stadium tunnel, with an empty floodlit field blown out to white glare far behind it.',
+    predictions: [
+      {
+        id: 'james-outmanages-jesse-semifinal',
+        claim:
+          'James starts a higher share of his optimal lineup than Jesse does in the week 15 semifinal, and it is not enough to save him.',
+      },
+      {
+        id: 'tyler-hoards-quarterbacks-again',
+        claim:
+          'Tyler drafts four or more quarterbacks again next August, everybody lets him, and he leads the league in scoring again.',
+      },
+      {
+        id: 'justin-makes-ten-moves',
+        claim:
+          'Justin makes more than ten roster moves next season, double his entire 2026 output, and it is still the fewest in the league.',
+      },
+    ],
+    body: [
+      {
+        type: 'paragraph',
+        text: 'Subjects. I want to open with a number that should not be possible. Across thirteen weeks I measured Mike’s score against every other score posted in this league, one hundred and forty-three separate comparisons, every week against all eleven of you, and his team lost ninety-seven of them. He beat the field thirty-two percent of the time. In a twelve-team league that is the scoring profile of a four-win team, and Mike won seven.',
+      },
+      {
+        type: 'paragraph',
+        text: 'He also missed the playoffs, which is the part I cannot get past. The single most fortunate manager in this league got exactly as far as its single most robbed one, which is to say nowhere, and somewhere between those two facts sits everything I have to tell you about the season you just finished playing. The standings table lied to every one of you. I have spent four days with the transcript.',
+      },
+      { type: 'heading', text: 'FIRST, THE METHOD, BECAUSE YOU WILL ALL WANT TO ARGUE WITH IT' },
+      {
+        type: 'paragraph',
+        text: 'Three instruments, and I will tell you exactly what each one does so that when it says something unflattering about you, you can direct your complaint precisely. Everything below comes out of these and nothing below was estimated, projected or felt.',
+      },
+      {
+        type: 'paragraph',
+        text: 'The first is the all-play record. Instead of asking whether you beat the one opponent the schedule handed you, it asks how many of the other eleven teams your score would have beaten that week, and adds it up over the season. It is not a simulation. It is a complete count of games that have already happened, which is the only kind of number I am allowed to publish.',
+      },
+      {
+        type: 'paragraph',
+        text: 'The second is draft return: how many points each of your own draft picks scored, in your own starting lineup, while they were still yours. Those three conditions are doing real work. Points a player scored after you dropped him are not a return on your draft, they are a receipt, and I have those filed separately under a heading you are not going to enjoy.',
+      },
+      {
+        type: 'paragraph',
+        text: 'The third is lineup efficiency. Every week, for every one of you, I solved the best legal lineup your roster could have started and compared it to the one you actually submitted. One bad Saturday night is noise. Thirteen of them is a personality, and it is the only measurement in this entire report that is purely, nakedly about you. It does not care who you drafted or who you played. It cares what you did with what you already owned.',
+      },
+      { type: 'heading', text: 'THE DRAFT WAS A QUARTERBACK MARKET AND HALF OF YOU WERE SHOPPING FOR RUNNING BACKS' },
+      {
+        type: 'paragraph',
+        text: 'Here is the most consequential thing that happened in August, and it happened before most of you had settled into your chairs. This is a superflex league. Twenty-one of the first sixty picks were quarterbacks, six of them in the first round alone, and the people who understood what that meant spent the next four months quietly taking money out of the rest of your pockets.',
+      },
+      {
+        type: 'stat',
+        label: 'The six biggest draft-day returns in the entire league',
+        value: 'All quarterbacks. All taken in rounds two through five.',
+        note: 'Joe Burrow (13) 354.6 · Dak Prescott (28) 336.1 · C.J. Stroud (44) 296.3 · Patrick Mahomes (40) 272.7 · Jared Goff (42) 270.3 · Jordan Love (51) 256.9',
+      },
+      {
+        type: 'paragraph',
+        text: 'Read that strip again, because it is the whole draft. Not one of those six men went in the first round. Burrow at thirteen returned more points to Evan than any player returned to anybody, and Dak at twenty-eight returned more to Chenell than Lamar Jackson, Jalen Hurts, Jayden Daniels and Puka Nacua managed between them. The first round of this draft was six quarterbacks, and the fourth round was better.',
+      },
+      {
+        type: 'paragraph',
+        text: 'I have been trying to find a kind way to put the first round and I am going to stop trying. Lamar Jackson went fourth overall and returned 92.1 points in Chenell’s lineup. Josh Allen went first and returned 303.9 in Jesse’s. That is the same position, seven picks apart, and one of them was more than three times the other. Chenell then won the number one seed anyway, which tells you how little the first round decided and how much the next four did.',
+      },
+      { type: 'heading', text: 'THE STRONGEST DRAFT IN THIS LEAGUE FINISHED NINTH' },
+      {
+        type: 'paragraph',
+        text: 'Tyler. It was Tyler, by a margin, and he finished ninth, and I am going to need you all to sit with that for a moment before I explain it.',
+      },
+      {
+        type: 'paragraph',
+        text: 'His own draft picks scored 1,618.8 points in his own starting lineup. Nobody else cleared 1,610, and more tellingly, 89.6 percent of everything his team started all season came from men he personally selected in August. He made twenty roster moves all year, the third-fewest in the league, and finished with more points than anybody. He did not need the waiver wire. He had already been to the store.',
+      },
+      {
+        type: 'paragraph',
+        text: 'The mechanism is almost rude in its simplicity. Tyler took Jared Goff at pick 42 when the market had him at 136, Sam Darnold at 55 when the market had him at 162, Bryce Young at 103 and Aaron Rodgers at 114. Four quarterbacks after round three, in a superflex league, while the rest of you were arguing about the third-best tight end. Goff returned 270.3 and Young returned 223.6, and between them those two picks outscored nine managers’ entire first two rounds.',
+      },
+      {
+        type: 'paragraph',
+        text: 'And he finished ninth. He led the league in points scored, he led it against the field at 93-50, and he finished six and seven, watching the postseason from a consolation bracket. We will come back to that, at length, with a heading I have already written.',
+      },
+      { type: 'heading', text: 'THE WEAKEST DRAFT IN THIS LEAGUE IS PLAYING IN THE SEMIFINAL' },
+      {
+        type: 'paragraph',
+        text: 'James’s own draft picks scored 844.2 points in his own lineup. That is 47.7 percent of his season. Less than half of the second seed’s points came from men he drafted, which means that for the majority of this campaign, James has been starting a team he assembled after the fact, out of parts other people threw away.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Fifty-two acquisitions. Fifty-two drops. Forty-two different players occupied his ten starting slots across thirteen weeks, which is the most churn anybody put a lineup through by a distance — Jesse, at the other end, used twenty-one. James ran a waiver claim the way other people run a nervous habit, and Michael Penix, Braelon Allen and Emmett Johnson all walked in off the street and scored him seventy points or more.',
+      },
+      {
+        type: 'paragraph',
+        text: 'So is that the worst draft in the league or the best management of one? Both, and the honest answer is that the second thing is a response to the first. He also posted the highest single score anybody managed all season, 226.40 in week 10, with a lineup that was by then substantially his own invention rather than his own draft. I am obliged to report that he was right about all of it.',
+      },
+      { type: 'heading', text: 'THE TRADE THAT BUILT TWO DIFFERENT TEAMS' },
+      {
+        type: 'paragraph',
+        text: 'On September 4, before a single snap of the season, James sent Brock Purdy and MarShawn Lloyd to Justin for Trevor Lawrence and Rome Odunze. I want to be careful here because this is the rarest thing in fantasy football and I do not want to spoil it with a joke: that trade was fair. Genuinely, boringly, almost suspiciously fair.',
+      },
+      {
+        type: 'stat',
+        label: 'The September 4 trade, settled over a full regular season',
+        value: 'Purdy 283.2 for Justin · Lawrence 267.7 for James',
+        note: 'A difference of 15.5 points over an entire season. Justin dropped MarShawn Lloyd in week 4.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Fifteen and a half points, over an entire regular season, between two quarterbacks who swapped buildings before kickoff. Both managers got a top-three scorer. Both of them needed it. And the delicious part, which neither of them can have planned, is that Justin’s single best player all season was a man James drafted, and James’s second-best was a man Justin drafted. You two have been wearing each other’s clothes since Labor Day.',
+      },
+      {
+        type: 'paragraph',
+        text: 'James then went back for seconds. Brock Bowers was Justin’s fourth-round pick, started three weeks, got dropped, and scored 102.2 points in James’s lineup afterward. At some point this stops being a transaction log and starts being a farming operation.',
+      },
+      { type: 'heading', text: 'BREE REACHED FOR EVERY SINGLE THING AND NEARLY GOT AWAY WITH IT' },
+      {
+        type: 'paragraph',
+        text: 'I need to introduce one more number, the reach, and I need to be precise about which direction it points because I had it backward for about an hour and it would have produced the exact opposite of the truth. A high average draft position means a late pick. Taking a man the market values at 165 with pick 44 means taking him a hundred and twenty-one slots early. That is not a bargain. That is impatience that happened to be correct.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Bree reached 370 slots in aggregate, more than double anybody else in this league. She took Eddy Pineiro sixty-four picks early. She took a Baltimore defense forty-two picks early and a running back named Mike Washington Jr. sixty-three picks early. Jesse and Jay, at the other end of the dial, both finished net negative, which is the signature of people who sat still and let the board come to them.',
+      },
+      {
+        type: 'paragraph',
+        text: 'And the most profitable reach in the recorded history of this league is hers. C.J. Stroud, pick 44, a hundred and twenty-one slots before the market would have touched him, 296.3 points. She needed every one of them, because her first two picks returned 66.5 and 10.4. Jalen Hurts was on her roster for six weeks and A.J. Brown was on it for fifteen without ever really being on it. Several state authorities would prefer I left the reasons alone, and this week I am inclined to agree with them.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Here is the recognition, and it is sincere. Bree got 76.9 points from the first two picks of her draft and finished 7-6, one tiebreaker away from the postseason, on the back of a fourth-round quarterback and a fifteenth-round one. Kirk Cousins, pick 173, scored her 210.8. Nobody in this league had less to work with at the top of a roster and nobody squeezed harder.',
+      },
+      { type: 'heading', text: 'KESHIA DRAFTED EVAN’S PLAYOFF TEAM' },
+      {
+        type: 'paragraph',
+        text: 'This is my favorite finding in the entire report and I have been saving it. Keshia’s draft picks scored 495.4 points for other managers this season. The vast bulk of that went to one address.',
+      },
+      {
+        type: 'stat',
+        label: 'Players Keshia drafted, then started in Evan’s lineup',
+        value: '344.3 points',
+        note: 'Geno Smith 134.7 · Tony Pollard 123.6 · Steelers D/ST 86.0',
+      },
+      {
+        type: 'paragraph',
+        text: 'Geno Smith is the one that stings. Keshia took him at pick 118, then sat him on her bench for four weeks while he scored 9.3, 17.6, 32.0 and 10.8 points in a league where quarterbacks are the entire currency. Evan picked him up in week 5 and started him eight straight weeks. She did the scouting, filed the report, and then left it in a drawer for a man two seeds above her to come and read.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Evan, for his part, got 57.4 percent of his starting points from his own draft, the second-lowest share in the league, and reached the semifinal. He made forty-nine roster moves. There are two ways to build a fantasy team in this league and both of them are now in the final four, which I find genuinely annoying as a man who wanted this report to have a thesis.',
+      },
+      { type: 'heading', text: 'WHO ACTUALLY MANAGED THEIR TEAM: THE LINEUP LEDGER' },
+      {
+        type: 'paragraph',
+        text: 'Now the measurement nobody can blame on anything. For each of you, every week, the best legal lineup your roster could have started, against the one you submitted. No injuries in this number, no schedule, no draft. Just a man at a laptop on a Saturday night, deciding.',
+      },
+      {
+        type: 'stat',
+        label: 'Season-long lineup efficiency, weeks 1 to 13',
+        value: 'James 94.3% · Chenell 94.2% · Evan 93.5%',
+        note: 'And at the bottom: Mike 86.7%, Justin 82.8%. Justin left 274.9 points on his own bench — more than two full winning scores.',
+      },
+      {
+        type: 'paragraph',
+        text: 'James first, by a tenth of a percent, and I want it on the record that I ran this three times. The man with the worst draft in the league also made the best use of what he had, every week, for thirteen straight weeks, and I checked it again specifically because I did not like how neat it was. It held. He optimized a roster he was rebuilding while he optimized it, and that is a harder trick than any of the rest of you attempted.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Chenell is a tenth behind him and she has a better excuse for every tenth, because she was doing it on top of the league’s best record. The top seed left 110.7 points on her bench all season. Tyler left 209.2 and Jesse left 221.5. There is a version of this league where Chenell’s discipline is the most boring quality in it, and then you look at what it bought her, and it is the only quality that mattered.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Then there is Justin, who made five roster moves all season. Five. Not five a week, five in total, from September to December, while James made fifty-two. He started twenty-two different players across one hundred and thirty starting slots and left 274.9 points on his own bench, the most in the league by sixty-one, and won four Bench Bum awards doing it. Justin did not manage this team. He observed it.',
+      },
+      { type: 'heading', text: 'THE WORST FOUR MINUTES ANYBODY SPENT ON A LINEUP ALL YEAR' },
+      {
+        type: 'paragraph',
+        text: 'Week 10, Jesse. He benched George Pickens for 38.0, Blake Corum for 19.4, Stefon Diggs for 17.3 and DK Metcalf for 14.4, and in their place he started Zach Charbonnet for 9.4, Daniel Jones for 9.2, Christian Watson for 5.2 and Chris Olave for 4.5. Sixty point eight points, sitting in a chair, watching.',
+      },
+      {
+        type: 'paragraph',
+        text: 'That is the largest single-week gap anybody produced in 2026 and it is sixteen points clear of second place. It is also, and I say this with affection, entirely in character: Jesse drafted the best roster in this league, kept 183 of a possible 195 player-weeks of it, touched the waiver wire eleven times all season and then finished tenth in using any of it. He built a Ferrari in August and has spent four months driving it to the end of the driveway.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Tyler is second on the list, week 8, minus 44.1, and Justin is third, week 9, minus 43.2, with Brock Purdy posting 30.3 from the bench in a week Justin started two men who scored zero. Colin’s week 2 deserves an honorable mention for the specific horror of starting Puka Nacua, Nico Collins and Zay Flowers for a combined 0.0 while Stefon Diggs sat on 19.2. Three wide receivers. No points at all. Somewhere a projection model is still apologizing.',
+      },
+      { type: 'heading', text: 'THE FRAUD' },
+      {
+        type: 'paragraph',
+        text: 'Back to Mike, and I have been looking forward to this since the first paragraph. Forty-six and ninety-seven. He faced the full field one hundred and forty-three times and beat it forty-six times, the second-worst mark in a league that contains a three-win team. His scoring earned him 4.18 wins. He banked seven.',
+      },
+      {
+        type: 'stat',
+        label: 'Mike, 2026',
+        value: '7-6, with the scoring profile of a 4-9 team',
+        note: '1,389.14 points scored, eleventh of twelve. All-play 46-97. Luck differential +2.82 wins, the largest in the league.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Nearly three wins handed to him by nothing but the order of a schedule drawn up in August. He won three Dumpster Fire awards, for the lowest score in the league, and posted the two worst scores anybody posted all year, 55.42 in week 2 and 62.32 in week 10. He was, by a comfortable distance, the most fortunate man in North America for thirteen consecutive weeks.',
+      },
+      {
+        type: 'paragraph',
+        text: 'And it did not work. Seventh seed. One place outside the field, eliminated by a head-to-head tiebreaker inside a four-way logjam at 7-6, having spent three months being carried by a calendar that then declined to carry him the last six inches. There is no lesson in it. The universe took a run at being funny and landed it.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Among the six who actually got in, incidentally, only Jay’s record meaningfully overstated him — plus one full win against his scoring, 77-66 against the field, eighth seed by the all-play reckoning and fourth by the real one. Everybody else in that bracket earned their seat or was shorted. Which brings me to the man who was shorted.',
+      },
+      { type: 'heading', text: 'THE ROBBERY' },
+      {
+        type: 'paragraph',
+        text: 'Tyler scored 1,806.48 points, more than anybody in this league. He went 93-50 against the field, better than anybody in this league. His scoring entitled him to 8.45 wins. He got six, he placed ninth, and if you want one number for how badly 2026 treated a single manager, it is minus 2.45.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Think about what that actually required. To score the most points in a twelve-team league and finish ninth, your schedule has to hand you the hot team almost every week for three months, which is precisely what happened and precisely what nobody can do anything about. He was the best scoring team in this league and the league’s structure simply declined to notice.',
+      },
+      {
+        type: 'paragraph',
+        text: 'He is not blameless and I would not insult him by pretending otherwise. He left 209.2 points on his bench, third-worst in the league, and his week 8 is the second-largest single-week crime in the file. Start those lineups correctly and he is in the playoffs with room to spare, which is the cruelest version of this: he had the points to absorb a brutal schedule, and he spent exactly enough of them on his own bench to not quite.',
+      },
+      {
+        type: 'paragraph',
+        text: 'The second robbery is quieter and belongs to Evan, who scored the second-most points in this league, went 89-54 against the field, matched Chenell’s all-play record exactly, and was seeded fifth. Minus 1.09. And Keshia, fourth-worst schedule luck in the league at minus 1.18, finished 4-9 while scoring more points than the sixth seed. She outscored Colin by 79.94 over the season and finished five games behind him.',
+      },
+      { type: 'heading', text: 'THE VERDICTS, WITH THE INSTRUMENT NAMED EACH TIME' },
+      {
+        type: 'paragraph',
+        text: 'You asked who was best and worst at each of these things, so here they are, and in each case I am telling you which number produced the answer so you can argue with the number instead of with me.',
+      },
+      {
+        type: 'stat',
+        label: 'Strongest draft — draft return',
+        value: 'Tyler',
+        note: '1,618.8 points from his own picks in his own lineup, 89.6 percent of everything he started all season. Four quarterbacks taken after round three in a superflex league. That is not luck, that is somebody who read the rules.',
+      },
+      {
+        type: 'stat',
+        label: 'Weakest draft — draft return, with an asterisk',
+        value: 'James on the number, Justin in practice',
+        note: 'James returned 844.2 and Justin 817.1. But James gave Brock Purdy away in a fair trade before week 1, and Justin kept almost everything and finished last anyway on the fewest points in the league. That is a draft that failed while being held onto.',
+      },
+      {
+        type: 'stat',
+        label: 'Best in-season management — lineup efficiency',
+        value: 'James, 94.3%',
+        note: 'Fifty-two acquisitions, forty-two different starters, four Mastermind awards and three Waiver Wire Wizards. He turned the worst draft in this league into the second seed by refusing to accept it.',
+      },
+      {
+        type: 'stat',
+        label: 'Worst in-season management — lineup efficiency',
+        value: 'Justin, 82.8%',
+        note: '274.9 points left on his own bench and five roster moves in four months. Mike was 86.7 percent on the smallest point total in the league, which is its own kind of grim, but Justin had the material and left it in the box.',
+      },
+      {
+        type: 'stat',
+        label: 'Fraudulent playoff contender — luck differential',
+        value: 'Nobody, which is the twist',
+        note: 'The luckiest team in this league missed the playoffs. Mike’s +2.82 is the biggest schedule gift anybody received and it bought him seventh. Inside the field, Jay at +1.00 is the only seed scoring did not support, and Jay then lost his quarterfinal, so even that correction arrived on time.',
+      },
+      {
+        type: 'stat',
+        label: 'Cheated out of a playoff spot — all-play record',
+        value: 'Tyler, and it is not close',
+        note: 'Most points in the league, best all-play mark in the league, ninth place. Evan was shorted a seed and Keshia was shorted a season. Tyler was shorted the postseason itself.',
+      },
+      { type: 'heading', text: 'AND FOR WHAT IT IS WORTH, THE BRACKET IS NEARLY RIGHT' },
+      {
+        type: 'paragraph',
+        text: 'Here is the thing I did not expect to find. Rank this league by all-play record, the measurement that strips the schedule out entirely, and the top five are Tyler, Chenell, Evan, Jesse and James. Four of those five are the four teams still playing. The bracket threw out the best one and then got everything else exactly correct.',
+      },
+      {
+        type: 'scoreboard',
+        rows: [
+          { top: 'Mr. Anderson', topScore: 205.72, bottom: 'Nix Pix a Puka Six', bottomScore: 108.42, note: 'Quarterfinal. Jesse by 97.30, which is the largest playoff margin this league has recorded.' },
+          { top: 'Burrow My Burden', topScore: 135.22, bottom: 'Dad Bod', bottomScore: 114.92, note: 'Quarterfinal. Evan ends the season of a man who had been top four since October.' },
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: 'So the semifinals are Chenell against Evan and James against Jesse, which is the first seed against the second-best scoring team, and the best-managed roster against the best-drafted one still standing. If you had asked me in September to design a final four that would settle every argument in this report, I would have drawn this one and then been told it was too tidy.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Chenell goes in with the most honest season anybody played: minus 0.09 on luck, which is the closest to zero in the league, and 94.2 percent efficiency behind it. Nothing about her top seed was given to her. She has been given, instead, absolutely nothing to complain about, which for a defending champion is a far worse fate and I intend to enjoy watching her try.',
+      },
+      { type: 'heading', text: 'THE INVOICE, AND THIS ONE COVERS THE WHOLE SEASON' },
+      {
+        type: 'paragraph',
+        text: 'Every week I settle the bets I made the week before, and every week that is a small enough number to live with. An autopsy means adding them all up at once, which I had not done until Tuesday and will not be doing again.',
+      },
+      {
+        type: 'stat',
+        label: 'Dr. Bunsen Burner, 2026 forecasting record',
+        value: '34 right, 30 wrong, 11 half-right, 1 void',
+        note: 'Seventy-six calls settled across fifteen weeks. Counting the halves as halves, that is 52 percent.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Fifty-two percent. I have spent four months building instruments of genuine precision, every one of them unit tested, and then personally forecast at the level of a coin somebody is flipping in another room. The void was week 4, when I confidently predicted that a kicker would not survive a week his team spent on bye.',
+      },
+      {
+        type: 'paragraph',
+        text: 'The one that actually hurts is narrower. Three separate times this season I have taken a defense over a man who catches footballs for a living, and three separate times the man who catches footballs has won. I would like it formally noted in this league’s records that I have learned nothing, and that I intend to do it again in September.',
+      },
+      {
+        type: 'paragraph',
+        text: 'The season is not over and the title is not decided, but the regular season is a closed book and this is what was in it. Twelve of you drafted. Four of you are still here. The man who scored the most points in this league is not among them, the man who drafted best is not among them, and the luckiest man in North America is watching from the consolation bracket with seven wins in his pocket and nothing to spend them on.',
+      },
+      {
+        type: 'paragraph',
+        text: 'File it under results, subjects. The experiment ran clean, the instruments agree with each other, and the findings are that most of you were worse than you think and two of you were considerably better. The lab is open late this month. Bring your own lineup.',
+      },
+    ],
+  },
   {
     slug: 'week-14-jays-quarterback-won-and-jay-went-home',
     week: 14,
@@ -5324,6 +5670,13 @@ export const publishedRecaps = (): Recap[] =>
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || b.week - a.week)
 
 export const seriesOf = (r: Recap): Series => r.series ?? 'recap'
+
+/** The chip and the cover numeral. Honors weekLabel; week 0 is the preseason. */
+export const weekLabelOf = (r: Recap, { short = false } = {}): string => {
+  if (r.weekLabel) return r.weekLabel
+  if (r.week === 0) return short ? 'Pre' : 'Preseason'
+  return short ? `W${r.week}` : `Week ${r.week}`
+}
 
 export const recapBySlug = (slug: string): Recap | null =>
   RECAPS.find((r) => r.slug === slug && r.published) ?? null

@@ -7,6 +7,40 @@ Format: **Date · Decision · Why · Alternatives rejected**
 
 ---
 
+## 2026-12-18 · Season analysis gets three tested modules, not a clever script
+**Decision:** `src/lib/standings/all-play.ts`, `src/lib/draft/return.ts` and
+`src/lib/lineup/efficiency.ts`, with 47 unit tests between them, plus
+`scripts/season-autopsy.ts` which only formats what they return.
+**Why:** The season-review article needed figures no page had ever rendered —
+all-play records, schedule luck, what a draft returned, season-long lineup
+efficiency. CLAUDE.md's "the LLM computes nothing" rule makes a scratch script
+inadmissible: anything published has to come out of something tested.
+**Found along the way:** `standings_snapshots.all_play_wins`,
+`all_play_losses` and `expected_wins` exist as columns and are NULL on every
+row ever written. The ingest never populated them. All-play is derivable from
+`matchups` at any time so nothing is lost, but the columns are a trap for the
+next person who trusts them.
+
+## 2026-12-18 · ADP delta is a REACH, and the sign is counterintuitive
+**Decision:** `adpSlots = adp − overallPick`, positive = taken earlier than the
+market, matching `analyze.ts`'s existing `reachSlots` convention.
+**Why it is logged:** the first version of the doc comment said positive meant
+"he lasted past where the market had him", which is the exact opposite. A high
+ADP is a LATE average pick, so taking a player whose ADP is 165 at pick 44 is
+reaching 121 slots, not finding a bargain. Caught before publication; the
+article would have called the league's most aggressive drafter its most
+disciplined one. `tests/draft-return.test.ts` now pins both signs.
+
+## 2026-12-18 · `feature` is a third series, with its own week label
+**Decision:** `Series` gains `'feature'` (label "Special Report"), `Recap`
+gains optional `weekLabel`, and `RecapCover` gains an optional `title` that
+also suppresses the jersey numeral.
+**Why:** a season review published in week 15 covers weeks 1–13. Rendering
+"Week 15" on it, and burning a 15 over its cover art, labels it as something it
+is not. Also replaced the `series === 'miracles' ? … : 'Read the recap'`
+ternary with a `SERIES_CTA` map — that ternary silently called every future
+series a recap, and the third series was already here.
+
 ## 2026-08-28 · Scope: 2026 season only, no historical backfill
 **Why:** James wants a fresh start; league data before 2026 isn't a priority.
 **Consequence:** Record Books ships nearly empty in September and fills in as the

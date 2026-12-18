@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getLeagueOverview } from '@/lib/league/queries'
 import {
-  recapBySlug, publishedRecaps, seriesOf, SERIES_LABEL, type RecapBlock,
+  recapBySlug, publishedRecaps, seriesOf, weekLabelOf, SERIES_LABEL, type RecapBlock,
 } from '@/content/recaps'
 import { AppShell } from '@/components/navigation/app-shell'
 import { RecapCover } from '@/components/ui/recap-cover'
@@ -121,6 +121,7 @@ export default async function RecapPage({
 
         <RecapCover
           week={recap.week}
+          title={recap.weekLabel}
           src={recap.coverImage}
           alt={recap.coverAlt}
           eyebrow={SERIES_LABEL[seriesOf(recap)]}
@@ -133,7 +134,7 @@ export default async function RecapPage({
           <div className="flex items-center gap-2.5">
             <Eyebrow>{SERIES_LABEL[seriesOf(recap)]}</Eyebrow>
             <span className="font-mono text-[10.5px] text-dim">
-              {recap.week === 0 ? 'Preseason' : `Week ${recap.week}`}
+              {weekLabelOf(recap)}
             </span>
             <span className="font-mono text-[10.5px] text-dim">{fmtDate(recap.publishedAt)}</span>
           </div>

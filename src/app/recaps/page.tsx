@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { getLeagueOverview } from '@/lib/league/queries'
-import { publishedRecaps, seriesOf, SERIES_LABEL } from '@/content/recaps'
+import { publishedRecaps, seriesOf, weekLabelOf, SERIES_LABEL, SERIES_CTA } from '@/content/recaps'
 import { AppShell } from '@/components/navigation/app-shell'
 import { FieldBackdrop } from '@/components/ui/field-backdrop'
 import { RecapCover } from '@/components/ui/recap-cover'
@@ -53,6 +53,7 @@ export default async function RecapsPage() {
             <Link href={`/recaps/${lead.slug}`} className="group block">
               <RecapCover
                 week={lead.week}
+                title={lead.weekLabel}
                 src={lead.coverImage}
                 alt={lead.coverAlt}
                 eyebrow={SERIES_LABEL[seriesOf(lead)]}
@@ -64,7 +65,7 @@ export default async function RecapsPage() {
                 <div className="flex items-center gap-2.5">
                   <Eyebrow>{SERIES_LABEL[seriesOf(lead)]}</Eyebrow>
                   <span className="font-mono text-[10.5px] text-dim">
-                    {lead.week === 0 ? 'Preseason' : `Week ${lead.week}`}
+                    {weekLabelOf(lead)}
                   </span>
                   <span className="font-mono text-[10.5px] text-dim">{fmtDate(lead.publishedAt)}</span>
                 </div>
@@ -83,7 +84,7 @@ export default async function RecapsPage() {
                   </div>
                 )}
                 <span className="mt-4 inline-flex items-center gap-1.5 rounded-md bg-brand px-3.5 py-2 text-[13px] font-semibold text-brand-ink transition-colors group-hover:bg-brand-hover">
-                  {seriesOf(lead) === 'miracles' ? 'Read the preview' : 'Read the recap'}
+                  {SERIES_CTA[seriesOf(lead)]}
                   <span aria-hidden>→</span>
                 </span>
               </div>
@@ -104,6 +105,7 @@ export default async function RecapsPage() {
                     <Link href={`/recaps/${r.slug}`} className="group flex flex-1 flex-col">
                       <RecapCover
                         week={r.week}
+                        title={r.weekLabel}
                         src={r.coverImage}
                         alt={r.coverAlt}
                         eyebrow={SERIES_LABEL[seriesOf(r)]}
@@ -112,7 +114,7 @@ export default async function RecapsPage() {
                       <div className="flex flex-1 flex-col p-4">
                         <div className="flex items-center gap-2">
                           <Eyebrow>{SERIES_LABEL[seriesOf(r)]}</Eyebrow>
-                          <span className="font-mono text-[10px] text-dim">W{r.week}</span>
+                          <span className="font-mono text-[10px] text-dim">{weekLabelOf(r, { short: true })}</span>
                           <span className="font-mono text-[10px] text-dim">{fmtDate(r.publishedAt)}</span>
                         </div>
                         <h3 className="display mt-1.5 text-[19px] leading-tight">{r.title}</h3>
@@ -127,7 +129,7 @@ export default async function RecapsPage() {
                         <span
                           className={`${r.author ? 'pt-3' : 'mt-auto pt-3.5'} font-mono text-[10.5px] uppercase tracking-wider text-brand group-hover:underline`}
                         >
-                          {seriesOf(r) === 'miracles' ? 'Read the preview' : 'Read the recap'} →
+                          {SERIES_CTA[seriesOf(r)]} →
                         </span>
                       </div>
                     </Link>

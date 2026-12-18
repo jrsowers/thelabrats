@@ -4,7 +4,7 @@ Running state of the build. **Update this at the end of every working session.**
 A future session should be able to read this file and `SOUL.md` and resume
 without re-reading the conversation.
 
-**Last updated:** 2026-09-11
+**Last updated:** 2026-12-18
 
 ---
 
@@ -615,3 +615,52 @@ counts playoff and consolation results, where the standings table does not.
 Also, `src/app/page.tsx` clamps the scoreboard to `regularSeasonWeeks`, so it has
 shown week 13 since the playoffs began. Lifting that clamp means deciding how a
 bye renders: `MatchupRow` currently prints an absent opponent as "TBD".
+## Session 15 — 2026-12-18 (the season autopsy)
+
+**Three new tested modules, because the article needed numbers no page had
+ever rendered.** `src/lib/standings/all-play.ts` (all-play record, expected
+wins, schedule luck), `src/lib/draft/return.ts` (what each draft actually
+returned, plus steals and busts) and `src/lib/lineup/efficiency.ts` (season-long
+actual-vs-optimal, on the existing Hungarian-algorithm `optimalLineup`). 47
+tests. `scripts/season-autopsy.ts` gathers and formats; it computes nothing.
+
+**`standings_snapshots.all_play_wins`, `all_play_losses` and `expected_wins`
+are NULL on every row ever written.** The columns exist and the ingest never
+filled them. Nothing is lost — all-play is derivable from `matchups` at any
+time, which is what the new module does — but they are a trap for anyone who
+reads the schema and trusts them.
+
+**The ADP delta sign is counterintuitive and I had it backward first.** A high
+ADP is a LATE average pick, so `adp − pick` positive means the manager REACHED.
+Taking a man the market values at 165 with pick 44 is reaching 121 slots. The
+first draft of the doc comment said the opposite, and the article would have
+called the league's most aggressive drafter its most disciplined one. Pinned in
+both directions in `tests/draft-return.test.ts`, and matches `analyze.ts`'s
+existing `reachSlots`.
+
+**`feature` is now a third series.** "Special Report", with `weekLabel` on the
+recap and an optional `title` on `RecapCover` that also suppresses the jersey
+numeral — a season review published in week 15 covers weeks 1–13, and both the
+chip and the cover art were about to say 15. The `series === 'miracles' ? … :
+'Read the recap'` ternary became `SERIES_CTA`, which is the bug that was
+waiting: it called every future series a recap.
+
+**PostgREST caps a `select` at 1,000 rows, and the cap looks exactly like a data
+problem.** A probe reported `player_week_scores` decaying from 187 rows in week
+1 to 2 in week 11. Counting per week with `count: 'exact', head: true` showed
+~194 rows and exactly 120 starters every week, 1–14, complete. Every script now
+pages. Related: a `select` naming a column that does not exist returns an error
+and `data: null`, which silently empties a downstream map instead of throwing —
+that is how `season_teams.manager_name` (it lives on `franchises`) produced a
+page of `undefined` names rather than a stack trace.
+
+**Two sessions ran against this repo on the same day, and the autopsy was
+written against a stale `main`.** The week-14 recap looked unpublished from
+here, so this session settled its five predictions independently and wrote an
+invoice section collecting them. The parallel session had already published
+that recap and settled all five — same verdicts, different prose — plus made
+three new calls, one of which shared an id with one of mine and one of which
+called the James/Jesse semifinal the other way. Resolved by rebasing, taking
+their resolutions, and rewriting the autopsy's invoice as a season-long tally
+(34 right, 30 wrong, 11 partial, 1 void) that collects nothing already
+collected. **Fetch before writing anything that reads the prediction ledger.**

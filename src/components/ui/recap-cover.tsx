@@ -12,11 +12,19 @@
  */
 export function RecapCover({
   week, src, alt, className = '', size = 'card', priority = false,
-  eyebrow,
+  eyebrow, title: titleOverride,
 }: {
   week: number
   /** Series name across the top. Defaults to the weekly recap's own label. */
   eyebrow?: string
+  /**
+   * Replaces "Week N" on the cover, and suppresses the jersey numeral with it.
+   *
+   * A season review published in week 15 covers weeks 1 to 13, so burning a
+   * 15 over its artwork labels it as something it is not. When the headline is
+   * not a week, there is no number to wear.
+   */
+  title?: string
   /** Path under /public. Omit for the generated fallback. */
   src?: string
   alt?: string
@@ -26,7 +34,7 @@ export function RecapCover({
 }) {
   const isHero = size === 'hero'
   const label = eyebrow ?? (week === 0 ? 'Preseason' : 'Weekly Recap')
-  const title = week === 0 ? 'Kickoff' : `Week ${week}`
+  const title = titleOverride ?? (week === 0 ? 'Kickoff' : `Week ${week}`)
 
   return (
     <div
@@ -96,7 +104,7 @@ export function RecapCover({
 
         {/* Oversized ghost numeral, like a jersey. Lifted over photography,
             which swallows the 8% white it uses over the flat fallback. */}
-        {week > 0 && (
+        {week > 0 && !titleOverride && (
           <div
             className={`display leading-none tnum ${src ? 'text-white/14' : 'text-white/8'}`}
             style={{
