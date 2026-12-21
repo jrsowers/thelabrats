@@ -149,6 +149,11 @@ export const MEDICAL_DISCLAIMERS: MedicalDisclaimer[] = [
     line: 'My medical badge is laminated and says VISITOR, so I’ll leave that chart where I found it.',
     fingerprint: /says VISITOR/i,
   },
+  {
+    id: 'toy-doctor-kit',
+    line: 'Every instrument in this lab’s medical wing came out of a toy doctor kit, so that’s as far as my opinion goes.',
+    fingerprint: /toy doctor kit/i,
+  },
 ]
 
 /**

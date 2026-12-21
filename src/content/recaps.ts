@@ -143,6 +143,121 @@ export interface Recap {
 
 export const RECAPS: Recap[] = [
   {
+    slug: 'week-15-james-needs-twenty-point-nine-from-two-chiefs',
+    series: 'miracles',
+    week: 15,
+    title: 'James Needs 20.9 From Two Chiefs To Reach The Final',
+    summary:
+      'Semifinal Monday. Jesse leads James by 20.8 and has nobody left. James has Patrick Mahomes and the Chiefs defense to come against a Patriots team on its backup quarterback. Chenell leads Evan by 7.3 with both rosters finished, and all seven players still to play in this league are in one game at Arrowhead.',
+    publishedAt: '2026-12-21',
+    published: true,
+    author: BURNER,
+    coverImage: '/recaps/week-15-miracles.jpg',
+    coverAlt:
+      'Two figures in silhouette sit hunched side by side on a ledge high above an empty, fog-filled stadium, looking down at a floodlit field with nobody on it.',
+    predictions: [
+      {
+        id: 'james-beats-jesse-on-monday',
+        claim: 'Mahomes and the Chiefs defense clear 20.9 between them, and James beats Jesse to reach the final against Chenell.',
+      },
+      {
+        id: 'kelce-flips-tyler',
+        claim: 'Travis Kelce gets Tyler the 4.7 he needs to pass Mike, in a consolation game where it buys him nothing.',
+      },
+    ],
+    body: [
+      {
+        type: 'paragraph',
+        text: 'Subjects. Seven players in this entire league have yet to take a snap this week, and all seven of them are going to be standing in the same building tonight. Six of them are Kansas City Chiefs. The seventh is Romeo Doubs, who’s wandered in from the other sideline like a man who got the wrong address for the party and is too polite to leave.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Those seven players hold five matchups between them. Four are consolation games, which means that by about eleven o’clock Eastern a great deal of football is going to have decided nothing whatsoever. The fifth is a semifinal. It belongs to James, he’s losing it by 20.8, and the only two things on earth that can fix that are Patrick Mahomes and the people who line up across from Patrick Mahomes in practice.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Patriots at Chiefs, 8:15 Eastern at Arrowhead, on ESPN and ABC. Kansas City is 9-4, home for the first time in a month and coming off a 30-20 loss to Cincinnati. New England is 7-6, scrapping for a playoff place, and doing it with Tommy DeVito at quarterback, because Drake Maye is out with a fibula injury. Mahomes carries a Grade 1 hamstring strain out of that Bengals game, has no designation for tonight, and Andy Reid expects him to be a full go. Every instrument in this lab’s medical wing came out of a toy doctor kit, so that’s as far as my opinion goes.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Kansas City is favored by about ten and a half. The total opened at 45.5 and has slid into the thirties, which is the betting market’s way of saying it has watched the Patriots’ depth chart and would like to lie down.',
+      },
+      { type: 'heading', text: 'THE BOARD, AS OF THIS MORNING' },
+      {
+        type: 'paragraph',
+        text: 'The organized part, which I resent. Two rows decide anything, four are here for the company, and every number below is a thing that’s still happening.',
+      },
+      {
+        type: 'scoreboard',
+        live: true,
+        rows: [
+          { top: 'Mr. Anderson', topScore: 173.3, bottom: 'Soft Tissue Issues', bottomScore: 152.5, note: 'Semifinal. Jesse has nobody. James has Patrick Mahomes and the Chiefs D/ST.' },
+          { top: 'Da Reigning Champ', topScore: 120.5, bottom: 'Burrow My Burden', bottomScore: 113.2, note: 'Semifinal. Nobody left on either side.' },
+          { top: 'PKM Playmakers', topScore: 116.5, bottom: 'Tyler’s Talented Team', bottomScore: 111.9, note: 'Consolation. Tyler has Travis Kelce.' },
+          { top: 'Dad Bod', topScore: 115.3, bottom: 'Nix Pix a Puka Six', bottomScore: 95.8, note: 'Consolation. Colin has Romeo Doubs.' },
+          { top: 'All Bark, All Bite', topScore: 115.6, bottom: 'Bree’s Badass Boys', bottomScore: 88.9, note: 'Consolation. Bree has Kenneth Walker III.' },
+          { top: 'Nobody Knows', topScore: 114.1, bottom: 'Substation Superstars', bottomScore: 80.3, note: 'Consolation. Justin has Josh Downs and Rashee Rice.' },
+        ],
+      },
+      { type: 'heading', text: 'THE MIRACLE: James Needs 20.9 From Patrick Mahomes And The Chiefs Defense' },
+      {
+        type: 'paragraph',
+        text: 'Jesse leads James 173.3 to 152.5, and Jesse is finished. Every man on his roster has played, and that 173.3 is now a wall: it can’t grow, it can’t shrink, it can only be climbed. James has Mahomes, projected 22.6, and the Chiefs defense, projected 10.3, and ESPN adds those together and has him winning by 12.0.',
+      },
+      {
+        type: 'paragraph',
+        text: 'The number that actually matters is smaller and a lot meaner. James needs 20.9 from the two of them, combined. Not 20.8. Christian McCaffrey’s 24.7 from Thursday night is already sitting inside that 152.5, and it’s the head start I said on Friday would not be enough, which is a sentence I’m starting to regret before the sun has fully come up.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Here’s why I like James’s side of it, and I say this as the man who picked against him in print three days ago. Both of his players want the exact same evening. Mahomes wants Kansas City to score, the defense wants New England not to, and against a backup quarterback in a game the Chiefs are favored by double digits, those aren’t two wishes, they’re one. It is the precise opposite of last Monday, when Jay needed one Steeler to beat another Steeler and spent the night rooting against himself on alternate possessions.',
+      },
+      {
+        type: 'paragraph',
+        text: 'And here’s why Jesse is still allowed to watch with the lights on. The one script that ruins James is a cold, ugly, grinding game where Mahomes keeps handing the ball to people in the wrong color jersey. Against Cincinnati he threw two interceptions and Kansas City scored twenty. Do that again, let DeVito string together a couple of long drives, and suddenly a 20.9 that looked like a formality at breakfast is a genuine medical event by the fourth quarter. Every pick costs one of James’s players points, and a short field off it costs the other one too. That’s the whole of Jesse’s case, and he’d like it to happen early.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Now, the character read, because I’ve been thinking about it in the car. Jesse was 2-5 at Halloween and has not lost since. He put up 173.3 in a semifinal and he’s still projected to lose it, because he’s walked into the one room in the building where the other guy gets to bat last. Jesse has spent seven weeks running people over. Tonight he gets to sit in the passenger seat and watch somebody else drive, and I suspect it’s the first time since October he’s been asked to.',
+      },
+      {
+        type: 'paragraph',
+        text: 'James is the opposite animal. He won The Mastermind in week 2 with a perfect lineup and The Socialist last week for sitting down evenly, and he’s built his entire semifinal around the most reliable quarterback of his generation and the defense that practices against him every Wednesday. That isn’t a lineup. That is a pension plan. The only question tonight is whether the pension pays out on a Monday.',
+      },
+      { type: 'heading', text: 'THE ONE WITH NOBODY LEFT: Chenell Leads Evan By 7.3' },
+      {
+        type: 'paragraph',
+        text: 'Chenell leads Evan 120.5 to 113.2, and neither of them has a player left to send out. There’s no miracle available here, because a miracle needs somebody to perform it and both rosters have showered and gone home. Short of a stat correction, the only thing standing between the defending champion and the final is the paperwork, and the paperwork gets processed on Tuesday.',
+      },
+      {
+        type: 'paragraph',
+        text: 'On Friday I said Evan would beat her. I’d like some credit for being wrong about that live, in front of all of you, a full day before the ledger makes me. Evan put 181.3 on Chenell in week 8 and was asked only to do something in that neighborhood again. He’s 7.3 short with nothing left to throw at it, which, for a man whose last outing was a seminar on leaving points in the car, is at least a fresh way to fall short.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Chenell spends tonight finding out who she gets. The final runs across weeks 16 and 17, so whoever survives Arrowhead, nobody is getting fitted for a ring on Sunday.',
+      },
+      { type: 'heading', text: 'THE CONSOLATION LADDER, IN ONE BREATH' },
+      {
+        type: 'paragraph',
+        text: 'Four more games run through Arrowhead tonight and decide nothing at all. Tyler needs 4.7 from Travis Kelce to pass Mike, Bree needs 26.8 from Kenneth Walker III to pass Keshia, Justin needs 33.9 from Josh Downs and Rashee Rice to pass Doug, and Colin needs 19.5 from Romeo Doubs, the only Patriot left anywhere in the experiment, to pass Jay.',
+      },
+      { type: 'heading', text: 'ON THE RECORD' },
+      {
+        type: 'paragraph',
+        text: 'Calls, loud, so Tuesday has something to collect. Mahomes and the Chiefs defense clear 20.9 between them, comfortably, and James beats Jesse to reach the final against Chenell. That kills Friday’s pick outright and probably wounds the one where Jesse wins the title, and I’m making it anyway, because the alternative is pretending I believe a backup quarterback wins a rock fight at Arrowhead in December.',
+      },
+      {
+        type: 'paragraph',
+        text: 'And Kelce gets Tyler his 4.7. Tyler has scored more points than anybody in this league and finished ninth, and the universe owes him one small, completely meaningless favor before the year is out.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Kickoff is 8:15 Eastern. James, root for touchdowns and turnovers, ideally from the same team. Jesse, you’ve done everything a man can do with a roster, and now you get to find out whether it was enough from somebody else’s quarterback. Chenell, put the kettle on. The lab reopens Tuesday with two teams left, a final that takes two Sundays, and at least one of my predictions in the biohazard bin.',
+      },
+    ],
+  },
+  {
     slug: '2026-season-autopsy',
     series: 'feature',
     week: 15,
