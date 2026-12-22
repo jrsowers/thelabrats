@@ -4,7 +4,7 @@ Running state of the build. **Update this at the end of every working session.**
 A future session should be able to read this file and `SOUL.md` and resume
 without re-reading the conversation.
 
-**Last updated:** 2026-12-18
+**Last updated:** 2026-12-22
 
 ---
 
@@ -666,3 +666,19 @@ called the James/Jesse semifinal the other way. Resolved by rebasing, taking
 their resolutions, and rewriting the autopsy's invoice as a season-long tally
 (34 right, 30 wrong, 11 partial, 1 void) that collects nothing already
 collected. **Fetch before writing anything that reads the prediction ledger.**
+
+## Session 16 — 2026-12-22 (the week 15 recap, written unattended)
+
+**The final is Chenell (1) against Jesse (3), weeks 16 and 17 combined.** The
+week 16 recap must not crown anybody. James and Evan meet in week 16 too.
+
+**Two open predictions are now one bet.** `chenell-does-not-win-it` and
+`jesse-wins-the-title` settle together after week 17. The ledger stands at
+36 right, 32 wrong, 11 partial, 1 void, plus two new calls that settle on week
+16. The week 14 recap and the week 15 Monday post had called the James/Jesse
+semifinal opposite ways; the recap says so rather than quietly banking the win.
+
+**`matchup_snapshots` is worth reading for a close game.** It showed James
+within 3.3 at 10:20pm Monday before finishing 8.4 short, which no final score
+records. A fantasy defense opens at +15 (shutout plus yardage tiers) and decays,
+so a live lead with a defense in play is overstated early.

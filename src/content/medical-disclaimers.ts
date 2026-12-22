@@ -154,6 +154,11 @@ export const MEDICAL_DISCLAIMERS: MedicalDisclaimer[] = [
     line: 'Every instrument in this lab’s medical wing came out of a toy doctor kit, so that’s as far as my opinion goes.',
     fingerprint: /toy doctor kit/i,
   },
+  {
+    id: 'eye-chart',
+    line: 'The only chart I’m licensed to read is the one at the eye doctor, and I’ve failed it twice, so I’m moving along.',
+    fingerprint: /one at the eye doctor/i,
+  },
 ]
 
 /**

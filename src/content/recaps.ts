@@ -143,6 +143,199 @@ export interface Recap {
 
 export const RECAPS: Recap[] = [
   {
+    slug: 'week-15-james-scored-164-and-went-home',
+    week: 15,
+    title: 'Chenell Scored 120.5 And Is In The Final. James Scored 164.9 And Is Not.',
+    summary:
+      'The two best scores in the league met in one semifinal, and Jesse won it by 8.4 for his eighth straight. Evan had 33.0 points of quarterback on his bench and lost to Chenell by 7.3. The defending champion plays the man who was 2-5, across two weeks, starting at Christmas.',
+    publishedAt: '2026-12-22',
+    published: true,
+    coverImage: '/recaps/week-15.jpg',
+    coverAlt:
+      'A lone football player in silhouette, helmet on and head bowed, stands in a dark concrete stadium tunnel with an empty floodlit field glowing behind him.',
+    author: BURNER,
+    predictions: [
+      {
+        id: 'jesse-leads-after-week-16',
+        claim: 'Jesse leads Chenell at the end of week 16, with the second week of the final still to play.',
+      },
+      {
+        id: 'allen-throws-moore-a-touchdown',
+        claim: 'Josh Allen throws DJ Moore a touchdown in Denver on Christmas, and it pays both finalists at once.',
+      },
+    ],
+    body: [
+      {
+        type: 'paragraph',
+        text: 'At about twenty past ten last night, James was 3.3 points from the championship. He’d started Monday down 20.8 to Jesse with Patrick Mahomes and the Chiefs defense to come, Kansas City was winning, and ESPN’s projection had been telling him he’d get there since Sunday afternoon. That’s roughly thirty hours of a computer patting a man on the head.',
+      },
+      {
+        type: 'paragraph',
+        text: 'He finished 8.4 short. James spent the last hour of his season going backward, with both of his remaining players still on the field and nothing he could do about either of them. He scored 164.9 points in a semifinal. Over on the other side of the bracket, Chenell scored 120.5, and she’s playing for the title.',
+      },
+      { type: 'heading', text: 'PATRIOTS 23, CHIEFS 20 — The Touchdowns Went To The Wrong House' },
+      {
+        type: 'paragraph',
+        text: 'A defense in this league walks in the door with fifteen points and spends the evening handing them back, so James was within six almost as soon as the ball was kicked. All he needed after that was for Mahomes to be a vaguely recognizable version of Mahomes. Mahomes went 13 of 27 for 109 yards, the fewest he’s ever thrown for in a game he finished, and he didn’t throw a touchdown. That’s 6.5 points on a projection of 22.6.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Kansas City did score touchdowns. Kenneth Walker III ran in both of them, from two yards and from ten. If Mahomes flips those two little balls to anybody at all instead of handing them off, James is in the final. They went to Walker, and Walker belongs to Bree, who needed 26.8 from him to beat Keshia in a game that decides nothing. He gave her 24.3. She lost too.',
+      },
+      {
+        type: 'paragraph',
+        text: 'So the two touchdowns that would’ve saved James’s season were delivered to a different address, where they also didn’t help. Then Tommy DeVito converted a fourth down in the final two minutes, found Hunter Henry in the end zone with eight seconds left, and took three more points off James’s defense on the way out. He was already beaten by then. It was like having the toaster repossessed from a house that had burned down.',
+      },
+      { type: 'heading', text: 'BILLS 34, BEARS 28 — Jesse Started Both Quarterbacks' },
+      {
+        type: 'paragraph',
+        text: 'Last week Jesse had money on both horses in a shootout and I thought that was excessive. On Saturday night he started Josh Allen and Caleb Williams, who were playing each other. Allen threw four touchdowns and came back from 14-0 down. Williams threw for 391 yards, ran one in, and lost by six, which I’m sure bothered somebody.',
+      },
+      {
+        type: 'paragraph',
+        text: 'It did not bother Jesse. He got 41.5 from one and 34.0 from the other, and that’s 75.6 points from two men in one stadium, or two-thirds of what Evan’s entire roster managed all week. Allen takes The Prime Specimen for the second week running. At this point it’s less an award than a parking space.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Two of Allen’s four touchdowns went to DJ Moore, who had six catches for 113 yards and 26.3 points for Chenell. Another went to Khalil Shakir, whose 22.5 was admired from Tyler’s bench. Hold on to that Allen-to-Moore connection. It’s about to become everybody’s problem.',
+      },
+      { type: 'heading', text: 'FALCONS 22, COMMANDERS 21 — James Found Thirty-One Points In Evan’s Recycling' },
+      {
+        type: 'paragraph',
+        text: 'James lost Trevor Lawrence to a concussion, officially ruled out on Friday. Tyler lost Drake London to one early in this game and took a zero for it. The only chart I’m licensed to read is the one at the eye doctor, and I’ve failed it twice, so I’m moving along.',
+      },
+      {
+        type: 'paragraph',
+        text: 'James had already solved it. On Wednesday morning, two days before Lawrence was ruled out, he picked up Andy Dalton, who is 39 years old and was projected for 15.5. Dalton threw for 309 yards and three touchdowns, the last one from 29 yards out on fourth down, then hit the two-point conversion to win it and end a six-game losing streak. He gave James 31.3 and The Waiver Wire Wizard.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Two weeks earlier, that same Andy Dalton was sitting on Evan’s bench. Evan let him go. If you’re starting to suspect that this report has a theme about Evan and quarterbacks, you’re reading ahead, and I respect it.',
+      },
+      { type: 'heading', text: 'PANTHERS 45, BENGALS 20 — All Four Semifinalists Were In The Room' },
+      {
+        type: 'paragraph',
+        text: 'Jesse got 24.5 from Chuba Hubbard. James got 22.6 from Ja’Marr Chase in a blowout loss. Evan had Joe Burrow for 21.2 on one sideline and Tommy Tremble for 14.0 on the other. Bryce Young threw for 340 yards and four touchdowns, and Chenell, who owns one of his receivers, got 3.3 from Jalen Coker.',
+      },
+      {
+        type: 'paragraph',
+        text: 'The receiver she didn’t own was Tetairoa McMillan, who caught touchdowns of 56 and 36 yards in the first quarter and scored 31.6 for Mike. Young scored 38.5 for Tyler. Mike and Tyler were playing each other, so every one of those bombs went off in both kitchens at the same time.',
+      },
+      { type: 'heading', text: 'THE BRACKET' },
+      {
+        type: 'paragraph',
+        text: 'Two rows. I’ve put them in bracket order and not in order of quality, because in order of quality the losing side of the second one sits on top of the winning side of the first.',
+      },
+      {
+        type: 'scoreboard',
+        rows: [
+          { top: 'Da Reigning Champ', topScore: 120.5, bottom: 'Burrow My Burden', bottomScore: 113.2, note: 'Chenell advances to the final.' },
+          { top: 'Mr. Anderson', topScore: 173.3, bottom: 'Soft Tissue Issues', bottomScore: 164.9, note: 'Jesse advances to the final.' },
+        ],
+      },
+      { type: 'heading', text: 'Evan Has Two Quarterbacks And A Gift' },
+      {
+        type: 'paragraph',
+        text: 'Last week Evan started Fernando Mendoza and benched Shedeur Sanders. Mendoza scored 10.3 and Sanders scored 17.7. I let it go, in print, on the grounds that he’d followed the projections and a reasonable person does that. Evan evidently looked at that result, thought about it, and on Wednesday morning he switched them.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Sanders threw two interceptions, lost a fumble and scored 6.5 in a 21-13 loss to the Giants. Mendoza threw two touchdowns against Denver and ran for a third from 56 yards out, stumbling through most of the Broncos’ defense on the way, and scored 33.0 from Evan’s bench. That’s The Understudy. Evan lost by 7.3.',
+      },
+      {
+        type: 'paragraph',
+        text: 'I have to be fair here, and I hate it. The projection liked Sanders by a couple of points, so for the second week in a row the decision was completely defensible. But across two playoff games that lineup spot paid Evan 16.9 points, and if he’d simply done the opposite both times it would’ve paid him 50.7. I’ve compared myself to a coin all season and never once felt sorry for the other guy until now.',
+      },
+      {
+        type: 'paragraph',
+        text: 'The running backs I won’t defend. Last week he had two of them, one projected higher than the other, started the smaller number and got away with it. This week he had Raheim Sanders at 11.6 and Tyler Allgeier at 10.7, started the smaller number, and it cost him another 5.3. I told you all he was the guy who leaves the good bottle in the car. He’s now left it there twice, and this time they towed the car.',
+      },
+      {
+        type: 'paragraph',
+        text: 'And still, a fifth seed who got in on a tiebreak was 19 points up on the defending champion late on Sunday afternoon. Evan was the last man in this league I’d have trusted with a lead, and he very nearly made it stand up.',
+      },
+      { type: 'heading', text: 'Chenell Won A Semifinal By Falling Forward Six Yards' },
+      {
+        type: 'paragraph',
+        text: 'Here’s how the lead went away. Dak Prescott threw for 181 yards and no touchdowns in Los Angeles, which for a fantasy quarterback is a polite way of not showing up. He also ran for three scores. They covered one yard, one yard and four yards. Six yards of travel, eighteen points, and Chenell was in front for good by the end of the third one. Dallas lost 30-23 and got eliminated. Dak is having a much better year in her living room than he is at work.',
+      },
+      {
+        type: 'paragraph',
+        text: 'The rest of it was not pretty. Coker, Isaiah Likely and Jacory Croskey-Merritt combined for 7.7 points between the three of them. Tyler, who isn’t in the playoffs, outscored her by less than a tenth of a point. She put DeVonta Smith into her lineup late on Saturday afternoon, looked at it for five minutes, and took him back out. He caught a 73-yard touchdown and scored 17.9 on her bench.',
+      },
+      {
+        type: 'paragraph',
+        text: 'She survived all of it, because she always does, and because of Cam Ward. Ward gave her 22.8, his sixth straight week over twenty since she claimed him in November. Evan drafted him and sat him for five weeks. James had him next and cut him at Halloween. Then Chenell, Jesse and Jay all put in a claim on the same morning, and Chenell got him.',
+      },
+      {
+        type: 'paragraph',
+        text: 'So all four semifinalists have had their hands on Cam Ward or tried to, and the one still holding him is the one who won last year. People keep calling Chenell lucky, and by people I mean me. I’ve been watching her for fifteen weeks and what she actually does is stand near the exit while everybody else throws things away.',
+      },
+      { type: 'heading', text: 'James Played The Best Game Anybody’s Played Against Jesse In Two Months' },
+      {
+        type: 'paragraph',
+        text: 'James’s 164.9 was the second-best score in the league this week. It would’ve beaten Chenell by 44 and Evan by almost 52. Seven of his starters beat their projections, for Slay Girl Slay. It’s the third-highest losing score of the season, and it comes with The Bad Beat and, for making eleven roster moves and still going home, The Galaxy Brain. Four awards. He could open a shop.',
+      },
+      {
+        type: 'paragraph',
+        text: 'I went through his bench looking for the mistake, because that’s my job and I enjoy it. The only move that wins him this game is sitting Patrick Mahomes for Braelon Allen. If James had done that on Sunday morning, I’d have called the authorities. So there isn’t a mistake. He did everything right for a week and got beaten by the one part he had every reason not to check.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Yesterday I called that lineup a pension plan and wondered out loud whether the pension pays on a Monday. It turns out the pension went 13 of 27.',
+      },
+      { type: 'heading', text: 'Jesse Has Won Eight Straight And Would Like You To Stop Being Surprised' },
+      {
+        type: 'paragraph',
+        text: 'Somebody had to be on the other end of that, and it was the same man it’s been since October. Jesse was 2-5. He’s now won eight in a row, the last two of them at 205.7 and 173.3, in the only two games all year that could’ve sent him home.',
+      },
+      {
+        type: 'paragraph',
+        text: 'He did it with a leak in the boat, too. His Vikings defense started Sunday night worth fifteen and ended it worth two, so he went to bed having watched a lead of nearly 34 turn into 20.8. Then he had to sit through Monday with nobody left to play and a computer telling him he’d lose. I said Jesse would hate watching somebody else drive. He got to watch somebody else drive into a pond.',
+      },
+      { type: 'heading', text: 'CONSOLATION, WHERE EVERYBODY PLAYED HARD FOR SOME REASON' },
+      {
+        type: 'paragraph',
+        text: 'Tyler beat Mike by 4.1 on Travis Kelce’s Monday night, with 45.6 points left on his bench, which is The Bench Bum. A man who can win while leaving that much in the building is either very good or not paying attention, and he led the league in scoring and finished ninth, so I’m going with yes. Keshia beat Bree by 2.4 for The Photo Finish. Jay beat Colin by 15.2, one week too late for either of them. And Doug beat Justin by 31.0 with a lineup that left a tenth of a point on the table, so Doug gets The Mastermind and Justin gets both The Dumpster Fire and The Public Execution, for a season that had already been cremated.',
+      },
+      { type: 'heading', text: 'BRACKET WATCH' },
+      {
+        type: 'paragraph',
+        text: 'Chenell against Jesse, the top seed against the third, the defending champion against the hottest team in the league. The final covers weeks 16 and 17 added together, so nobody wins anything this weekend. If one of you is up forty on Sunday night, you’re up forty, and that’s all you are. James and Evan play each other for third, and I’d ask them both to bring a quarterback.',
+      },
+      {
+        type: 'paragraph',
+        text: 'They’ve met once. In week 9, Chenell took a 19-point lead into Monday with DJ Moore still to play, and Jesse had Josh Allen in the same game. Jesse won by 2.1. It was the second win of the eight, and it’s the closest anybody’s come to stopping this thing since it started.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Now they get to do it again on Christmas, when Buffalo plays in Denver with Allen on one roster and Moore on the other. Every touchdown between those two is worth six points to each of them, so Chenell will be sitting by the tree rooting for Josh Allen to throw exactly the right passes and no others. As the lineups stand this morning, six of Jesse’s ten starters play on Christmas Day. Somebody should warn the turkey.',
+      },
+      { type: 'heading', text: 'THE INVOICE' },
+      {
+        type: 'paragraph',
+        text: 'Four came due. On Friday I said Jesse beats James. On Monday I said James beats Jesse. I bet both sides of the same semifinal within three days, so one of those was always going to be right, and I’d ask you not to be too impressed. Jesse goes in the win column. The other one, where Mahomes and the Chiefs defense clear 20.9 “comfortably,” goes in the bin. They got 12.5.',
+      },
+      {
+        type: 'paragraph',
+        text: 'I also said Evan beats Chenell, and he didn’t. And I said Kelce would get Tyler the 4.7 he needed, and he got 8.7, so my one clean call of the week was about a tight end in a game with no stakes. The year to date is 36 right, 32 wrong, 11 half-right and one void.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Two are still open, and they’ve merged. In week 13 I said Chenell doesn’t win this title. In week 14 I said Jesse does. With two teams left that’s one bet with two receipts, so I’m either going to be right twice or wrong twice, and I’ve been in this business long enough to know which one the universe finds funnier.',
+      },
+      { type: 'heading', text: 'FINDINGS' },
+      {
+        type: 'paragraph',
+        text: 'I’m standing on it. Jesse leads after week 16, and the second week is where he finishes it. Along the way, Allen throws Moore a touchdown on Christmas, and for about ten seconds both finalists celebrate the same play in two different houses before one of them does the math.',
+      },
+      {
+        type: 'paragraph',
+        text: 'James, Evan, leave your badges at the desk. James, take the long way out, you earned it. Evan, whichever door you were going to use, use the other one. Chenell and Jesse, the lab will be running through the holiday with a skeleton crew, and the skeleton has you both down as probable. Merry Christmas, subjects. Set your lineups by Thursday.',
+      },
+    ],
+  },
+  {
     slug: 'week-15-james-needs-twenty-point-nine-from-two-chiefs',
     series: 'miracles',
     week: 15,
@@ -159,10 +352,16 @@ export const RECAPS: Recap[] = [
       {
         id: 'james-beats-jesse-on-monday',
         claim: 'Mahomes and the Chiefs defense clear 20.9 between them, and James beats Jesse to reach the final against Chenell.',
+        verdict: 'wrong',
+        resolvedWeek: 15,
+        resolution: 'Mahomes and the Chiefs defense got 12.5 between them, not 20.9. Jesse won by 8.4. I had picked Jesse three days earlier and talked myself out of it.',
       },
       {
         id: 'kelce-flips-tyler',
         claim: 'Travis Kelce gets Tyler the 4.7 he needs to pass Mike, in a consolation game where it buys him nothing.',
+        verdict: 'correct',
+        resolvedWeek: 15,
+        resolution: 'Kelce scored 8.7 and Tyler beat Mike by 4.1.',
       },
     ],
     body: [
@@ -600,10 +799,16 @@ export const RECAPS: Recap[] = [
       {
         id: 'jesse-beats-james-semifinal',
         claim: 'Jesse beats James in the week 15 semifinal, even with Christian McCaffrey’s 24.7 from Thursday already on James’s side of the board.',
+        verdict: 'correct',
+        resolvedWeek: 15,
+        resolution: 'Jesse won 173.3 to 164.9. I also bet the other side of it on Monday, so one of the two was always going to be right.',
       },
       {
         id: 'evan-beats-chenell-semifinal',
         claim: 'Evan beats Chenell in the week 15 semifinal and the fifth seed plays for the title.',
+        verdict: 'wrong',
+        resolvedWeek: 15,
+        resolution: 'Chenell won 120.5 to 113.2, with 33.0 points of Fernando Mendoza on Evan’s bench.',
       },
       {
         id: 'jesse-wins-the-title',
